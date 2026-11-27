@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luna Atelier | Boutique</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+      :root {
+        --bg: #f3f0f1;
+        --panel: #fffdfd;
+        --panel-strong: #171719;
+        --panel-soft: #f2e6ea;
+        --text: #19181a;
+        --muted: #737078;
+        --sand: #b65370;
+        --sand-dark: #88364f;
+        --line: #e6dce0;
+        --shadow: 0 22px 46px rgba(31, 25, 29, 0.09);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top, rgba(182,83,112,0.2), transparent 30%), var(--bg);
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      img { max-width: 100%; display: block; }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 253, 251, 0.82);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(180,164,171,0.42);
+      }
+
+      .nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: white;
+        background: linear-gradient(135deg, #171719, #a64460);
+      }
+
+      .brand small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .brand strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 1.25rem;
+      }
+
+      .main-nav {
+        display: flex;
+        gap: 26px;
+        color: #68656c;
+      }
+
+      .cart-button {
+        border: none;
+        border-radius: 999px;
+        background: var(--panel-strong);
+        color: white;
+        padding: 12px 18px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cart-button span {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+      }
+
+      main {
+        padding: 32px 0 70px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 32px;
+        align-items: center;
+        padding: 32px 0 22px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        font-size: 11px;
+        color: var(--sand-dark);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.8rem, 5vw, 5rem);
+        line-height: 0.96;
+        letter-spacing: -0.07em;
+      }
+
+      .hero-copy p {
+        max-width: 560px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.7;
+        margin-top: 22px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+
+      .primary-btn, .secondary-btn, .filter, .add-btn, .checkout-btn, .qty-btn {
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      .primary-btn, .checkout-btn {
+        background: var(--panel-strong);
+        color: white;
+        padding: 15px 22px;
+        font-weight: 700;
+      }
+
+      .primary-btn, .add-btn {
+        background: var(--sand-dark);
+      }
+
+      .secondary-btn {
+        background: transparent;
+        border: 1px solid #d9cbd1;
+        padding: 15px 22px;
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 28px;
+        margin-top: 36px;
+        flex-wrap: wrap;
+      }
+
+      .hero-stats div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .hero-stats strong {
+        font-size: 1.7rem;
+      }
+
+      .hero-stats span {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .hero-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 520px;
+      }
+
+      .photo-card {
+        width: min(100%, 440px);
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        background: #eee5e8;
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .promo-badge {
+        position: absolute;
+        right: 25px;
+        bottom: 42px;
+        background: rgba(23,23,25,0.96);
+        color: white;
+        border-radius: 18px;
+        padding: 18px 20px;
+        box-shadow: 0 20px 32px rgba(23,23,25,0.2);
+      }
+
+      .promo-badge span {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      .promo-badge strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 2rem;
+      }
+
+      .trust-bar {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(120px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .trust-bar span {
+        text-align: center;
+        background: #f7f2f4;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 15px 12px;
+        color: #5f5b62;
+        font-weight: 700;
+      }
+
+      .catalogue {
+        padding-top: 78px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3vw, 3.1rem);
+        letter-spacing: -0.06em;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .filter {
+        background: white;
+        border: 1px solid #e6dce0;
+        color: #5f5b62;
+        padding: 10px 16px;
+        font-weight: 700;
+      }
+
+      .filter.active {
+        background: var(--sand-dark);
+        color: white;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .product-card {
+        background: white;
+        border: 1px solid #e9e1e4;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 16px 30px rgba(27, 30, 42, 0.04);
+      }
+
+      .product-image {
+        position: relative;
+        height: 300px;
+        background: #f7f2f4;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .wishlist {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.8);
+        font-size: 1.15rem;
+      }
+
+      .product-body {
+        padding: 18px 18px 20px;
+      }
+
+      .product-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: #77727a;
+        font-size: 0.73rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .product-body h3 {
+        margin: 12px 0 8px;
+        font-size: 1.4rem;
+        letter-spacing: -0.05em;
+      }
+
+      .product-body p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+        min-height: 74px;
+      }
+
+      .product-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .prices {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .prices strong {
+        font-size: 1.45rem;
+      }
+
+      .prices small {
+        color: #9aa3af;
+        text-decoration: line-through;
+      }
+
+      .add-btn {
+        background: var(--panel-strong);
+        color: white;
+        padding: 11px 16px;
+        font-weight: 700;
+      }
+
+      .feature-strip {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr;
+        gap: 20px;
+        margin-top: 80px;
+      }
+
+      .feature-card {
+        background: #fffafb;
+        border: 1px solid #e9dfe3;
+        border-radius: 24px;
+        padding: 24px 22px;
+      }
+
+      .feature-card.dark {
+        background: linear-gradient(135deg, #171719, #39363b);
+        color: white;
+      }
+
+      .feature-card.dark .eyebrow {
+        color: #e4a5b6;
+      }
+
+      .feature-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.9rem;
+        letter-spacing: -0.05em;
+      }
+
+      .feature-card p {
+        margin: 0;
+        line-height: 1.7;
+        opacity: 0.9;
+      }
+
+      .shop-layout {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 26px;
+        margin-top: 80px;
+      }
+
+      .story, .cart {
+        background: white;
+        border: 1px solid #e8dfe3;
+        border-radius: 28px;
+        padding: 28px 26px;
+      }
+
+      .story h3 {
+        margin: 0 0 14px;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        letter-spacing: -0.06em;
+      }
+
+      .story p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .story ul {
+        margin: 24px 0 0;
+        padding-left: 18px;
+        line-height: 2;
+      }
+
+      .cart-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .cart-head h3 {
+        margin: 0;
+        font-size: 1.8rem;
+      }
+
+      .cart-head span {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .empty-cart {
+        border: 1px dashed #d7c7ce;
+        border-radius: 18px;
+        padding: 26px 14px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .empty-cart strong {
+        display: block;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+
+      .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .cart-item {
+        background: #f7f1f3;
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cart-item strong {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .cart-item small {
+        color: var(--muted);
+      }
+
+      .qty-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        border: 1px solid #e7dfe3;
+        border-radius: 999px;
+        padding: 6px 8px;
+      }
+
+      .qty-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #eadde2;
+        color: var(--text);
+        font-weight: 800;
+      }
+
+      .cart-summary {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1px solid #e8dce1;
+      }
+
+      .cart-summary div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .cart-summary strong {
+        font-size: 1.4rem;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        padding: 15px 18px;
+      }
+
+      .primary-btn:hover, .secondary-btn:hover, .filter:hover, .add-btn:hover, .checkout-btn:hover, .qty-btn:hover, .cart-button:hover, .wishlist:hover {
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 980px) {
+        .hero, .shop-layout, .feature-strip { grid-template-columns: 1fr; }
+        .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .main-nav { display: none; }
+      }
+
+      @media (max-width: 640px) {
+        .nav { flex-wrap: wrap; }
+        .hero { padding-top: 16px; }
+        .hero-actions { flex-direction: column; align-items: stretch; }
+        .trust-bar, .products-grid { grid-template-columns: 1fr; }
+        .section-head { flex-direction: column; align-items: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="brand-mark">L</div>
+          <div>
+            <small>Boutique</small>
+            <strong>Luna Atelier</strong>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <a href="#accueil">Accueil</a>
+          <a href="#collections">Collections</a>
+          <a href="#nouveautes">Nouveautés</a>
+          <a href="#about">À propos</a>
+        </nav>
+
+        <button class="cart-button" type="button">
+          Panier <span id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <section class="hero" id="accueil">
+          <div class="hero-copy">
+            <p class="eyebrow">Nouveau drop</p>
+            <h1>Des pièces pensées pour votre quotidien.</h1>
+            <p>
+              Des essentiels raffinés, conçus pour allier élégance, confort et qualité.
+              Une sélection de produits simples, beaux et utiles.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#collections" class="primary-btn">Découvrir la collection</a>
+              <button type="button" class="secondary-btn">Voir les promos</button>
+            </div>
+
+            <div class="hero-stats">
+              <div>
+                <strong>4.9/5</strong>
+                <span>avis clients</span>
+              </div>
+              <div>
+                <strong>1200+</strong>
+                <span>commandes livrées</span>
+              </div>
+              <div>
+                <strong>48h</strong>
+                <span>expédition</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="photo-card">
+              <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Produit phare" />
+            </div>
+            <div class="promo-badge">
+              <span>Promo</span>
+              <strong>-30%</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="trust-bar">
+          <span>Livraison offerte dès 150€</span>
+          <span>Paiement sécurisé</span>
+          <span>Retours simples</span>
+          <span>Service client 7j/7</span>
+        </div>
+
+        <section class="catalogue" id="collections">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Collection</p>
+              <h2>Nos best-sellers</h2>
+            </div>
+
+            <div class="filters" id="filters" aria-label="Filtrer les produits">
+              <button class="filter active" type="button" data-category="Tous">Tous</button>
+              <button class="filter" type="button" data-category="Mode">Mode</button>
+              <button class="filter" type="button" data-category="Accessoires">Accessoires</button>
+              <button class="filter" type="button" data-category="Maison">Maison</button>
+              <button class="filter" type="button" data-category="Beauté">Beauté</button>
+            </div>
+          </div>
+
+          <div class="products-grid" id="product-grid"></div>
+        </section>
+
+        <section class="feature-strip" id="nouveautes">
+          <div class="feature-card dark">
+            <p class="eyebrow">Edito</p>
+            <h3>La beauté du quotidien</h3>
+            <p>Une sélection pensée pour sublimer chaque instant avec simplicité.</p>
+          </div>
+          <div class="feature-card">
+            <p class="eyebrow">Fabrication</p>
+            <h3>Matériaux responsables</h3>
+            <p>Des matières choisies avec soin pour un achat plus durable.</p>
+          </div>
+          <div class="feature-card">
+            <p class="eyebrow">Service</p>
+            <h3>Livraison rapide</h3>
+            <p>Commandes traitées en 24h et expédiées dès le lendemain.</p>
+          </div>
+        </section>
+
+        <section class="shop-layout" id="about">
+          <div class="story">
+            <p class="eyebrow">Notre maison</p>
+            <h3>Une boutique pensée autour de la simplicité.</h3>
+            <p>
+              Nous créons des objets utiles et beaux, pensés pour apporter de la douceur
+              et de la structure à votre espace et à votre routine quotidienne.
+            </p>
+            <ul>
+              <li>Produits sélectionnés avec soin</li>
+              <li>Équipe à l’écoute</li>
+              <li>Design contemporain et durable</li>
+            </ul>
+          </div>
+
+          <aside class="cart" aria-label="Panier">
+            <div class="cart-head">
+              <h3>Mon panier</h3>
+              <span id="item-count">0 article</span>
+            </div>
+
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-summary">
+              <div>
+                <span>Sous-total</span>
+                <strong id="subtotal">0.00 €</strong>
+              </div>
+              <button class="checkout-btn" type="button">Passer la commande</button>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "Sac en cuir",
+          category: "Accessoires",
+          price: 89,
+          oldPrice: 120,
+          rating: 4.9,
+          description: "Sac sobre et fonctionnel, parfait pour la journée.",
+          image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 2,
+          name: "Écharpe tricot",
+          category: "Mode",
+          price: 54,
+          oldPrice: 75,
+          rating: 4.8,
+          description: "Douceur premium pour un look chaleureux et élégant.",
+          image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 3,
+          name: "Bougie ambiance",
+          category: "Maison",
+          price: 32,
+          oldPrice: 48,
+          rating: 4.7,
+          description: "Une fragrance douce pour transformer votre intérieur.",
+          image: "https://images.unsplash.com/photo-1602872029706-6d0d9d8d4f3d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 4,
+          name: "Parfum signature",
+          category: "Beauté",
+          price: 68,
+          oldPrice: 92,
+          rating: 5,
+          description: "Notes florales et boisées pour un sillage discret.",
+          image: "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 5,
+          name: "Tee premium",
+          category: "Mode",
+          price: 39,
+          oldPrice: 55,
+          rating: 4.8,
+          description: "Un classique contemporain avec une matière ultra douce.",
+          image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 6,
+          name: "Coffret cadeau",
+          category: "Accessoires",
+          price: 58,
+          oldPrice: 78,
+          rating: 4.9,
+          description: "Une box élégante pour offrir une petite attention spéciale.",
+          image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 7,
+          name: "Vase artisanal",
+          category: "Maison",
+          price: 46,
+          oldPrice: 63,
+          rating: 4.7,
+          description: "Ligne épurée et matériau noble pour votre décoration.",
+          image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: 8,
+          name: "Huile visage",
+          category: "Beauté",
+          price: 42,
+          oldPrice: 58,
+          rating: 4.9,
+          description: "Hydratation douce et soin quotidien pour la peau.",
+          image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=80"
+        }
+      ];
+
+      const state = {
+        category: "Tous",
+        cart: []
+      };
+
+      const productGrid = document.getElementById("product-grid");
+      const cartItems = document.getElementById("cart-items");
+      const cartCount = document.getElementById("cart-count");
+      const itemCount = document.getElementById("item-count");
+      const subtotalEl = document.getElementById("subtotal");
+
+      function renderProducts() {
+        const visibleProducts = state.category === "Tous"
+          ? products
+          : products.filter((product) => product.category === state.category);
+
+        productGrid.innerHTML = visibleProducts.map((product) => `
+          <article class="product-card">
+            <div class="product-image">
+              <img src="${product.image}" alt="${product.name}" />
+              <button class="wishlist" type="button" aria-label="Ajouter en favori">♥</button>
+            </div>
+            <div class="product-body">
+              <div class="product-meta">
+                <span>${product.category}</span>
+                <span>★ ${product.rating}</span>
+              </div>
+              <h3>${product.name}</h3>
+              <p>${product.description}</p>
+
+              <div class="product-footer">
+                <div class="prices">
+                  <strong>${product.price} €</strong>
+                  <small>${product.oldPrice} €</small>
+                </div>
+                <button class="add-btn" type="button" data-id="${product.id}">Ajouter</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function renderCart() {
+        if (state.cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              <strong>Votre panier est vide.</strong>
+              <span>Ajoutez quelques pièces pour commencer.</span>
+            </div>
+          `;
+        } else {
+          cartItems.innerHTML = state.cart.map((item) => `
+            <div class="cart-item">
+              <div>
+                <strong>${item.name}</strong>
+                <small>${item.price} €</small>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" data-action="decrease" data-id="${item.id}" type="button">−</button>
+                <span>${item.quantity}</span>
+                <button class="qty-btn" data-action="increase" data-id="${item.id}" type="button">+</button>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + item.quantity * item.price, 0);
+
+        cartCount.textContent = totalItems;
+        itemCount.textContent = `${totalItems} article${totalItems > 1 ? "s" : ""}`;
+        subtotalEl.textContent = `${subtotal.toFixed(2)} €`;
+      }
+
+      function addToCart(productId) {
+        const found = state.cart.find((item) => item.id === productId);
+
+        if (found) {
+          state.cart = state.cart.map((item) =>
+            item.id === productId ? { ...item, quantity: item.quantity + 1 } : item
+          );
+        } else {
+          const product = products.find((item) => item.id === productId);
+          state.cart.push({ ...product, quantity: 1 });
+        }
+
+        renderCart();
+      }
+
+      function changeQuantity(productId, delta) {
+        state.cart = state.cart
+          .map((item) => item.id === productId
+            ? { ...item, quantity: Math.max(0, item.quantity + delta) }
+            : item)
+          .filter((item) => item.quantity > 0);
+
+        renderCart();
+      }
+
+      document.getElementById("filters").addEventListener("click", (event) => {
+        const button = event.target.closest(".filter");
+        if (!button) return;
+
+        state.category = button.dataset.category;
+        document.querySelectorAll(".filter").forEach((btn) => {
+          btn.classList.toggle("active", btn === button);
+        });
+
+        renderProducts();
+      });
+
+      productGrid.addEventListener("click", (event) => {
+        const button = event.target.closest(".add-btn");
+        if (!button) return;
+        addToCart(Number(button.dataset.id));
+      });
+
+      cartItems.addEventListener("click", (event) => {
+        const button = event.target.closest(".qty-btn");
+        if (!button) return;
+
+        const productId = Number(button.dataset.id);
+        const action = button.dataset.action;
+
+        if (action === "increase") changeQuantity(productId, 1);
+        if (action === "decrease") changeQuantity(productId, -1);
+      });
+
+      renderProducts();
+      renderCart();
+    </script>
+  </body>
+</html>

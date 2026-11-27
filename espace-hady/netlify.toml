@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Toutes les routes sont servies par l'application (les pages vitrine
+# utilisent ?vitrine=slug&page=... mais on garde la règle pour les liens profonds).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

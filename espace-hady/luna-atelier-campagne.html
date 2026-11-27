@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171719" />
+    <meta name="description" content="Film de marque Luna Atelier, motion design 16:9." />
+    <title>Luna Atelier | Film de marque</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+      :root {
+        color-scheme: dark;
+        --ink: #171719;
+        --ink-soft: #252327;
+        --rose: #88364f;
+        --rose-light: #c67d91;
+        --paper: #f3f0f1;
+        --muted: #aaa4aa;
+        --line: rgba(255,255,255,0.12);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: "Manrope", "Avenir Next", Avenir, sans-serif;
+      }
+
+      .studio {
+        width: min(1500px, 100%);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 28px 34px 22px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .topline,
+      .credits {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .topline {
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .monogram {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(198,125,145,0.7);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--rose-light);
+        font-family: Georgia, serif;
+        font-size: 21px;
+      }
+
+      .wordmark span {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .wordmark strong {
+        display: block;
+        margin-top: 3px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .format {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .format span { color: var(--rose-light); }
+
+      .work-area {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        align-items: center;
+        gap: 36px;
+        padding: 26px 0;
+      }
+
+      .preview-wrap {
+        width: 100%;
+        position: relative;
+      }
+
+      .preview-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 18% 0;
+        background: radial-gradient(ellipse, rgba(136,54,79,0.24), transparent 70%);
+        pointer-events: none;
+      }
+
+      canvas {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 3px;
+        background: var(--ink);
+        box-shadow: 0 30px 90px rgba(0,0,0,0.42);
+      }
+
+      .controls {
+        width: 100%;
+        display: grid;
+        gap: 18px;
+      }
+
+      .controls-label {
+        margin: 0;
+        color: var(--rose-light);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      .controls h1 {
+        margin: 9px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(29px, 3.2vw, 42px);
+        font-weight: 400;
+        line-height: 1.06;
+      }
+
+      .controls-copy {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .timeline { display: grid; gap: 9px; }
+
+      .timeline-meta {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .scene-label {
+        min-height: 14px;
+        color: var(--rose-light);
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .track {
+        height: 2px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.16);
+      }
+
+      .track-fill {
+        width: 0;
+        height: 100%;
+        background: var(--rose-light);
+        transform-origin: left center;
+      }
+
+      .actions { display: grid; gap: 9px; }
+
+      .action-button {
+        min-height: 44px;
+        padding: 0 15px;
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 2px;
+        background: transparent;
+        color: var(--paper);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .action-button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: var(--rose-light);
+      }
+
+      .action-button:focus-visible,
+      .sound-control input:focus-visible {
+        outline: 2px solid var(--rose-light);
+        outline-offset: 3px;
+      }
+
+      .action-button.primary {
+        border-color: var(--rose);
+        background: var(--rose);
+      }
+
+      .action-button.primary:hover:not(:disabled) { background: #9c435e; }
+      .action-button:disabled { opacity: 0.65; cursor: progress; }
+
+      .sound-control {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .sound-control input {
+        width: 15px;
+        height: 15px;
+        accent-color: var(--rose-light);
+      }
+
+      .status {
+        min-height: 30px;
+        margin: 0;
+        color: var(--rose-light);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .credits {
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: #77727a;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 900px) {
+        .studio { padding: 20px 20px 16px; }
+        .work-area {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
+          align-content: center;
+          padding: 22px 0;
+        }
+        .controls {
+          max-width: 760px;
+          grid-template-columns: minmax(0, 1fr) minmax(210px, 0.65fr);
+          align-items: center;
+          gap: 14px 28px;
+        }
+        .controls > div:first-child { grid-row: span 2; }
+        .timeline { align-self: end; }
+        .actions { grid-column: 2; }
+        .sound-control, .status { grid-column: 1 / -1; }
+      }
+
+      @media (max-width: 560px) {
+        .studio { padding: 16px 14px; }
+        .topline { padding-bottom: 14px; }
+        .format { font-size: 8px; }
+        .work-area { gap: 18px; }
+        .controls { grid-template-columns: 1fr; gap: 14px; }
+        .controls > div:first-child { grid-row: auto; }
+        .actions, .sound-control, .status { grid-column: auto; }
+        .controls h1 { font-size: 32px; }
+        .credits { font-size: 7px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="studio">
+      <header class="topline">
+        <div class="wordmark">
+          <div class="monogram" aria-hidden="true">L</div>
+          <div>
+            <span>Maison de sélection</span>
+            <strong>Luna Atelier</strong>
+          </div>
+        </div>
+        <div class="format">Film de marque <span>· 16:9 · 30 FPS</span></div>
+      </header>
+
+      <section class="work-area" aria-label="Aperçu du film motion design">
+        <div class="preview-wrap">
+          <canvas id="film" width="1920" height="1080" aria-label="Film publicitaire animé Luna Atelier, format horizontal 16:9"></canvas>
+        </div>
+
+        <div class="controls">
+          <div>
+            <p class="controls-label">Motion design · Film de marque</p>
+            <h1>Le beau, au quotidien.</h1>
+            <p class="controls-copy">Une campagne cinématographique en rose profond, noir encre et gris. Une création originale, sans chiffres ni promesses inventés.</p>
+          </div>
+
+          <div class="timeline" aria-label="Progression du film">
+            <div class="timeline-meta">
+              <span id="current-time">00:00</span>
+              <span>01:00</span>
+            </div>
+            <div class="track"><div class="track-fill" id="track-fill"></div></div>
+            <div class="scene-label" id="scene-label">L'accroche</div>
+          </div>
+
+          <div class="actions">
+            <button class="action-button primary" id="play-button" type="button">Lire le film</button>
+            <button class="action-button" id="record-button" type="button">Exporter la vidéo</button>
+          </div>
+
+          <label class="sound-control">
+            <input id="sound-toggle" type="checkbox" checked />
+            Musique électronique originale
+          </label>
+          <label class="sound-control">
+            <input id="narration-toggle" type="checkbox" checked />
+            Voix française · Hortense
+          </label>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer class="credits">
+        <span>Luna Atelier</span>
+        <span>Une sélection · Une allure · Une signature</span>
+      </footer>
+    </main>
+
+    <script>
+      const canvas = document.getElementById("film");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const playButton = document.getElementById("play-button");
+      const recordButton = document.getElementById("record-button");
+      const trackFill = document.getElementById("track-fill");
+      const currentTimeLabel = document.getElementById("current-time");
+      const sceneLabel = document.getElementById("scene-label");
+      const statusLabel = document.getElementById("status");
+      const soundToggle = document.getElementById("sound-toggle");
+      const narrationToggle = document.getElementById("narration-toggle");
+
+      const width = canvas.width;
+      const height = canvas.height;
+      const speedMultiplier = 75 / 60;
+      const duration = 60000;
+      const sceneMarks = [0, 8000, 18000, 28000, 43000, 56000, 65000, 75000]
+        .map((time) => Math.round(time / speedMultiplier));
+      const sceneNames = ["L'accroche", "La tension", "La révélation", "Les univers", "La sélection", "La signature", "Le reveal final"];
+      const narrationClips = [
+        { file: "audio/01-accroche.wav", scene: 0 },
+        { file: "audio/02-tension.wav", scene: 1 },
+        { file: "audio/03-revelation.wav", scene: 2 },
+        { file: "audio/04-univers.wav", scene: 3 },
+        { file: "audio/05-selection.wav", scene: 4 },
+        { file: "audio/06-signature.wav", scene: 5 },
+        { file: "audio/07-final.wav", scene: 6 }
+      ];
+      const ink = "#171719";
+      const rose = "#88364f";
+      const roseLight = "#c67d91";
+      const paper = "#f3f0f1";
+      const gray = "#aaa4aa";
+      const particles = Array.from({ length: 170 }, (_, index) => ({
+        x: ((index * 0.61803398875) % 1) * width,
+        y: ((index * 0.75487766625) % 1) * height,
+        size: 1 + ((index * 17) % 9) / 4,
+        speed: 18 + ((index * 23) % 62),
+        phase: index * 1.71
+      }));
+
+      let elapsed = 0;
+      let playbackStart = 0;
+      let playing = false;
+      let recording = false;
+      let recorder = null;
+      let audioContext = null;
+      let audioMaster = null;
+      let audioDestination = null;
+      let voiceGain = null;
+      let narrationBuffers = null;
+      let narrationLoadPromise = null;
+      let narrationSources = [];
+      let percussionBuffer = null;
+      let musicStep = -1;
+      let activeStream = null;
+
+      const imageSpecs = [
+        { key: "mode", src: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=85" },
+        { key: "accessoires", src: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=85" },
+        { key: "maison", src: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1000&q=85" },
+        { key: "beaute", src: "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&fit=crop&w=1000&q=85" }
+      ];
+      const photos = Object.fromEntries(imageSpecs.map(({ key, src }) => {
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.onload = () => renderFrame(elapsed);
+        image.src = src;
+        return [key, image];
+      }));
+
+      const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+      const smooth = (value) => {
+        const t = clamp(value);
+        return t * t * (3 - 2 * t);
+      };
+      const easeOut = (value) => 1 - Math.pow(1 - clamp(value), 3);
+
+      function font(size, family = "sans", weight = 500) {
+        const face = family === "serif" ? '"Cormorant Garamond", Georgia, serif' : '"DM Sans", "Manrope", sans-serif';
+        ctx.font = `${weight} ${size}px ${face}`;
+      }
+
+      function write(value, x, y, options = {}) {
+        const { size = 38, family = "sans", weight = 500, color = paper, alpha = 1, align = "left", spacing = 0, shadow = 0, scale = 1, rotation = 0, blur = 0 } = options;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.textAlign = align;
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = color;
+        ctx.shadowBlur = shadow;
+        ctx.filter = blur > 0 ? `blur(${blur}px)` : "none";
+        font(size, family, weight);
+        if (spacing && "letterSpacing" in ctx) ctx.letterSpacing = `${spacing}px`;
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.scale(scale, scale);
+        ctx.fillText(value, 0, 0);
+        ctx.restore();
+      }
+
+      function writeKinetic(value, x, y, progress, options = {}) {
+        const { size = 80, family = "serif", weight = 500, color = paper, stagger = 0.14, duration = 0.32, gap = size * 0.16, shadow = 14 } = options;
+        const words = value.split(/\s+/);
+        ctx.save();
+        font(size, family, weight);
+        const wordWidths = words.map((word) => ctx.measureText(word).width);
+        ctx.restore();
+
+        let wordX = x;
+        words.forEach((word, index) => {
+          const reveal = easeOut((progress - index * stagger) / duration);
+          write(word, wordX, y + (1 - reveal) * 52, {
+            size,
+            family,
+            weight,
+            color,
+            alpha: reveal,
+            shadow: shadow * reveal,
+            scale: 0.82 + reveal * 0.18,
+            blur: (1 - reveal) * 8
+          });
+          wordX += wordWidths[index] + gap;
+        });
+      }
+
+      function line(x1, y1, x2, y2, color = "rgba(243,240,241,0.28)", thickness = 1) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = thickness;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function glow(x, y, radius, color, alpha = 0.25) {
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        gradient.addColorStop(0, color.replace("ALPHA", String(alpha)));
+        gradient.addColorStop(1, color.replace("ALPHA", "0"));
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+      }
+
+      function drawDust(time, strength = 1, tint = "rgba(243,240,241,0.8)") {
+        ctx.save();
+        for (const particle of particles) {
+          const x = (particle.x + Math.sin(time / 1800 + particle.phase) * 18 + width) % width;
+          const y = (particle.y - (time / 1000) * particle.speed + height * 2) % height;
+          const pulse = 0.35 + (Math.sin(time / 420 + particle.phase) + 1) * 0.22;
+          ctx.globalAlpha = pulse * strength;
+          ctx.fillStyle = tint;
+          ctx.beginPath();
+          ctx.arc(x, y, particle.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function background(color, time, withDust = true) {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, width, height);
+        if (withDust) {
+          glow(width * 0.5 + Math.sin(time / 2800) * 180, height * 0.46, 660, "rgba(136,54,79,ALPHA)", 0.23);
+          drawDust(time, 0.55);
+        }
+      }
+
+      function cover(image, x, y, w, h, options = {}) {
+        const { radius = 0, zoom = 1, alpha = 1, tint = 0 } = options;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.clip();
+        if (!image?.complete || !image.naturalWidth) {
+          const fallback = ctx.createLinearGradient(x, y, x + w, y + h);
+          fallback.addColorStop(0, "#c4a4ae");
+          fallback.addColorStop(0.52, "#68555c");
+          fallback.addColorStop(1, ink);
+          ctx.fillStyle = fallback;
+          ctx.fillRect(x, y, w, h);
+        } else {
+          const ratio = image.naturalWidth / image.naturalHeight;
+          const boxRatio = w / h;
+          let sw = image.naturalWidth;
+          let sh = image.naturalHeight;
+          if (ratio > boxRatio) sw = sh * boxRatio;
+          else sh = sw / boxRatio;
+          sw /= zoom;
+          sh /= zoom;
+          const sx = (image.naturalWidth - sw) / 2;
+          const sy = (image.naturalHeight - sh) / 2;
+          ctx.filter = "grayscale(1) contrast(1.04)";
+          ctx.drawImage(image, sx, sy, sw, sh, x, y, w, h);
+          ctx.filter = "none";
+          ctx.fillStyle = "rgba(136,54,79,0.07)";
+          ctx.fillRect(x, y, w, h);
+        }
+        if (tint) {
+          ctx.fillStyle = `rgba(23,23,25,${tint})`;
+          ctx.fillRect(x, y, w, h);
+        }
+        ctx.restore();
+      }
+
+      function roundedBox(x, y, w, h, radius, fill, stroke = null) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      function ribbon(time, color, offset = 0, alpha = 0.5) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.moveTo(-100, 760 + offset);
+        ctx.bezierCurveTo(420, 120 + Math.sin(time / 850) * 80 + offset, 1030, 990 - offset, 1520, 300 + Math.cos(time / 1050) * 90);
+        ctx.bezierCurveTo(1710, 110 + offset, 1860, 620 - offset, 2020, 180 + Math.sin(time / 1200) * 80);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function sceneHook(p, time) {
+        background(ink, time);
+        const enter = easeOut((p + 0.08) / 0.52);
+        const drift = (1 - enter) * 115;
+        ribbon(time, roseLight, Math.sin(time / 900) * 75, 0.3);
+        ctx.save();
+        ctx.translate(1500, 240);
+        ctx.rotate(time / 5200);
+        ctx.strokeStyle = "rgba(198,125,145,0.35)";
+        ctx.lineWidth = 1;
+        for (let index = 0; index < 5; index += 1) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 180 + index * 44, 70 + index * 18, index * 0.12, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+        write("VOTRE STYLE", 160, 362 + drift, { size: 31, weight: 700, color: roseLight, alpha: enter, spacing: 5 });
+        writeKinetic("N'EST PAS", 150, 500 + drift, p + 0.08, { size: 126, family: "serif", color: paper, gap: 18, shadow: 16 });
+        writeKinetic("UN HASARD.", 150, 638 + drift, p - 0.08, { size: 126, family: "serif", color: paper, gap: 18, shadow: 16 });
+        line(160, 748, 540, 748, `rgba(198,125,145,${enter * 0.8})`, 2);
+        write("ET SI LE BEAU DEVENAIT UNE SIGNATURE ?", 160, 806, { size: 22, color: gray, alpha: easeOut((p - 0.25) / 0.5), spacing: 2 });
+        write("LUNA ATELIER  /  FILM DE MARQUE", 160, 968, { size: 13, weight: 700, color: "#79747a", alpha: enter, spacing: 2 });
+      }
+
+      function sceneTension(p, time) {
+        background("#211d20", time, true);
+        const enter = easeOut(p / 0.36);
+        writeKinetic("TROP DE BRUIT.", 150, 220, p + 0.04, { size: 90, family: "serif", color: paper, stagger: 0.09, duration: 0.22, gap: 12, shadow: 14 });
+        writeKinetic("TROP DE CHOIX.", 150, 330, p - 0.12, { size: 90, family: "serif", color: roseLight, stagger: 0.09, duration: 0.22, gap: 12, shadow: 18 });
+
+        const cards = [
+          { title: "NOUVEAUTÉ", sub: "Encore une tendance", x: 170, y: 505, rotate: -0.035 },
+          { title: "À DÉCOUVRIR", sub: "Toujours plus", x: 755, y: 590, rotate: 0.028 },
+          { title: "À CHOISIR", sub: "Qu'est-ce qui vous ressemble ?", x: 1340, y: 492, rotate: -0.022 }
+        ];
+        cards.forEach((card, index) => {
+          const cardIn = easeOut((p - index * 0.13) / 0.34);
+          ctx.save();
+          ctx.globalAlpha = cardIn * 0.94;
+          ctx.translate(card.x + (1 - cardIn) * (index % 2 ? -140 : 140), card.y + Math.sin(time / 400 + index) * 9);
+          ctx.rotate(card.rotate);
+          roundedBox(-220, -72, 440, 144, 4, "rgba(243,240,241,0.055)", "rgba(243,240,241,0.19)");
+          ctx.fillStyle = rose;
+          ctx.fillRect(-220, -72, 4, 144);
+          write(card.title, -185, -14, { size: 24, weight: 700, color: paper });
+          write(card.sub, -185, 29, { size: 15, color: gray });
+          ctx.restore();
+        });
+        ctx.save();
+        ctx.globalAlpha = 0.2 * (1 - smooth(p));
+        ctx.strokeStyle = roseLight;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 12; i += 1) {
+          const x = ((i * 193 + time * 0.22) % (width + 200)) - 100;
+          ctx.beginPath();
+          ctx.moveTo(x, 430);
+          ctx.lineTo(x - 180, 850);
+          ctx.stroke();
+        }
+        ctx.restore();
+        write("Et si l'essentiel était de mieux choisir ?", 150, 876, { size: 24, color: paper, alpha: easeOut((p - 0.58) / 0.3) });
+      }
+
+      function sceneReveal(p, time) {
+        background(ink, time);
+        const open = easeOut(p / 0.55);
+        const radius = 28 + open * 315;
+        glow(960, 505, 500, "rgba(136,54,79,ALPHA)", 0.35 * open);
+        ctx.save();
+        ctx.translate(960, 500);
+        ctx.rotate(time / 2800);
+        ctx.strokeStyle = `rgba(198,125,145,${0.76 * open})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, -0.6, Math.PI * 1.74);
+        ctx.stroke();
+        ctx.setLineDash([6, 14]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius + 25, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        const rays = 34;
+        ctx.save();
+        ctx.globalAlpha = 0.12 * open;
+        ctx.strokeStyle = roseLight;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < rays; i += 1) {
+          const angle = (i / rays) * Math.PI * 2 + time / 2700;
+          ctx.beginPath();
+          ctx.moveTo(960 + Math.cos(angle) * radius * 0.45, 500 + Math.sin(angle) * radius * 0.45);
+          ctx.lineTo(960 + Math.cos(angle) * (radius + 190), 500 + Math.sin(angle) * (radius + 190));
+          ctx.stroke();
+        }
+        ctx.restore();
+        const markReveal = easeOut((p - 0.12) / 0.34);
+        write("L", 960, 492, { size: 178, family: "serif", color: paper, align: "center", alpha: markReveal, shadow: 22, scale: 0.72 + markReveal * 0.28, rotation: (1 - markReveal) * -0.18, blur: (1 - markReveal) * 12 });
+        write("UNE AUTRE FAÇON DE CHOISIR", 960, 800, { size: 22, weight: 700, color: roseLight, align: "center", alpha: easeOut((p - 0.35) / 0.4), spacing: 4 });
+        write("LUNA ATELIER", 960, 865, { size: 37, weight: 700, color: paper, align: "center", alpha: easeOut((p - 0.52) / 0.38), spacing: 6 });
+      }
+
+      function sceneUnivers(p, time) {
+        background(paper, time, false);
+        const intro = easeOut(p / 0.3);
+        write("QUATRE UNIVERS.", 130, 120, { size: 25, weight: 700, color: rose, alpha: intro, spacing: 4 });
+        write("Une même exigence du beau.", 130, 178, { size: 51, family: "serif", color: ink, alpha: intro });
+        line(130, 230, 1790, 230, "rgba(23,23,25,0.18)", 1);
+
+        const items = [
+          { key: "mode", label: "MODE", detail: "Lignes essentielles", x: 130 },
+          { key: "accessoires", label: "ACCESSOIRES", detail: "Détails choisis", x: 570 },
+          { key: "maison", label: "MAISON", detail: "Objets de caractère", x: 1010 },
+          { key: "beaute", label: "BEAUTÉ", detail: "Rituels personnels", x: 1450 }
+        ];
+        items.forEach((item, index) => {
+          const cardIn = easeOut((p - index * 0.12) / 0.34);
+          const float = Math.sin(time / 460 + index * 1.6) * 12;
+          const x = item.x + (1 - cardIn) * (index % 2 ? -110 : 110);
+          const y = 290 + (1 - cardIn) * 90 + float;
+          ctx.save();
+          ctx.globalAlpha = cardIn;
+          ctx.translate(x + 170, y + 232.5);
+          ctx.rotate((index % 2 ? 1 : -1) * (1 - cardIn) * 0.045 + Math.sin(time / 1500 + index) * 0.006);
+          ctx.scale(0.94 + cardIn * 0.06, 0.94 + cardIn * 0.06);
+          cover(photos[item.key], -170, -232.5, 340, 465, { radius: 2, zoom: 1.06 + smooth(p) * 0.08, tint: 0.08, alpha: cardIn });
+          ctx.fillStyle = "rgba(23,23,25,0.2)";
+          ctx.fillRect(-170, 87.5, 340, 145);
+          write(`0${index + 1}`, -148, -204.5, { size: 14, weight: 700, color: paper, spacing: 2, alpha: cardIn });
+          write(item.label, -150, 137.5, { size: 25, weight: 700, color: paper, spacing: 2, alpha: cardIn });
+          write(item.detail, -150, 179.5, { size: 16, color: "#e4dfe1", alpha: cardIn });
+          ctx.restore();
+        });
+        write("MODE  /  ACCESSOIRES  /  MAISON  /  BEAUTÉ", 130, 845, { size: 17, weight: 700, color: rose, alpha: intro, spacing: 2 });
+        write("Luna Atelier", 1790, 845, { size: 18, family: "serif", color: "#6e6970", align: "right", alpha: intro });
+      }
+
+      function sceneSelection(p, time) {
+        background("#e9e5e7", time, false);
+        const enter = easeOut(p / 0.38);
+        glow(1400, 530, 570, "rgba(136,54,79,ALPHA)", 0.13);
+        write("PAS PLUS.", 140, 180, { size: 22, weight: 700, color: rose, alpha: enter, spacing: 5 });
+        write("MIEUX CHOISI.", 140, 265, { size: 77, family: "serif", color: ink, alpha: enter, shadow: 10 });
+        write("Des pièces à découvrir, à porter, à garder.", 145, 333, { size: 23, color: "#69646b", alpha: enter });
+
+        const layout = [
+          { image: "accessoires", x: 940, y: 105, w: 520, h: 650, rotate: -0.055 },
+          { image: "mode", x: 1270, y: 370, w: 390, h: 450, rotate: 0.045 },
+          { image: "maison", x: 690, y: 510, w: 370, h: 300, rotate: -0.02 }
+        ];
+        layout.forEach((card, index) => {
+          const cardIn = easeOut((p - 0.12 - index * 0.12) / 0.38);
+          const float = Math.sin(time / 700 + index * 1.7) * 18;
+          const cardScale = 0.92 + cardIn * 0.08 + Math.sin(time / 1100 + index) * 0.012;
+          ctx.save();
+          ctx.globalAlpha = cardIn;
+          ctx.translate(card.x + card.w / 2, card.y + card.h / 2 + (1 - cardIn) * 120 + float);
+          ctx.rotate(card.rotate * (1 - cardIn * 0.65) + Math.sin(time / 1500 + index) * 0.012);
+          ctx.scale(cardScale, cardScale);
+          cover(photos[card.image], -card.w / 2, -card.h / 2, card.w, card.h, { radius: 2, zoom: 1.08 + smooth(p) * 0.12, tint: 0.06, alpha: cardIn });
+          ctx.strokeStyle = "rgba(243,240,241,0.5)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-card.w / 2 + 12, -card.h / 2 + 12, card.w - 24, card.h - 24);
+          ctx.restore();
+        });
+        ribbon(time, rose, 80, 0.34);
+        write("UNE SÉLECTION QUI PARLE DE VOUS.", 145, 900, { size: 20, weight: 700, color: rose, alpha: easeOut((p - 0.5) / 0.3), spacing: 2.5 });
+        write("LUNA ATELIER  ·  03 / 04", 1775, 960, { size: 13, weight: 700, color: "#77727a", align: "right", alpha: enter, spacing: 2 });
+      }
+
+      function sceneSignature(p, time) {
+        background(ink, time, true);
+        const reveal = easeOut(p / 0.55);
+        ribbon(time, roseLight, Math.sin(time / 800) * 80, 0.42);
+        glow(960, 510, 470, "rgba(136,54,79,ALPHA)", 0.3 * reveal);
+        const rings = 5;
+        ctx.save();
+        ctx.translate(960, 490);
+        ctx.rotate(-time / 6500);
+        ctx.strokeStyle = `rgba(198,125,145,${0.35 * reveal})`;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < rings; i += 1) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 250 + i * 55, 100 + i * 28, i * 0.16, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+        write("DU STYLE.", 960, 430, { size: 30, weight: 700, color: roseLight, align: "center", alpha: reveal, spacing: 6 });
+        write("DE LA SINGULARITÉ.", 960, 535, { size: 72, family: "serif", color: paper, align: "center", alpha: reveal, shadow: 18 });
+        write("DU BEAU.", 960, 640, { size: 82, family: "serif", color: paper, align: "center", alpha: easeOut((p - 0.12) / 0.48), shadow: 20 });
+        line(740, 728, 1180, 728, `rgba(198,125,145,${0.8 * reveal})`, 2);
+        write("L'essentiel, avec du caractère.", 960, 790, { size: 23, color: gray, align: "center", alpha: easeOut((p - 0.22) / 0.5) });
+      }
+
+      function sceneFinal(p, time) {
+        background(ink, time, true);
+        const reveal = easeOut(p / 0.34);
+        const slowScale = 0.82 + smooth(p) * 0.18;
+        ribbon(time, roseLight, 0, 0.36);
+        ribbon(time * 1.18, rose, Math.sin(time / 700) * 115, 0.22);
+        glow(960, 430, 480, "rgba(136,54,79,ALPHA)", 0.26 * reveal);
+        ctx.save();
+        ctx.translate(960, 420);
+        ctx.rotate(Math.sin(time / 900) * 0.018 + (1 - reveal) * -0.16);
+        ctx.scale(slowScale, slowScale);
+        ctx.strokeStyle = `rgba(198,125,145,${0.75 * reveal})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 112, -0.55, Math.PI * 1.74);
+        ctx.stroke();
+        write("L", 0, -4, { size: 132, family: "serif", color: paper, align: "center", alpha: reveal, scale: 0.8 + reveal * 0.2, blur: (1 - reveal) * 9 });
+        ctx.restore();
+        write("LUNA ATELIER", 960, 590, { size: 46, weight: 700, color: paper, align: "center", alpha: reveal, spacing: 8, shadow: 18 });
+        line(755, 660, 1165, 660, `rgba(198,125,145,${0.8 * reveal})`, 2);
+        write("Le beau, au quotidien.", 960, 725, { size: 36, family: "serif", color: roseLight, align: "center", alpha: reveal });
+        roundedBox(810, 807, 300, 58, 2, `rgba(136,54,79,${reveal})`);
+        write("DÉCOUVRIR LA COLLECTION", 960, 836, { size: 14, weight: 700, color: paper, align: "center", alpha: reveal, spacing: 1.6 });
+        write("UNE SÉLECTION · UNE ALLURE · UNE SIGNATURE", 960, 965, { size: 13, weight: 600, color: "#888188", align: "center", alpha: reveal, spacing: 2.6 });
+      }
+
+      const scenes = [sceneHook, sceneTension, sceneReveal, sceneUnivers, sceneSelection, sceneSignature, sceneFinal];
+
+      function sceneAt(time) {
+        let index = 0;
+        while (index < sceneMarks.length - 2 && time >= sceneMarks[index + 1]) index += 1;
+        const start = sceneMarks[index];
+        const end = sceneMarks[index + 1];
+        return { index, progress: clamp((time - start) / (end - start)), duration: end - start };
+      }
+
+      function transitionSweep(progress, time) {
+        if (progress > 0.14) return;
+        const sweep = clamp(progress / 0.14);
+        const x = -width * 0.2 + sweep * width * 1.4;
+        const alpha = (1 - easeOut(sweep)) * 0.34;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, height / 2 + Math.sin(time / 500) * 18);
+        ctx.rotate(-0.13);
+        const beam = ctx.createLinearGradient(-150, 0, 150, 0);
+        beam.addColorStop(0, "rgba(198,125,145,0)");
+        beam.addColorStop(0.5, "rgba(198,125,145,0.9)");
+        beam.addColorStop(1, "rgba(198,125,145,0)");
+        ctx.fillStyle = beam;
+        ctx.fillRect(-150, -height, 300, height * 2);
+        ctx.restore();
+      }
+
+      function renderFrame(time) {
+        const current = clamp(time, 0, duration - 1);
+        const { index, progress } = sceneAt(current);
+        scenes[index](progress, current * 1.25);
+        if (index > 0 && progress < 0.028) {
+          ctx.fillStyle = `rgba(23,23,25,${1 - progress / 0.028})`;
+          ctx.fillRect(0, 0, width, height);
+        }
+        transitionSweep(progress, current);
+        trackFill.style.width = `${(current / duration) * 100}%`;
+        currentTimeLabel.textContent = `${String(Math.floor(current / 60000)).padStart(2, "0")}:${String(Math.floor((current % 60000) / 1000)).padStart(2, "0")}`;
+        sceneLabel.textContent = sceneNames[index];
+      }
+
+      function ensureAudio() {
+        if (audioContext) return audioContext.resume();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) throw new Error("Audio Web indisponible");
+        audioContext = new AudioContextClass();
+        audioMaster = audioContext.createGain();
+        audioMaster.gain.value = soundToggle.checked ? (narrationToggle.checked ? 0.75 : 0.95) : 0;
+        const filter = audioContext.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 9200;
+        filter.Q.value = 0.25;
+        audioMaster.connect(filter);
+        filter.connect(audioContext.destination);
+        audioDestination = audioContext.createMediaStreamDestination();
+        filter.connect(audioDestination);
+
+        percussionBuffer = audioContext.createBuffer(1, Math.ceil(audioContext.sampleRate * 0.3), audioContext.sampleRate);
+        const noise = percussionBuffer.getChannelData(0);
+        for (let index = 0; index < noise.length; index += 1) {
+          noise[index] = (Math.random() * 2 - 1) * (1 - index / noise.length);
+        }
+
+        voiceGain = audioContext.createGain();
+        voiceGain.gain.value = 0.92;
+        const voiceCompressor = audioContext.createDynamicsCompressor();
+        voiceCompressor.threshold.value = -18;
+        voiceCompressor.knee.value = 8;
+        voiceCompressor.ratio.value = 3;
+        voiceCompressor.attack.value = 0.004;
+        voiceCompressor.release.value = 0.16;
+        voiceGain.connect(voiceCompressor);
+        voiceCompressor.connect(audioContext.destination);
+        voiceCompressor.connect(audioDestination);
+
+        [55, 110, 164.81, 220].forEach((frequency, index) => {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = index === 1 ? "sine" : "triangle";
+          oscillator.frequency.value = frequency;
+          gain.gain.value = [0.018, 0.012, 0.008, 0.005][index];
+          oscillator.connect(gain);
+          gain.connect(audioMaster);
+          oscillator.start();
+        });
+        return audioContext.resume();
+      }
+
+      function updateMusicLevel() {
+        if (!audioMaster || !audioContext || audioContext.state === "closed") return;
+        const level = soundToggle.checked ? (narrationToggle.checked ? 0.75 : 0.95) : 0;
+        audioMaster.gain.setTargetAtTime(level, audioContext.currentTime, 0.12);
+      }
+
+      async function loadNarration() {
+        if (narrationBuffers) return narrationBuffers;
+        if (!narrationLoadPromise) {
+          narrationLoadPromise = Promise.all(narrationClips.map(async ({ file }) => {
+            const response = await fetch(file);
+            if (!response.ok) throw new Error(`Impossible de charger ${file}`);
+            return audioContext.decodeAudioData(await response.arrayBuffer());
+          })).catch((error) => {
+            narrationLoadPromise = null;
+            throw error;
+          });
+        }
+        narrationBuffers = await narrationLoadPromise;
+        return narrationBuffers;
+      }
+
+      function stopNarration() {
+        narrationSources.forEach((source) => {
+          try { source.stop(); } catch { /* The voice clip may have already ended. */ }
+          source.disconnect();
+        });
+        narrationSources = [];
+      }
+
+      async function startNarration(startElapsed = 0) {
+        if (!narrationToggle.checked) return;
+        await ensureAudio();
+        const buffers = await loadNarration();
+        stopNarration();
+        const anchor = audioContext.currentTime + 0.08;
+
+        narrationClips.forEach((clip, index) => {
+          const sceneStart = sceneMarks[clip.scene];
+          const offset = Math.max(0, (startElapsed - sceneStart) / 1000);
+          if (offset >= buffers[index].duration) return;
+          const source = audioContext.createBufferSource();
+          source.buffer = buffers[index];
+          source.connect(voiceGain);
+          source.start(anchor + Math.max(0, (sceneStart - startElapsed) / 1000), offset);
+          source.onended = () => source.disconnect();
+          narrationSources.push(source);
+        });
+      }
+
+      function impact(strength = 1) {
+        if (!audioContext || !audioMaster || audioContext.state !== "running") return;
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(118, now);
+        oscillator.frequency.exponentialRampToValueAtTime(43, now + 0.24);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.4 * strength, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+        oscillator.connect(gain);
+        gain.connect(audioMaster);
+        oscillator.start(now);
+        oscillator.stop(now + 0.36);
+      }
+
+      function noiseHit(cutoff, volume, length) {
+        if (!audioContext || !audioMaster || !percussionBuffer || audioContext.state !== "running") return;
+        const now = audioContext.currentTime;
+        const source = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        const gain = audioContext.createGain();
+        source.buffer = percussionBuffer;
+        filter.type = "highpass";
+        filter.frequency.value = cutoff;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioMaster);
+        source.start(now);
+        source.stop(now + length + 0.01);
+      }
+
+      function bassNote(frequency, strength = 1) {
+        if (!audioContext || !audioMaster || audioContext.state !== "running") return;
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(frequency * 1.35, now);
+        oscillator.frequency.exponentialRampToValueAtTime(frequency, now + 0.055);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.15 * strength, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+        oscillator.connect(gain);
+        gain.connect(audioMaster);
+        oscillator.start(now);
+        oscillator.stop(now + 0.25);
+      }
+
+      function chime(frequency = 523.25) {
+        if (!audioContext || !audioMaster || audioContext.state !== "running") return;
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+        oscillator.connect(gain);
+        gain.connect(audioMaster);
+        oscillator.start(now);
+        oscillator.stop(now + 0.65);
+      }
+
+      function scoreTick(time) {
+        if (!soundToggle.checked || !audioContext || audioContext.state !== "running") return;
+        const step = Math.floor(time / 315);
+        if (step <= musicStep) return;
+        for (let currentStep = musicStep + 1; currentStep <= step; currentStep += 1) {
+          const beat = currentStep % 8;
+          const bar = Math.floor(currentStep / 8);
+          const energy = 0.78 + 0.2 * clamp(time / duration);
+          if (beat === 0 || beat === 4) impact(energy);
+          if (beat === 2 || beat === 6) noiseHit(1600, 0.16 * energy, 0.17);
+          noiseHit(6500, (beat % 2 === 0 ? 0.045 : 0.026) * energy, 0.055);
+          if ([0, 3, 4, 7].includes(beat)) {
+            const roots = [55, 49, 41.2, 46.25];
+            const interval = { 0: 1, 3: 1.5, 4: 1.25, 7: 1.5 }[beat];
+            bassNote(roots[bar % roots.length] * interval, energy);
+          }
+          if (beat === 1 || beat === 5) chime([392, 493.88, 587.33, 659.25][bar % 4]);
+        }
+        musicStep = step;
+      }
+
+      async function play(fromStart = false) {
+        if (fromStart || elapsed >= duration) {
+          elapsed = 0;
+          musicStep = -1;
+        }
+        if (soundToggle.checked || narrationToggle.checked) await ensureAudio();
+        if ((fromStart || elapsed === 0) && narrationToggle.checked) await startNarration(0);
+        playing = true;
+        playbackStart = performance.now() - elapsed;
+        playButton.textContent = "Mettre en pause";
+        requestAnimationFrame(animate);
+      }
+
+      function animate(now) {
+        if (!playing) return;
+        elapsed = now - playbackStart;
+        if (elapsed >= duration) {
+          elapsed = duration;
+          renderFrame(duration - 1);
+          playing = false;
+          playButton.textContent = "Revoir le film";
+          if (recording && recorder?.state === "recording") recorder.stop();
+          return;
+        }
+        renderFrame(elapsed);
+        scoreTick(elapsed);
+        requestAnimationFrame(animate);
+      }
+
+      function stopAudio() {
+        if (audioContext?.state === "running") audioContext.suspend();
+      }
+
+      playButton.addEventListener("click", async () => {
+        if (playing) {
+          playing = false;
+          playButton.textContent = "Reprendre le film";
+          stopAudio();
+          return;
+        }
+        try {
+          await play(elapsed >= duration);
+        } catch (error) {
+          statusLabel.textContent = "La voix française n'a pas pu être chargée. Vérifie le dossier audio.";
+        }
+      });
+
+      soundToggle.addEventListener("change", async () => {
+        if (soundToggle.checked && playing) {
+          try { await ensureAudio(); }
+          catch { statusLabel.textContent = "La musique n'est pas prise en charge par ce navigateur."; }
+        }
+        updateMusicLevel();
+      });
+
+      narrationToggle.addEventListener("change", async () => {
+        if (!narrationToggle.checked) {
+          stopNarration();
+          updateMusicLevel();
+          return;
+        }
+        updateMusicLevel();
+        if (playing) {
+          try { await startNarration(elapsed); }
+          catch { statusLabel.textContent = "La voix française n'a pas pu être chargée. Vérifie le dossier audio."; }
+        }
+      });
+
+      recordButton.addEventListener("click", async () => {
+        if (!("MediaRecorder" in window) || !canvas.captureStream) {
+          statusLabel.textContent = "L'export vidéo n'est pas pris en charge par ce navigateur.";
+          return;
+        }
+        if (recording) return;
+
+        try {
+          elapsed = 0;
+          musicStep = -1;
+          renderFrame(0);
+          if (soundToggle.checked || narrationToggle.checked) await ensureAudio();
+          if (narrationToggle.checked) await loadNarration();
+          const videoStream = canvas.captureStream(30);
+          const tracks = [...videoStream.getVideoTracks()];
+          if ((soundToggle.checked || narrationToggle.checked) && audioDestination) tracks.push(...audioDestination.stream.getAudioTracks());
+          activeStream = new MediaStream(tracks);
+          const mimeType = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+            .find((type) => MediaRecorder.isTypeSupported(type));
+          recorder = new MediaRecorder(activeStream, mimeType ? { mimeType } : undefined);
+          const chunks = [];
+          recorder.ondataavailable = (event) => {
+            if (event.data.size) chunks.push(event.data);
+          };
+          recorder.onstop = () => {
+            const video = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+            const url = URL.createObjectURL(video);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Luna-Atelier-Film-16x9.webm";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            activeStream?.getTracks().forEach((track) => track.stop());
+            activeStream = null;
+            if (audioContext) {
+              audioContext.close();
+              audioContext = null;
+              audioDestination = null;
+              audioMaster = null;
+            }
+            recording = false;
+            recordButton.disabled = false;
+            recordButton.textContent = "Exporter la vidéo";
+            playButton.disabled = false;
+            statusLabel.textContent = soundToggle.checked
+              ? "Film WebM avec bande-son originale téléchargé."
+              : "Film WebM téléchargé, sans bande-son.";
+          };
+          recorder.onerror = () => {
+            statusLabel.textContent = "L'enregistrement a échoué. Réessayez dans un navigateur récent.";
+            recording = false;
+            recordButton.disabled = false;
+            recordButton.textContent = "Exporter la vidéo";
+            playButton.disabled = false;
+          };
+          recorder.start(1000);
+          recording = true;
+          recordButton.disabled = true;
+          recordButton.textContent = "Enregistrement · 01:00";
+          playButton.disabled = true;
+          statusLabel.textContent = "Le film dure 60 secondes. Garde cette page ouverte jusqu'à la fin de l'export.";
+          await play(true);
+        } catch (error) {
+          recording = false;
+          recordButton.disabled = false;
+          recordButton.textContent = "Exporter la vidéo";
+          playButton.disabled = false;
+          statusLabel.textContent = narrationToggle.checked
+            ? "Impossible de charger la voix. Vérifie le dossier audio puis relance l'export."
+            : "Impossible de démarrer l'export dans ce navigateur.";
+          activeStream?.getTracks().forEach((track) => track.stop());
+          activeStream = null;
+        }
+      });
+
+      drawDust(0, 0.5);
+      renderFrame(0);
+    </script>
+  </body>
+</html>

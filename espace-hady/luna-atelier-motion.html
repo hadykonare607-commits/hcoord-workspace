@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171719" />
+    <title>Luna Atelier | Motion design</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #171719;
+        --ink-soft: #252327;
+        --rose: #88364f;
+        --rose-light: #c67d91;
+        --paper: #f3f0f1;
+        --muted: #aaa4aa;
+        --line: rgba(255,255,255,0.12);
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: "Manrope", "Avenir Next", Avenir, sans-serif;
+      }
+
+      .studio {
+        width: min(1180px, 100%);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 34px 28px 28px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .monogram {
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(198,125,145,0.7);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--rose-light);
+        font-family: Georgia, serif;
+        font-size: 22px;
+      }
+
+      .wordmark span {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .wordmark strong {
+        display: block;
+        margin-top: 3px;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .format {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .format::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--rose-light);
+      }
+
+      .work-area {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        align-items: center;
+        justify-items: center;
+        gap: 54px;
+        padding: 26px 0;
+      }
+
+      .preview-wrap {
+        width: min(100%, 405px);
+        position: relative;
+      }
+
+      .preview-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 14% -18%;
+        z-index: 0;
+        background: radial-gradient(ellipse, rgba(136,54,79,0.28), transparent 68%);
+        pointer-events: none;
+      }
+
+      canvas {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 5px;
+        background: var(--paper);
+        box-shadow: 0 34px 90px rgba(0,0,0,0.45);
+      }
+
+      .controls {
+        width: 100%;
+        display: grid;
+        gap: 20px;
+      }
+
+      .controls-label {
+        margin: 0;
+        color: var(--rose-light);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .controls h1 {
+        margin: 10px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 400;
+        line-height: 1.05;
+      }
+
+      .controls-copy {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.75;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .timeline-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .track {
+        height: 2px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.16);
+      }
+
+      .track-fill {
+        width: 0;
+        height: 100%;
+        background: var(--rose-light);
+        transform-origin: left center;
+      }
+
+      .actions {
+        display: grid;
+        gap: 10px;
+      }
+
+      .action-button {
+        min-height: 48px;
+        padding: 0 18px;
+        border: 1px solid rgba(255,255,255,0.22);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--paper);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .action-button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: var(--rose-light);
+      }
+
+      .action-button:focus-visible {
+        outline: 2px solid var(--rose-light);
+        outline-offset: 3px;
+      }
+
+      .action-button.primary {
+        border-color: var(--rose);
+        background: var(--rose);
+      }
+
+      .action-button.primary:hover:not(:disabled) {
+        background: #9c435e;
+      }
+
+      .action-button:disabled {
+        opacity: 0.65;
+        cursor: progress;
+      }
+
+      .status {
+        min-height: 18px;
+        margin: 0;
+        color: var(--rose-light);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .credits {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: #77727a;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 760px) {
+        .studio { padding: 18px 16px 20px; }
+        .topline { padding-bottom: 16px; }
+        .format { font-size: 9px; }
+        .work-area {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 22px;
+          padding: 22px 0;
+        }
+        .preview-wrap { width: min(100%, 340px); }
+        .controls { max-width: 420px; }
+        .controls h1 { font-size: 34px; }
+        .credits { font-size: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="studio">
+      <header class="topline">
+        <div class="wordmark">
+          <div class="monogram" aria-hidden="true">L</div>
+          <div>
+            <span>Maison de sélection</span>
+            <strong>Luna Atelier</strong>
+          </div>
+        </div>
+        <div class="format">Film de marque · 9:16</div>
+      </header>
+
+      <section class="work-area" aria-label="Aperçu du motion design">
+        <div class="preview-wrap">
+          <canvas id="film" width="1080" height="1920" aria-label="Vidéo promotionnelle animée Luna Atelier"></canvas>
+        </div>
+
+        <div class="controls">
+          <div>
+            <p class="controls-label">Motion design · Édition luxe</p>
+            <h1>Le beau, au quotidien.</h1>
+            <p class="controls-copy">Une signature visuelle sobre et éditoriale, portée par un rose profond, un noir encre et des nuances de gris.</p>
+          </div>
+
+          <div class="timeline" aria-label="Progression de la vidéo">
+            <div class="timeline-meta">
+              <span id="current-time">00:00</span>
+              <span>00:18</span>
+            </div>
+            <div class="track"><div class="track-fill" id="track-fill"></div></div>
+          </div>
+
+          <div class="actions">
+            <button class="action-button primary" id="play-button" type="button">Lire l’animation</button>
+            <button class="action-button" id="record-button" type="button">Enregistrer la vidéo</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer class="credits">
+        <span>Luna Atelier</span>
+        <span>Une sélection, une allure, une signature.</span>
+      </footer>
+    </main>
+
+    <script>
+      const canvas = document.getElementById("film");
+      const context = canvas.getContext("2d");
+      const playButton = document.getElementById("play-button");
+      const recordButton = document.getElementById("record-button");
+      const trackFill = document.getElementById("track-fill");
+      const currentTimeLabel = document.getElementById("current-time");
+      const statusLabel = document.getElementById("status");
+      const duration = 18000;
+      const sceneLength = duration / 5;
+      const rose = "#88364f";
+      const roseLight = "#c67d91";
+      const paper = "#f3f0f1";
+      const ink = "#171719";
+      let playbackStart = 0;
+      let elapsed = 0;
+      let playing = false;
+      let recorder = null;
+      let recording = false;
+
+      const productPhoto = new Image();
+      productPhoto.crossOrigin = "anonymous";
+      productPhoto.src = "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=85";
+      productPhoto.onload = () => drawFrame(elapsed);
+
+      const fragrancePhoto = new Image();
+      fragrancePhoto.crossOrigin = "anonymous";
+      fragrancePhoto.src = "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85";
+      fragrancePhoto.onload = () => drawFrame(elapsed);
+
+      const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+      const easeOut = (value) => 1 - Math.pow(1 - clamp(value), 3);
+
+      function setFont(size, family = "sans", weight = 500) {
+        const fontFamily = family === "serif" ? 'Georgia, "Times New Roman", serif' : '"Manrope", "Avenir Next", Avenir, sans-serif';
+        context.font = `${weight} ${size}px ${fontFamily}`;
+      }
+
+      function text(value, x, y, options = {}) {
+        const { size = 42, family = "sans", weight = 500, color = ink, align = "left", alpha = 1, spacing = 0 } = options;
+        context.save();
+        context.globalAlpha = alpha;
+        context.fillStyle = color;
+        context.textAlign = align;
+        context.textBaseline = "middle";
+        setFont(size, family, weight);
+        if (spacing && "letterSpacing" in context) context.letterSpacing = `${spacing}px`;
+        context.fillText(value, x, y);
+        context.restore();
+      }
+
+      function roundedRect(x, y, width, height, radius, fill) {
+        context.beginPath();
+        context.roundRect(x, y, width, height, radius);
+        context.fillStyle = fill;
+        context.fill();
+      }
+
+      function drawCover(image, x, y, width, height, radius = 0, scale = 1) {
+        if (!image.complete || !image.naturalWidth) {
+          context.save();
+          context.beginPath();
+          context.roundRect(x, y, width, height, radius);
+          context.clip();
+          const gradient = context.createLinearGradient(x, y, x + width, y + height);
+          gradient.addColorStop(0, "#d8cbd0");
+          gradient.addColorStop(0.52, "#a88791");
+          gradient.addColorStop(1, "#41343a");
+          context.fillStyle = gradient;
+          context.fillRect(x, y, width, height);
+          context.restore();
+          return;
+        }
+
+        const imageRatio = image.naturalWidth / image.naturalHeight;
+        const boxRatio = width / height;
+        let sourceWidth = image.naturalWidth;
+        let sourceHeight = image.naturalHeight;
+        if (imageRatio > boxRatio) sourceWidth = image.naturalHeight * boxRatio;
+        else sourceHeight = image.naturalWidth / boxRatio;
+        sourceWidth /= scale;
+        sourceHeight /= scale;
+        const sourceX = (image.naturalWidth - sourceWidth) / 2;
+        const sourceY = (image.naturalHeight - sourceHeight) / 2;
+
+        context.save();
+        context.beginPath();
+        context.roundRect(x, y, width, height, radius);
+        context.clip();
+        context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, x, y, width, height);
+        context.restore();
+      }
+
+      function drawBackground(color, accent = false) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        if (!accent) return;
+        const glow = context.createRadialGradient(540, 700, 40, 540, 700, 1000);
+        glow.addColorStop(0, "rgba(198,125,145,0.17)");
+        glow.addColorStop(1, "rgba(198,125,145,0)");
+        context.fillStyle = glow;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function drawRule(y, x = 120, width = 840, color = "rgba(23,23,25,0.18)") {
+        context.fillStyle = color;
+        context.fillRect(x, y, width, 2);
+      }
+
+      function drawSceneOne(progress) {
+        drawBackground(ink, true);
+        const reveal = easeOut((progress + 0.2) / 0.62);
+        const drift = (1 - reveal) * 55;
+        context.save();
+        context.translate(540, 780);
+        context.rotate((1 - reveal) * -0.22);
+        context.strokeStyle = `rgba(198,125,145,${0.58 * reveal})`;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(0, 0, 245 + reveal * 22, -0.8, 4.65);
+        context.stroke();
+        context.restore();
+
+        context.save();
+        context.globalAlpha = reveal;
+        context.fillStyle = roseLight;
+        context.fillRect(540 - drift, 530, 2, 95);
+        context.restore();
+        text("LUNA", 540, 765 + drift, { size: 130, family: "serif", color: paper, align: "center", alpha: reveal });
+        text("ATELIER", 540, 875 + drift, { size: 31, weight: 600, color: roseLight, align: "center", alpha: reveal, spacing: 12 });
+        text("LE BEAU, AU QUOTIDIEN.", 540, 1210, { size: 23, color: paper, align: "center", alpha: easeOut((progress - 0.18) / 0.55), spacing: 4 });
+        text("MAISON DE SÉLECTION", 540, 1740, { size: 16, color: "#aaa4aa", align: "center", alpha: reveal, spacing: 4 });
+      }
+
+      function drawSceneTwo(progress) {
+        drawBackground(paper);
+        const reveal = easeOut(progress / 0.52);
+        const imageY = 350 + (1 - reveal) * 120;
+        text("L'ART DES", 120, 185, { size: 24, weight: 700, color: rose, alpha: reveal, spacing: 5 });
+        text("BELLES CHOSES", 120, 245, { size: 54, family: "serif", color: ink, alpha: reveal });
+        drawCover(productPhoto, 120, imageY, 840, 1030, 8, 1.08);
+        context.save();
+        context.globalAlpha = 0.2 * reveal;
+        const veil = context.createLinearGradient(120, imageY + 520, 120, imageY + 1030);
+        veil.addColorStop(0, "rgba(23,23,25,0)");
+        veil.addColorStop(1, "rgba(23,23,25,0.85)");
+        context.fillStyle = veil;
+        context.fillRect(120, imageY + 520, 840, 510);
+        context.restore();
+        text("Des pièces choisies pour durer.", 120, 1480, { size: 29, family: "serif", color: ink, alpha: reveal });
+        text("MATIÈRES · LIGNES · DÉTAILS", 120, 1540, { size: 16, weight: 700, color: rose, alpha: reveal, spacing: 2 });
+        drawRule(1665, 120, 840, "rgba(23,23,25,0.18)");
+        text("01 / 04", 960, 1720, { size: 15, weight: 700, color: rose, align: "right", alpha: reveal, spacing: 2 });
+      }
+
+      function drawSceneThree(progress) {
+        drawBackground("#e9e5e7");
+        const reveal = easeOut(progress / 0.55);
+        const photoX = 540 - 300 + (1 - reveal) * 100;
+        drawCover(fragrancePhoto, photoX, 405, 600, 730, 6, 1.05);
+        text("LE GESTE", 120, 205, { size: 22, weight: 700, color: rose, alpha: reveal, spacing: 5 });
+        text("QUI CHANGE TOUT", 120, 260, { size: 47, family: "serif", color: ink, alpha: reveal });
+        context.save();
+        context.globalAlpha = reveal;
+        context.strokeStyle = rose;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(840, 1190, 92, 0, Math.PI * 2);
+        context.stroke();
+        context.restore();
+        text("RITUEL", 540, 1275, { size: 17, weight: 700, color: rose, align: "center", alpha: reveal, spacing: 4 });
+        text("La touche juste,\nchaque jour.", 120, 1405, { size: 57, family: "serif", color: ink, alpha: reveal });
+        text("Des essentiels à offrir. À s'offrir.", 120, 1575, { size: 23, color: "#6e6970", alpha: reveal });
+        drawRule(1680, 120, 840, "rgba(23,23,25,0.18)");
+        text("02 / 04", 960, 1735, { size: 15, weight: 700, color: rose, align: "right", alpha: reveal, spacing: 2 });
+      }
+
+      function drawSceneFour(progress) {
+        drawBackground(rose, true);
+        const reveal = easeOut(progress / 0.5);
+        const scale = 0.86 + reveal * 0.14;
+        context.save();
+        context.translate(540, 790);
+        context.scale(scale, scale);
+        context.strokeStyle = "rgba(243,240,241,0.42)";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(0, 0, 370, -0.45, 4.9);
+        context.stroke();
+        context.restore();
+        drawCover(productPhoto, 290, 525, 500, 600, 250, 1.15);
+        context.save();
+        context.globalAlpha = reveal;
+        context.strokeStyle = "rgba(243,240,241,0.86)";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(540, 825, 285, 0, Math.PI * 2);
+        context.stroke();
+        context.restore();
+        text("LA SÉLECTION", 540, 280, { size: 22, weight: 700, color: "#f3dfe4", align: "center", alpha: reveal, spacing: 5 });
+        text("UNE ALLURE", 540, 1330, { size: 30, weight: 700, color: paper, align: "center", alpha: reveal, spacing: 5 });
+        text("À PART.", 540, 1400, { size: 88, family: "serif", color: paper, align: "center", alpha: reveal });
+        roundedRect(340, 1535, 400, 76, 38, paper);
+        text("DÉCOUVRIR LA COLLECTION", 540, 1574, { size: 16, weight: 800, color: rose, align: "center", alpha: reveal, spacing: 1.5 });
+        text("LUNA ATELIER", 540, 1750, { size: 17, weight: 700, color: "#f3dfe4", align: "center", alpha: reveal, spacing: 4 });
+      }
+
+      function drawSceneFive(progress) {
+        drawBackground(ink);
+        const reveal = easeOut(progress / 0.65);
+        const lift = (1 - reveal) * 38;
+        context.save();
+        context.globalAlpha = reveal;
+        context.strokeStyle = "rgba(198,125,145,0.72)";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(540, 730 + lift, 142, 0.1, Math.PI * 1.8);
+        context.stroke();
+        context.restore();
+        text("L", 540, 730 + lift, { size: 160, family: "serif", color: paper, align: "center", alpha: reveal });
+        text("LUNA ATELIER", 540, 1005 + lift, { size: 33, weight: 700, color: paper, align: "center", alpha: reveal, spacing: 7 });
+        drawRule(1085, 350, 380, `rgba(198,125,145,${0.8 * reveal})`);
+        text("Le beau, au quotidien.", 540, 1180, { size: 38, family: "serif", color: roseLight, align: "center", alpha: reveal });
+        text("UNE SÉLECTION, UNE ALLURE, UNE SIGNATURE.", 540, 1270, { size: 15, weight: 600, color: "#aaa4aa", align: "center", alpha: reveal, spacing: 2.5 });
+        text("LUNA ATELIER", 540, 1760, { size: 16, weight: 700, color: "#77727a", align: "center", alpha: reveal, spacing: 4 });
+      }
+
+      function drawFrame(time) {
+        const safeTime = clamp(time, 0, duration - 1);
+        const sceneIndex = Math.min(4, Math.floor(safeTime / sceneLength));
+        const sceneProgress = (safeTime - sceneIndex * sceneLength) / sceneLength;
+        const scenes = [drawSceneOne, drawSceneTwo, drawSceneThree, drawSceneFour, drawSceneFive];
+        scenes[sceneIndex](sceneProgress);
+        if (sceneIndex > 0 && sceneProgress < 0.045) {
+          context.fillStyle = `rgba(23,23,25,${1 - sceneProgress / 0.045})`;
+          context.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        trackFill.style.width = `${(safeTime / duration) * 100}%`;
+        currentTimeLabel.textContent = `00:${String(Math.floor(safeTime / 1000)).padStart(2, "0")}`;
+      }
+
+      function animationLoop(now) {
+        if (!playing) return;
+        elapsed = now - playbackStart;
+        if (elapsed >= duration) {
+          elapsed = duration;
+          playing = false;
+          drawFrame(duration - 1);
+          playButton.textContent = "Revoir l’animation";
+          if (recording && recorder?.state === "recording") recorder.stop();
+          return;
+        }
+        drawFrame(elapsed);
+        requestAnimationFrame(animationLoop);
+      }
+
+      function play(fromStart = false) {
+        if (fromStart || elapsed >= duration) elapsed = 0;
+        playing = true;
+        playbackStart = performance.now() - elapsed;
+        playButton.textContent = "Mettre en pause";
+        requestAnimationFrame(animationLoop);
+      }
+
+      playButton.addEventListener("click", () => {
+        if (playing) {
+          playing = false;
+          playButton.textContent = "Reprendre l’animation";
+          return;
+        }
+        play();
+      });
+
+      recordButton.addEventListener("click", () => {
+        if (!("MediaRecorder" in window) || !canvas.captureStream) {
+          statusLabel.textContent = "L’enregistrement vidéo n’est pas pris en charge par ce navigateur.";
+          return;
+        }
+
+        try {
+          const stream = canvas.captureStream(30);
+          const mimeType = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+            .find((type) => MediaRecorder.isTypeSupported(type));
+          const options = mimeType ? { mimeType } : undefined;
+          const chunks = [];
+          recorder = new MediaRecorder(stream, options);
+          recorder.ondataavailable = (event) => {
+            if (event.data.size) chunks.push(event.data);
+          };
+          recorder.onstop = () => {
+            const video = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+            const downloadUrl = URL.createObjectURL(video);
+            const link = document.createElement("a");
+            link.href = downloadUrl;
+            link.download = "Luna-Atelier-Motion.webm";
+            link.click();
+            URL.revokeObjectURL(downloadUrl);
+            stream.getTracks().forEach((track) => track.stop());
+            recordButton.disabled = false;
+            recordButton.textContent = "Enregistrer la vidéo";
+            statusLabel.textContent = "Vidéo enregistrée au format WebM.";
+            recording = false;
+          };
+          recorder.onerror = () => {
+            statusLabel.textContent = "L’enregistrement a échoué. Réessayez dans un navigateur récent.";
+            recordButton.disabled = false;
+            recordButton.textContent = "Enregistrer la vidéo";
+            recording = false;
+          };
+
+          recording = true;
+          elapsed = 0;
+          drawFrame(0);
+          recorder.start();
+          recordButton.disabled = true;
+          recordButton.textContent = "Enregistrement en cours…";
+          statusLabel.textContent = "Le téléchargement démarrera à la fin du spot.";
+          play(true);
+        } catch (error) {
+          statusLabel.textContent = "Impossible de démarrer la capture vidéo dans ce navigateur.";
+        }
+      });
+
+      drawFrame(0);
+    </script>
+  </body>
+</html>
