@@ -278,7 +278,14 @@ export const THEME_DEFAUT = {
   intensite: 2,
   parallaxe: true,
   police: "manrope",
+  mode: "sombre",
 }
+
+export const MODES_VITRINE = [
+  { id: "sombre", nom: "Sombre" },
+  { id: "clair", nom: "Clair" },
+  { id: "auto", nom: "Auto" },
+]
 
 export const POLICES_VITRINE = [
   { id: "manrope", nom: "Manrope" },
@@ -395,8 +402,8 @@ export function modeleParDefaut(type) {
   return modelesDe(type)[0]?.id ?? "classique"
 }
 
-export function couleurAvecAlpha(hex, alpha) {
-  const propre = String(hex || "").replace("#", "")
+function hexVersRgb(hex) {
+  const propre = String(hex || "").replace("#", "").trim()
   const complet =
     propre.length === 3
       ? propre
@@ -405,40 +412,113 @@ export function couleurAvecAlpha(hex, alpha) {
           .join("")
       : propre
 
-  if (!/^[0-9a-f]{6}$/i.test(complet)) {
-    return `rgba(216, 27, 96, ${alpha})`
-  }
+  if (!/^[0-9a-f]{6}$/i.test(complet)) return null
 
   const nombreHex = Number.parseInt(complet, 16)
-  return `rgba(${(nombreHex >> 16) & 255}, ${(nombreHex >> 8) & 255}, ${nombreHex & 255}, ${alpha})`
+  return [(nombreHex >> 16) & 255, (nombreHex >> 8) & 255, nombreHex & 255]
 }
 
-export function styleBloc(bloc) {
+export function couleurAvecAlpha(hex, alpha) {
+  const rgb = hexVersRgb(hex)
+  if (!rgb) return `rgba(216, 27, 96, ${alpha})`
+  return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`
+}
+
+/* Mélange deux couleurs hexadécimales. `poidsB` est la part de la seconde
+   couleur (0 = A, 1 = B). Sert à dériver une palette claire cohérente avec
+   la couleur d'accent et le fond choisis par la boutique. */
+export function melangerCouleurs(hexA, hexB, poidsB = 0.5) {
+  const a = hexVersRgb(hexA)
+  const b = hexVersRgb(hexB)
+  if (!a || !b) return hexA || hexB || "#000000"
+
+  const poids = Math.min(1, Math.max(0, Number(poidsB) || 0))
+  const melange = a.map((valeur, index) =>
+    Math.round(valeur * (1 - poids) + b[index] * poids)
+  )
+  return `#${melange
+    .map((valeur) => valeur.toString(16).padStart(2, "0"))
+    .join("")}`
+}
+
+/* Renvoie une couleur de texte lisible (blanc ou encre) sur un fond accent. */
+export function contrasteSurCouleur(hex) {
+  const rgb = hexVersRgb(hex)
+  if (!rgb) return "#ffffff"
+
+  const [r, g, b] = rgb.map((valeur) => {
+    const canal = valeur / 255
+    return canal <= 0.03928
+      ? canal / 12.92
+      : ((canal + 0.055) / 1.055) ** 2.4
+  })
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return luminance > 0.4 ? "#1a1218" : "#ffffff"
+}
+
+/* Palette effective de la vitrine selon le mode choisi par le visiteur. */
+export function paletteVitrine(theme = THEME_DEFAUT, mode = "sombre") {
+  const accent = theme?.couleur || THEME_DEFAUT.couleur
+  const fond = theme?.fond || THEME_DEFAUT.fond
+  const texte = theme?.texte || THEME_DEFAUT.texte
+
+  if (mode !== "clair") {
+    return {
+      fond,
+      texte,
+      surAccent: contrasteSurCouleur(accent),
+      accentTexte: accent,
+    }
+  }
+
+  return {
+    fond: melangerCouleurs(fond, "#ffffff", 0.94),
+    texte: melangerCouleurs(accent, "#151119", 0.82),
+    surAccent: contrasteSurCouleur(accent),
+    accentTexte: melangerCouleurs(accent, "#151119", 0.55),
+  }
+}
+
+export function styleBloc(bloc, mode = "sombre") {
+  const clair = mode === "clair"
+  const alpha =
+    Math.min(100, Math.max(0, Number(bloc.transparence) || 0)) / 100
+  const fondClair = melangerCouleurs(bloc.fond, "#ffffff", 0.93)
+
   const fond =
     bloc.typeFond === "glass"
       ? couleurAvecAlpha(
-          bloc.fond,
-          Math.min(100, Math.max(0, Number(bloc.transparence) || 0)) / 100
+          clair ? melangerCouleurs(bloc.fond, "#ffffff", 0.9) : bloc.fond,
+          clair ? Math.max(0.55, alpha) : alpha
         )
       : bloc.typeFond === "gradient"
-        ? `radial-gradient(circle at 12% 12%, ${couleurAvecAlpha(bloc.couleur, 0.35)}, transparent 46%), linear-gradient(135deg, ${bloc.fond}, #0b0b12)`
-        : bloc.fond
+        ? clair
+          ? `radial-gradient(circle at 12% 12%, ${couleurAvecAlpha(bloc.couleur, 0.14)}, transparent 46%), linear-gradient(135deg, ${fondClair}, #ffffff)`
+          : `radial-gradient(circle at 12% 12%, ${couleurAvecAlpha(bloc.couleur, 0.35)}, transparent 46%), linear-gradient(135deg, ${bloc.fond}, #0b0b12)`
+        : clair
+          ? fondClair
+          : bloc.fond
 
   return {
     background: fond,
-    color: bloc.texteCouleur || "#ffffff",
-    border: `1px solid ${couleurAvecAlpha(bloc.couleur, 0.28)}`,
+    color: clair ? "#1b1620" : bloc.texteCouleur || "#ffffff",
+    border: `1px solid ${couleurAvecAlpha(bloc.couleur, clair ? 0.22 : 0.28)}`,
     borderRadius: `${Number(bloc.rayon) || 0}px`,
     padding: `${Number(bloc.marge) || 0}px`,
     boxShadow: `0 18px 50px ${couleurAvecAlpha(
       "#000000",
-      Math.min(80, Math.max(0, Number(bloc.ombre) || 0)) / 100
+      clair
+        ? 0.08
+        : Math.min(80, Math.max(0, Number(bloc.ombre) || 0)) / 100
     )}`,
     backdropFilter:
       bloc.typeFond === "glass" ? `blur(${Number(bloc.flou) || 0}px)` : "none",
     WebkitBackdropFilter:
       bloc.typeFond === "glass" ? `blur(${Number(bloc.flou) || 0}px)` : "none",
     overflow: "hidden",
+    "--vt-bloc-accent-texte": clair
+      ? melangerCouleurs(bloc.couleur, "#151119", 0.45)
+      : bloc.couleur,
   }
 }
 
@@ -495,9 +575,14 @@ export function normaliserConfig(config, boutique) {
         : [...blocs, nouveau]
   }
 
+  const theme = { ...THEME_DEFAUT, ...(config.theme || {}) }
+  if (!MODES_VITRINE.some((mode) => mode.id === theme.mode)) {
+    theme.mode = THEME_DEFAUT.mode
+  }
+
   return {
     version: 3,
-    theme: { ...THEME_DEFAUT, ...(config.theme || {}) },
+    theme,
     entete: { ...base.entete, ...(config.entete || {}) },
     blocs,
   }

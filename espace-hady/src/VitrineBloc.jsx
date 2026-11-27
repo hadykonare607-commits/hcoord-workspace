@@ -611,7 +611,7 @@ function HeroScene({ bloc, boutique, produits, categories, interactif, onPage })
       />
 
       <div className="vt-hero-texte">
-        <span className="vt-kicker" style={{ color: bloc.couleur }}>
+        <span className="vt-kicker" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
           <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
           {bloc.surtitre || "Boutique"}
         </span>
@@ -733,7 +733,7 @@ function HeroEditorial({
   return (
     <div className="vt-hero-editorial">
       <div className="vt-hero-editorial-texte">
-        <span className="vt-kicker" style={{ color: bloc.couleur }}>
+        <span className="vt-kicker" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
           <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
           {bloc.surtitre || "Boutique"}
         </span>
@@ -812,7 +812,7 @@ function HeroPlein({ bloc, boutique, produits, categories, interactif, onPage })
       <span className="vt-hero-plein-voile" aria-hidden="true" />
 
       <div className="vt-hero-plein-contenu">
-        <span className="vt-kicker" style={{ color: bloc.couleur }}>
+        <span className="vt-kicker" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
           <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
           {bloc.surtitre || "Boutique"}
         </span>
@@ -851,7 +851,7 @@ function HeroMinimal({
 
   return (
     <div className="vt-hero-minimal">
-      <span className="vt-kicker" style={{ color: bloc.couleur }}>
+      <span className="vt-kicker" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
         <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
         {bloc.surtitre || "Boutique"}
       </span>
@@ -914,12 +914,12 @@ function BlocTexte({ bloc }) {
   if (modele === "citation") {
     return (
       <div className="vt-texte-citation">
-        <span className="vt-quote" style={{ color: bloc.couleur }} aria-hidden="true">
+        <span className="vt-quote" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }} aria-hidden="true">
           “
         </span>
         <p>{bloc.texte}</p>
         {bloc.titre && (
-          <span className="vt-signature" style={{ color: bloc.couleur }}>
+          <span className="vt-signature" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
             {bloc.titre}
           </span>
         )}
@@ -997,7 +997,7 @@ function BlocAvis({ bloc }) {
   if (modele === "citation") {
     return (
       <div className="vt-avis-citation">
-        <span className="vt-quote" style={{ color: bloc.couleur }} aria-hidden="true">
+        <span className="vt-quote" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }} aria-hidden="true">
           “
         </span>
         <blockquote>{avis[0].texte}</blockquote>
@@ -1112,7 +1112,7 @@ function BlocContact({ bloc, boutique, interactif }) {
   if (modele === "carte") {
     return (
       <div className="vt-contact-carte">
-        <span className="vt-kicker" style={{ color: bloc.couleur }}>
+        <span className="vt-kicker" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
           <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
           Contact
         </span>
@@ -1151,7 +1151,7 @@ function BlocContact({ bloc, boutique, interactif }) {
     return (
       <div className="vt-contact-bandeau">
         <div>
-          <span className="vt-kicker" style={{ color: bloc.couleur }}>
+          <span className="vt-kicker" style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}>
             <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
             Contact
           </span>

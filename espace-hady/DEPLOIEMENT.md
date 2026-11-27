@@ -53,6 +53,15 @@ URL obtenue : `https://espace-hady.onrender.com/?vitrine=shil-x`
 
 `espace-hady/netlify.toml` et `public/_redirects` sont déjà prêts (SPA + cache).
 
+## Coûts des options
+
+| Option | Coût | Détail |
+| --- | --- | --- |
+| Hébergement Render ou Netlify + HTTPS | **Gratuit** | Offres statiques gratuites, SSL inclus. |
+| Domaine personnalisé (`shil-x.com`, etc.) | **Payant** | Seul le nom de domaine s'achète chez un registrar (≈ 10–15 USD/an pour un `.com` ; un `.sn` est plus cher). Le CNAME, l'ajout du domaine et le certificat SSL dans Render/Netlify sont gratuits. |
+| Polices Space Grotesk et Playfair Display | **Gratuit** | Polices libres (licence OFL), chargées via Google Fonts dans `src/index.css`. |
+| Balises Open Graph dynamiques par vitrine | **Gratuit en code** | Nécessite une fonction edge/serveur pour injecter les balises avant l'arrivée du robot WhatsApp. Netlify Edge Functions ou Cloudflare Workers ont une offre gratuite ; un site 100 % statique sur Render ne peut pas le faire seul. |
+
 ## Après le déploiement
 
 - Tester : `https://<domaine>/?vitrine=shil-x` (accueil, boutique, à propos, contact, fiche produit).

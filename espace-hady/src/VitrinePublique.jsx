@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Menu, X, Search, ArrowLeft, ArrowUpRight } from "lucide-react"
+import {
+  Menu,
+  X,
+  Search,
+  ArrowLeft,
+  ArrowUpRight,
+  Sun,
+  Moon,
+} from "lucide-react"
 import { supabase } from "./supabase"
 import {
   PAGES_VITRINE,
@@ -9,6 +17,7 @@ import {
   lienProduit,
   lienWhatsapp,
   lienReseau,
+  paletteVitrine,
 } from "./vitrine"
 import { formatMontant, initiales, nombre } from "./backoffice"
 import { BlocVitrine } from "./VitrineBloc"
@@ -150,7 +159,10 @@ function PageProduit({
 
         <div className="vt-produit-page-infos">
           {categorie && (
-            <span className="vt-kicker" style={{ color: "var(--vt-accent)" }}>
+            <span
+              className="vt-kicker"
+              style={{ color: "var(--vt-accent-texte)" }}
+            >
               <i
                 className="vt-kicker-dot"
                 style={{ background: "var(--vt-accent)" }}
@@ -261,6 +273,21 @@ export default function VitrinePublique({ identifiant }) {
   const [erreur, setErreur] = useState(null)
   const [route, setRoute] = useState(lireRoute)
   const [menuOuvert, setMenuOuvert] = useState(false)
+  const [modeChoisi, setModeChoisi] = useState(() => {
+    if (typeof window === "undefined") return null
+    try {
+      const stocke = window.localStorage.getItem(`vt-mode-${identifiant}`)
+      return stocke === "clair" || stocke === "sombre" ? stocke : null
+    } catch {
+      return null
+    }
+  })
+  const [modeSysteme, setModeSysteme] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-color-scheme: light)").matches
+      ? "clair"
+      : "sombre"
+  )
 
   const [categorieActive, setCategorieActive] = useState("")
   const [recherche, setRecherche] = useState("")
@@ -308,12 +335,47 @@ export default function VitrinePublique({ identifiant }) {
     return () => window.removeEventListener("popstate", surRetour)
   }, [])
 
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined
+
+    const media = window.matchMedia("(prefers-color-scheme: light)")
+    function surChangement() {
+      setModeSysteme(media.matches ? "clair" : "sombre")
+    }
+
+    surChangement()
+    media.addEventListener?.("change", surChangement)
+    return () => media.removeEventListener?.("change", surChangement)
+  }, [])
+
   const boutique = donnees?.boutique
 
   const config = useMemo(
     () => (donnees ? normaliserConfig(donnees.config, donnees.boutique) : null),
     [donnees]
   )
+
+  const modeDefaut = config?.theme?.mode
+  const mode =
+    modeChoisi ||
+    (modeDefaut === "auto"
+      ? modeSysteme
+      : modeDefaut === "clair"
+        ? "clair"
+        : "sombre")
+
+  useEffect(() => {
+    if (!config?.theme || typeof document === "undefined") return
+
+    const palette = paletteVitrine(config.theme, mode)
+    let meta = document.querySelector('meta[name="theme-color"]')
+    if (!meta) {
+      meta = document.createElement("meta")
+      meta.setAttribute("name", "theme-color")
+      document.head.appendChild(meta)
+    }
+    meta.setAttribute("content", palette.fond)
+  }, [config, mode])
 
   const produits = useMemo(() => donnees?.produits ?? [], [donnees])
   const categories = useMemo(() => donnees?.categories ?? [], [donnees])
@@ -403,6 +465,16 @@ export default function VitrinePublique({ identifiant }) {
     },
     [naviguer]
   )
+
+  function basculerMode() {
+    const suivant = mode === "clair" ? "sombre" : "clair"
+    setModeChoisi(suivant)
+    try {
+      window.localStorage.setItem(`vt-mode-${identifiant}`, suivant)
+    } catch {
+      /* Le choix reste actif pour la session si le stockage est bloqué. */
+    }
+  }
 
   useEffect(() => {
     if (!boutique?.nom) return
@@ -560,6 +632,7 @@ export default function VitrinePublique({ identifiant }) {
   }
 
   const theme = config.theme
+  const palette = paletteVitrine(theme, mode)
   const whatsapp = lienWhatsapp(
     boutique,
     `Bonjour ${boutique.nom}, je vous contacte depuis votre vitrine.`
@@ -602,6 +675,7 @@ export default function VitrinePublique({ identifiant }) {
     `vt-amb-${ambiance}`,
     `vt-int-${intensite}`,
     `vt-police-${police}`,
+    mode === "clair" ? "vt-clair" : "",
     animer ? "vt-anim" : "",
   ]
     .filter(Boolean)
@@ -629,10 +703,13 @@ export default function VitrinePublique({ identifiant }) {
       className={classesRacine}
       style={{
         "--vt-accent": theme.couleur,
-        "--vt-fond": theme.fond,
-        "--vt-texte": theme.texte,
-        background: theme.fond,
-        color: theme.texte,
+        "--vt-fond": palette.fond,
+        "--vt-texte": palette.texte,
+        "--vt-sur-accent": palette.surAccent,
+        "--vt-accent-texte": palette.accentTexte,
+        background: palette.fond,
+        color: palette.texte,
+        colorScheme: mode,
       }}
     >
       <div className="vt-scene" aria-hidden="true">
@@ -681,6 +758,23 @@ export default function VitrinePublique({ identifiant }) {
         </nav>
 
         <div className="vt-entete-actions">
+          <button
+            type="button"
+            className="vt-mode"
+            onClick={basculerMode}
+            aria-label={
+              mode === "clair"
+                ? "Passer en mode sombre"
+                : "Passer en mode clair"
+            }
+            title={
+              mode === "clair"
+                ? "Passer en mode sombre"
+                : "Passer en mode clair"
+            }
+          >
+            {mode === "clair" ? <Moon size={16} /> : <Sun size={16} />}
+          </button>
           {whatsapp && (
             <a
               className="vt-btn vt-btn-small vt-entete-cta"
@@ -857,7 +951,7 @@ export default function VitrinePublique({ identifiant }) {
                     style={
                       estDefile
                         ? { padding: 0, border: 0, background: "transparent", boxShadow: "none", borderRadius: 0 }
-                        : styleBloc(bloc)
+                        : styleBloc(bloc, mode)
                     }
                   >
                     <BlocVitrine

@@ -25,10 +25,12 @@ import {
 } from "lucide-react"
 import {
   BLOCS_VITRINE,
+  MODES_VITRINE,
   NOUVEAU_BLOC,
   PAGES_VITRINE,
   PRESETS_VITRINE,
   normaliserConfig,
+  paletteVitrine,
   styleBloc,
   nomBloc,
   nomModele,
@@ -99,6 +101,16 @@ export default function StudioVitrine({
   const [futur, setFutur] = useState([])
 
   const bloc = config.blocs[selection] || config.blocs[0]
+
+  const modeCouleur =
+    config.theme.mode === "clair"
+      ? "clair"
+      : config.theme.mode === "auto" &&
+          typeof window !== "undefined" &&
+          window.matchMedia?.("(prefers-color-scheme: light)").matches
+        ? "clair"
+        : "sombre"
+  const palette = paletteVitrine(config.theme, modeCouleur)
 
   function appliquerBlocs(nouveauxBlocs) {
     setHistorique((actuel) => [...actuel, config.blocs].slice(-30))
@@ -356,13 +368,18 @@ export default function StudioVitrine({
             <div
               className={`studio-page studio-page-${mode} studio-page-police-${
                 config.theme.police || "manrope"
-              } ${config.theme.intensite > 0 ? "studio-page-anim" : ""}`}
+              } ${config.theme.intensite > 0 ? "studio-page-anim" : ""} ${
+                modeCouleur === "clair" ? "vt-clair" : ""
+              }`}
               style={{
-                background: config.theme.fond,
-                color: config.theme.texte,
+                background: palette.fond,
+                color: palette.texte,
                 "--vt-accent": config.theme.couleur,
-                "--vt-fond": config.theme.fond,
-                "--vt-texte": config.theme.texte,
+                "--vt-fond": palette.fond,
+                "--vt-texte": palette.texte,
+                "--vt-sur-accent": palette.surAccent,
+                "--vt-accent-texte": palette.accentTexte,
+                colorScheme: modeCouleur,
               }}
             >
               <div
@@ -432,7 +449,7 @@ export default function StudioVitrine({
                               background: "transparent",
                               boxShadow: "none",
                             }
-                          : styleBloc(element)
+                          : styleBloc(element, modeCouleur)
                       }
                       onClick={() => setSelection(index)}
                     >
@@ -701,6 +718,26 @@ export default function StudioVitrine({
                 value={config.theme.texte}
                 onChange={(event) => modifierTheme("texte", event.target.value)}
               />
+
+              <label>Mode d'affichage par défaut</label>
+              <div className="studio-segments">
+                {MODES_VITRINE.map((modeVitrine) => (
+                  <button
+                    type="button"
+                    key={modeVitrine.id}
+                    className={
+                      config.theme.mode === modeVitrine.id ? "active" : ""
+                    }
+                    onClick={() => modifierTheme("mode", modeVitrine.id)}
+                  >
+                    {modeVitrine.nom}
+                  </button>
+                ))}
+              </div>
+              <p className="studio-hint">
+                Le visiteur peut toujours basculer entre clair et sombre. Ce
+                réglage définit l'affichage à l'arrivée sur le site.
+              </p>
 
               <label>Ambiance animée</label>
               <div className="studio-segments">

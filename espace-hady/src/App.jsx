@@ -720,6 +720,7 @@ async function enregistrerModificationProduit(event) {
             : Number(produitEnEdition.prix_promotionnel),
         stock,
         categorie_id: produitEnEdition.categorie_id || null,
+        statut: produitEnEdition.statut || "brouillon",
         image_url: nouvelleImageUrl || ancienneImageUrl,
       })
       .eq("id", produitEnEdition.id)
@@ -876,9 +877,53 @@ async function supprimerProduit() {
   }
 }
 
+async function basculerPublicationProduit(produit) {
+  if (mutationProduit) return
+
+  const nouveauStatut = produit.statut === "publie" ? "brouillon" : "publie"
+  setMutationProduit(true)
+  setErreurProduit("")
+  setMessageProduit("")
+
+  try {
+    const { data, error } = await supabase
+      .from("produits")
+      .update({ statut: nouveauStatut })
+      .eq("id", produit.id)
+      .select()
+      .single()
+
+    if (error) throw error
+
+    setProduits((liste) =>
+      liste.map((element) => (element.id === data.id ? data : element))
+    )
+    setMessageProduit(
+      nouveauStatut === "publie"
+        ? "Produit publié : il apparaît maintenant dans la vitrine."
+        : "Produit repassé en brouillon : il est masqué de la vitrine."
+    )
+  } catch (error) {
+    console.error(error)
+    setErreurProduit(
+      error.message || "Impossible de changer le statut du produit."
+    )
+  } finally {
+    setMutationProduit(false)
+  }
+}
+
 function actionsProduit(produit) {
   return (
     <div className="product-actions">
+      <button
+        type="button"
+        className="primary-button"
+        disabled={mutationProduit}
+        onClick={() => basculerPublicationProduit(produit)}
+      >
+        {produit.statut === "publie" ? "Dépublier" : "Publier"}
+      </button>
       <button type="button" className="secondary-button" disabled={mutationProduit} onClick={() => commencerModificationProduit(produit)}>Modifier</button>
       <button
         type="button"

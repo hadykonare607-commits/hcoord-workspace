@@ -46,7 +46,7 @@
 
 .vt-compte-pastille {
   padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vt-bordure-forte);
   border-radius: 999px;
   font-size: 9px;
   font-weight: 700;
@@ -67,7 +67,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--vt-accent, #d81b60);
-  color: #fff;
+  color: var(--vt-sur-accent);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -98,8 +98,8 @@
 }
 
 .vt-btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--vt-bordure-forte);
+  background: var(--vt-surface-1);
   color: inherit;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -107,7 +107,7 @@
 
 .vt-btn-ghost:hover {
   border-color: var(--vt-accent, #d81b60);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--vt-surface-2);
 }
 
 .vt-btn-ghost.desactive,
@@ -118,12 +118,12 @@
 
 .vt-btn-glow {
   box-shadow: 0 12px 34px -10px var(--vt-accent, #d81b60),
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    0 0 0 1px var(--vt-surface-2) inset;
 }
 
 .vt-btn-glow:hover {
   box-shadow: 0 18px 44px -10px var(--vt-accent, #d81b60),
-    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+    0 0 0 1px var(--vt-surface-3) inset;
 }
 
 /* EFFET 3D : carte inclinable */
@@ -165,7 +165,7 @@
   gap: 0;
   margin-top: 26px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--vt-bordure);
 }
 
 .vt-hero-stat {
@@ -175,7 +175,7 @@
   gap: 2px;
   padding-right: 18px;
   margin-right: 18px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid var(--vt-bordure);
 }
 
 .vt-hero-stat:last-child {
@@ -251,7 +251,7 @@
 
 .vt-hero-anneau {
   position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vt-bordure-forte);
   border-radius: 50%;
   opacity: 0.5;
   pointer-events: none;
@@ -276,7 +276,7 @@
   z-index: 2;
   width: min(100%, 340px);
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vt-bordure-forte);
   border-radius: 22px;
   background: linear-gradient(
     155deg,
@@ -284,8 +284,8 @@
     rgba(255, 255, 255, 0.03) 55%,
     rgba(0, 0, 0, 0.25)
   );
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  box-shadow: 0 40px 80px -30px var(--vt-ombre),
+    0 0 0 1px var(--vt-surface-1) inset;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transform: translateZ(38px);
@@ -393,10 +393,10 @@
   flex-direction: column;
   gap: 1px;
   padding: 10px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vt-bordure-forte);
   border-radius: 13px;
   background: rgba(12, 10, 18, 0.72);
-  box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 20px 38px -18px var(--vt-ombre);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transform: translateZ(78px);
@@ -459,7 +459,7 @@
   gap: 28px;
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--vt-bordure);
 }
 
 .vt-hero-editorial-bas div {
@@ -517,7 +517,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 11px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vt-bordure-forte);
   border-radius: 14px;
   background: rgba(10, 9, 14, 0.62);
   backdrop-filter: blur(14px);
@@ -630,7 +630,7 @@
   width: min(320px, 60%);
   height: 1px;
   margin-top: 30px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--vt-bordure-forte);
 }
 
 .vt-hero-minimal-ligne span {
@@ -666,9 +666,9 @@
 .vt-defile {
   overflow: hidden;
   padding: 13px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid var(--vt-bordure);
+  border-bottom: 1px solid var(--vt-bordure);
+  background: var(--vt-surface-1);
 }
 
 .vt-defile-piste {
@@ -700,7 +700,7 @@
 }
 
 .vt-defile-item i {
-  color: var(--vt-accent, #d81b60);
+  color: var(--vt-accent-texte);
   font-size: 9px;
   font-style: normal;
 }
@@ -746,19 +746,19 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--vt-bordure);
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.035);
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  background: var(--vt-surface-1);
+  box-shadow: 0 10px 30px -18px var(--vt-ombre-douce);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.5s ease;
 }
 
 .vt-produit:hover {
   transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--vt-bordure-forte);
   box-shadow: 0 26px 50px -22px var(--vt-accent, #d81b60),
-    0 14px 40px -20px rgba(0, 0, 0, 0.9);
+    0 14px 40px -20px var(--vt-ombre);
 }
 
 .vt-produit-overlay {
@@ -787,7 +787,7 @@
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--vt-surface-2);
 }
 
 .vt-produit-visuel::after {
@@ -836,7 +836,7 @@
   padding: 4px 8px;
   border-radius: 999px;
   background: var(--vt-accent, #d81b60);
-  color: #fff;
+  color: var(--vt-sur-accent);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -850,7 +850,7 @@
   right: 10px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(10, 8, 12, 0.7);
+  background: color-mix(in srgb, var(--vt-fond) 82%, transparent);
   color: #ff9dac;
   font-size: 9px;
   font-weight: 700;
@@ -867,7 +867,7 @@
 }
 
 .vt-produit-cat {
-  color: var(--vt-accent, #d81b60);
+  color: var(--vt-bloc-accent-texte, var(--vt-accent-texte));
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -935,7 +935,7 @@
 .vt-vide {
   margin-top: 16px;
   padding: 18px;
-  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border: 1px dashed var(--vt-bordure-forte);
   border-radius: 12px;
   font-size: 12px;
   text-align: center;
@@ -1012,15 +1012,15 @@
   align-items: center;
   gap: 16px;
   padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--vt-bordure);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--vt-surface-1);
   transition: border-color 0.25s ease, background 0.25s ease;
 }
 
 .vt-produit-ligne:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--vt-bordure-forte);
+  background: var(--vt-surface-2);
 }
 
 .vt-ligne-visuel {
@@ -1030,7 +1030,7 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--vt-surface-2);
 }
 
 .vt-ligne-visuel img {
@@ -1083,20 +1083,20 @@
   gap: 4px;
   overflow: hidden;
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--vt-bordure);
   border-radius: 14px;
   background: linear-gradient(
     150deg,
     rgba(255, 255, 255, 0.09),
     rgba(255, 255, 255, 0.02)
   );
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 18px 40px -24px var(--vt-ombre-douce);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .vt-chiffre:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--vt-bordure-forte);
 }
 
 .vt-chiffre i {
@@ -1140,8 +1140,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--vt-bordure);
+  border-bottom: 1px solid var(--vt-bordure);
 }
 
 .vt-chiffre-ligne {
@@ -1149,7 +1149,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 20px 16px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid var(--vt-bordure);
 }
 
 .vt-chiffre-ligne:last-child {
@@ -1200,9 +1200,9 @@
 .vt-graphique {
   margin-top: 20px;
   padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--vt-bordure);
   border-radius: 15px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--vt-surface-1);
 }
 
 .vt-graphique-tete {
@@ -1246,7 +1246,7 @@
   overflow: hidden;
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--vt-surface-3);
 }
 
 .vt-barre {
@@ -1340,9 +1340,9 @@
   gap: 9px;
   margin: 0;
   padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--vt-bordure);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--vt-surface-1);
   text-align: left;
 }
 
@@ -1496,7 +1496,7 @@
 }
 
 .vt-contact-ligne a:hover {
-  color: var(--vt-accent, #d81b60);
+  color: var(--vt-accent-texte);
 }
 
 .vt-reseaux {
@@ -1509,7 +1509,7 @@
 .vt-reseaux a,
 .vt-reseaux span {
   padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--vt-bordure-forte);
   border-radius: 999px;
   color: inherit;
   font-size: 10px;
@@ -1519,7 +1519,7 @@
 
 .vt-reseaux a:hover {
   border-color: var(--vt-accent, #d81b60);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--vt-surface-2);
 }
 
 .vt-contact-carte {
@@ -1543,7 +1543,7 @@
   width: 100%;
   margin-top: 24px;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--vt-bordure);
   text-align: left;
 }
 
@@ -1563,7 +1563,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   padding-left: clamp(0px, 3vw, 34px);
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 1px solid var(--vt-bordure);
 }
 
 /* ANIMATIONS */
@@ -1798,6 +1798,52 @@
     padding-top: 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
+}
+
+/* MODE CLAIR — lisibilité des états et des textes sur photo */
+
+.vt-clair .vt-hero-carte {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.86),
+    rgba(255, 255, 255, 0.58) 55%,
+    rgba(24, 18, 30, 0.08)
+  );
+}
+
+.vt-clair .vt-stock {
+  color: #117a4a;
+}
+
+.vt-clair .vt-rupture,
+.vt-clair .vt-rupture-badge {
+  color: #b3123f;
+}
+
+.vt-clair .vt-etat-pastille {
+  border-color: rgba(17, 122, 74, 0.35);
+  color: #117a4a;
+}
+
+.vt-clair .vt-etat-pastille i {
+  background: #17a35f;
+  box-shadow: 0 0 10px #17a35f;
+}
+
+.vt-clair .vt-hero-plein {
+  color: #fdfbff;
+  --vt-bloc-accent-texte: var(--vt-accent, #d81b60);
+}
+
+.vt-clair .vt-hero-plein .vt-btn-ghost {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.vt-clair .vt-hero-plein .vt-btn-ghost:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
