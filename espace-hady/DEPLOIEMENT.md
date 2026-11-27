@@ -18,6 +18,15 @@ Le dépôt GitHub `hadykonare607-commits/hcoord-workspace` contient déjà le pr
 
 ## Option A — Render (recommandé)
 
+### A1. Via le Blueprint (le plus rapide)
+
+1. [dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint**.
+2. Choisir le dépôt `hadykonare607-commits/hcoord-workspace`, branche `main`.
+3. Render lit `render.yaml` à la racine et propose le service `espace-hady`.
+4. Saisir les deux variables `VITE_SUPABASE_*` demandées, puis **Apply**.
+
+### A2. Via la configuration manuelle
+
 1. [dashboard.render.com](https://dashboard.render.com) → **New** → **Static Site**.
 2. Connecter GitHub et choisir `hadykonare607-commits/hcoord-workspace`, branche `main`.
 3. Renseigner :

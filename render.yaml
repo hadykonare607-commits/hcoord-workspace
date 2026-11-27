@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: espace-hady
+    runtime: static
+    buildCommand: cd espace-hady && npm ci && npm run build
+    staticPublishPath: espace-hady/dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
