@@ -504,7 +504,7 @@ export function styleBloc(bloc, mode = "sombre") {
     color: clair ? "#1b1620" : bloc.texteCouleur || "#ffffff",
     border: `1px solid ${couleurAvecAlpha(bloc.couleur, clair ? 0.22 : 0.28)}`,
     borderRadius: `${Number(bloc.rayon) || 0}px`,
-    padding: `${Number(bloc.marge) || 0}px`,
+    padding: `min(${Number(bloc.marge) || 0}px, 9vw)`,
     boxShadow: `0 18px 50px ${couleurAvecAlpha(
       "#000000",
       clair

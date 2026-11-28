@@ -565,8 +565,110 @@ function contenuHero(bloc, boutique, produits) {
   return { image, whatsapp, meilleureRemise, enStock }
 }
 
+function IconeInstagram() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function IconeTikTok() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.6 3c.35 2.03 1.55 3.5 3.4 3.93v3.05a7.3 7.3 0 0 1-3.4-1.02v5.6a5.9 5.9 0 1 1-5.9-5.9c.28 0 .55.02.82.06v3.2a2.7 2.7 0 1 0 1.9 2.58V3h3.18Z" />
+    </svg>
+  )
+}
+
+function IconeFacebook() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5H16V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V11H7v3h2.5v7h4Z" />
+    </svg>
+  )
+}
+
+const ICONES_RESEAUX = {
+  instagram: IconeInstagram,
+  tiktok: IconeTikTok,
+  facebook: IconeFacebook,
+}
+
+function reseauxDe(boutique) {
+  return [
+    boutique.instagram && {
+      id: "instagram",
+      libelle: "Instagram",
+      href: lienReseau(boutique.instagram, "https://instagram.com/"),
+    },
+    boutique.tiktok && {
+      id: "tiktok",
+      libelle: "TikTok",
+      href: lienReseau(boutique.tiktok, "https://tiktok.com/@"),
+    },
+    boutique.facebook && {
+      id: "facebook",
+      libelle: "Facebook",
+      href: lienReseau(boutique.facebook, "https://facebook.com/"),
+    },
+  ].filter(Boolean)
+}
+
+function HeroReseaux({ boutique, interactif }) {
+  const reseaux = reseauxDe(boutique)
+  if (!reseaux.length) return null
+
+  return (
+    <div className="vt-hero-reseaux">
+      {reseaux.map((reseau) => {
+        const Icone = ICONES_RESEAUX[reseau.id] || IconeInstagram
+        const contenu = (
+          <>
+            <span className="vt-reseau-icone">
+              <Icone />
+            </span>
+            <span>{reseau.libelle}</span>
+          </>
+        )
+
+        return interactif ? (
+          <a
+            key={reseau.id}
+            className={`vt-reseau-3d vt-reseau-${reseau.id}`}
+            href={reseau.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${reseau.libelle} — ${boutique.nom}`}
+          >
+            {contenu}
+          </a>
+        ) : (
+          <span
+            key={reseau.id}
+            className={`vt-reseau-3d vt-reseau-${reseau.id}`}
+          >
+            {contenu}
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
 function ActionsHero({
   bloc,
+  boutique,
   interactif,
   hrefBoutique,
   onPage,
@@ -574,23 +676,31 @@ function ActionsHero({
   variant = "",
 }) {
   return (
-    <div className={`vt-hero-actions ${variant}`.trim()}>
-      <Bouton
-        interactif={interactif}
-        href={hrefBoutique}
-        onClick={(event) => onPage?.("boutique", event)}
-        className="vt-btn-glow"
-        style={{ background: bloc.couleur }}
-      >
-        {bloc.bouton || "Découvrir la boutique"}
-      </Bouton>
-
-      {whatsapp && (
-        <Bouton interactif={interactif} href={whatsapp} className="vt-btn-ghost">
-          Commander sur WhatsApp
+    <>
+      <div className={`vt-hero-actions ${variant}`.trim()}>
+        <Bouton
+          interactif={interactif}
+          href={hrefBoutique}
+          onClick={(event) => onPage?.("boutique", event)}
+          className="vt-btn-glow"
+          style={{ background: bloc.couleur }}
+        >
+          {bloc.bouton || "Découvrir la boutique"}
         </Bouton>
-      )}
-    </div>
+
+        {whatsapp && (
+          <Bouton
+            interactif={interactif}
+            href={whatsapp}
+            className="vt-btn-ghost"
+          >
+            Commander sur WhatsApp
+          </Bouton>
+        )}
+      </div>
+
+      <HeroReseaux boutique={boutique} interactif={interactif} />
+    </>
   )
 }
 
@@ -620,6 +730,7 @@ function HeroScene({ bloc, boutique, produits, categories, interactif, onPage })
 
         <ActionsHero
           bloc={bloc}
+          boutique={boutique}
           interactif={interactif}
           hrefBoutique={hrefBoutique}
           onPage={onPage}
@@ -742,6 +853,7 @@ function HeroEditorial({
 
         <ActionsHero
           bloc={bloc}
+          boutique={boutique}
           interactif={interactif}
           hrefBoutique={hrefBoutique}
           onPage={onPage}
@@ -821,6 +933,7 @@ function HeroPlein({ bloc, boutique, produits, categories, interactif, onPage })
 
         <ActionsHero
           bloc={bloc}
+          boutique={boutique}
           interactif={interactif}
           hrefBoutique={hrefBoutique}
           onPage={onPage}
@@ -860,6 +973,7 @@ function HeroMinimal({
 
       <ActionsHero
         bloc={bloc}
+        boutique={boutique}
         interactif={interactif}
         hrefBoutique={hrefBoutique}
         onPage={onPage}
@@ -1047,20 +1161,7 @@ function coordonneesDe(boutique) {
     },
   ].filter(Boolean)
 
-  const reseaux = [
-    boutique.instagram && {
-      libelle: "Instagram",
-      href: lienReseau(boutique.instagram, "https://instagram.com/"),
-    },
-    boutique.tiktok && {
-      libelle: "TikTok",
-      href: lienReseau(boutique.tiktok, "https://tiktok.com/@"),
-    },
-    boutique.facebook && {
-      libelle: "Facebook",
-      href: lienReseau(boutique.facebook, "https://facebook.com/"),
-    },
-  ].filter(Boolean)
+  const reseaux = reseauxDe(boutique)
 
   return { coordonnees, reseaux }
 }
