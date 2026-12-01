@@ -25,6 +25,7 @@ import {
 } from "lucide-react"
 import {
   BLOCS_VITRINE,
+  DESIGNS_VITRINE,
   MODES_VITRINE,
   NOUVEAU_BLOC,
   PAGES_VITRINE,
@@ -112,8 +113,12 @@ export default function StudioVitrine({
         : "sombre"
   const palette = paletteVitrine(config.theme, modeCouleur)
 
+  function instantane() {
+    return { blocs: config.blocs, theme: config.theme }
+  }
+
   function appliquerBlocs(nouveauxBlocs) {
-    setHistorique((actuel) => [...actuel, config.blocs].slice(-30))
+    setHistorique((actuel) => [...actuel, instantane()].slice(-30))
     setFutur([])
     setConfig((actuel) => ({ ...actuel, blocs: nouveauxBlocs }))
   }
@@ -134,7 +139,7 @@ export default function StudioVitrine({
   }
 
   function appliquerPreset(preset) {
-    setHistorique((actuel) => [...actuel, config.blocs].slice(-30))
+    setHistorique((actuel) => [...actuel, instantane()].slice(-30))
     setFutur([])
     setConfig((actuel) => ({
       ...actuel,
@@ -145,6 +150,34 @@ export default function StudioVitrine({
         couleur: preset.theme.couleur,
       })),
     }))
+  }
+
+  function appliquerDesign(design) {
+    setHistorique((actuel) => [...actuel, instantane()].slice(-30))
+    setFutur([])
+    setConfig((actuel) => ({
+      ...actuel,
+      theme: { ...actuel.theme, ...design.theme },
+      blocs: actuel.blocs.map((element) => ({
+        ...element,
+        ...design.bloc,
+        ...(design.modeles[element.type]
+          ? { modele: design.modeles[element.type] }
+          : {}),
+      })),
+    }))
+  }
+
+  function designActif(design) {
+    const themeIdentique = Object.entries(design.theme).every(
+      ([champ, valeur]) => config.theme[champ] === valeur
+    )
+    const modelesIdentiques = config.blocs.every(
+      (element) =>
+        !design.modeles[element.type] ||
+        element.modele === design.modeles[element.type]
+    )
+    return themeIdentique && modelesIdentiques
   }
 
   function modifierEntete(champ, valeur) {
@@ -177,19 +210,27 @@ export default function StudioVitrine({
   function annuler() {
     if (!historique.length) return
     const precedent = historique[historique.length - 1]
-    setFutur((actuel) => [...actuel, config.blocs])
+    setFutur((actuel) => [...actuel, instantane()])
     setHistorique((actuel) => actuel.slice(0, -1))
-    setConfig((actuel) => ({ ...actuel, blocs: precedent }))
-    setSelection(Math.min(selection, precedent.length - 1))
+    setConfig((actuel) => ({
+      ...actuel,
+      blocs: precedent.blocs,
+      theme: precedent.theme,
+    }))
+    setSelection(Math.min(selection, precedent.blocs.length - 1))
   }
 
   function retablir() {
     if (!futur.length) return
     const suivant = futur[futur.length - 1]
-    setHistorique((actuel) => [...actuel, config.blocs])
+    setHistorique((actuel) => [...actuel, instantane()])
     setFutur((actuel) => actuel.slice(0, -1))
-    setConfig((actuel) => ({ ...actuel, blocs: suivant }))
-    setSelection(Math.min(selection, suivant.length - 1))
+    setConfig((actuel) => ({
+      ...actuel,
+      blocs: suivant.blocs,
+      theme: suivant.theme,
+    }))
+    setSelection(Math.min(selection, suivant.blocs.length - 1))
   }
 
   const nav = PAGES_VITRINE.filter((page) =>
@@ -493,6 +534,13 @@ export default function StudioVitrine({
             </button>
             <button
               type="button"
+              className={onglet === "designs" ? "active" : ""}
+              onClick={() => setOnglet("designs")}
+            >
+              <Sparkles size={14} /> Designs
+            </button>
+            <button
+              type="button"
               className={onglet === "theme" ? "active" : ""}
               onClick={() => setOnglet("theme")}
             >
@@ -631,6 +679,58 @@ export default function StudioVitrine({
                 )}
               </div>
             )
+          ) : onglet === "designs" ? (
+            <div className="studio-property-group">
+              <p className="studio-hint">
+                Un design applique la palette, la police, l'ambiance et les
+                modèles de sections. Tes textes, tes photos et tes produits
+                restent inchangés.
+              </p>
+              <div className="studio-designs">
+                {DESIGNS_VITRINE.map((design) => {
+                  const actif = designActif(design)
+                  const apercu = paletteVitrine(design.theme, design.theme.mode)
+                  const police =
+                    design.theme.police === "editorial"
+                      ? "'Playfair Display', Georgia, serif"
+                      : design.theme.police === "grotesk"
+                        ? "'Space Grotesk', sans-serif"
+                        : "'Manrope', sans-serif"
+
+                  return (
+                    <button
+                      type="button"
+                      key={design.id}
+                      className={`studio-design ${actif ? "active" : ""}`}
+                      onClick={() => appliquerDesign(design)}
+                      disabled={enregistrement}
+                      title={design.description}
+                    >
+                      <span
+                        className="studio-design-apercu"
+                        style={{
+                          background: apercu.fond,
+                          color: apercu.texte,
+                        }}
+                      >
+                        <i style={{ background: design.theme.couleur }} />
+                        <b style={{ fontFamily: police }}>Aa</b>
+                        <span className="studio-design-lignes">
+                          <span style={{ background: apercu.texte }} />
+                          <span style={{ background: apercu.texte }} />
+                          <span style={{ background: design.theme.couleur }} />
+                        </span>
+                      </span>
+                      <span className="studio-design-texte">
+                        <strong>{design.nom}</strong>
+                        <small>{design.description}</small>
+                        <em>{actif ? "Design appliqué" : design.resume}</em>
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
           ) : onglet === "theme" ? (
             <div className="studio-property-group">
               <label>Ambiances prêtes à l'emploi</label>

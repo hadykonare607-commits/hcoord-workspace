@@ -464,15 +464,17 @@
 .studio-property-tabs button {
   flex: 1;
   display: flex;
+  min-width: 0;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  padding: 8px 5px;
+  gap: 3px;
+  padding: 8px 2px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: #9995a5;
-  font-size: 11px;
+  font-size: 10px;
+  white-space: nowrap;
 }
 .studio-property-tabs button.active { background: #30202e; color: #ff9cc9; }
 
@@ -542,6 +544,103 @@
   color: #fff;
   box-shadow: 0 0 0 1px #ffffff1f inset;
 }
+
+/* Designs complets */
+
+.studio-designs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.studio-design {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px;
+  border: 1px solid #322f3b;
+  border-radius: 10px;
+  background: #0c0c12;
+  color: #f0eaf2;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.studio-design:hover { border-color: #70405e; }
+.studio-design.active { border-color: #e83e8c; background: #241521; }
+
+.studio-design-apercu {
+  position: relative;
+  display: flex;
+  width: 64px;
+  height: 52px;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 8px;
+  overflow: hidden;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px #ffffff1f inset;
+}
+
+.studio-design-apercu i {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.studio-design-apercu b {
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.studio-design-lignes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.studio-design-lignes span {
+  display: block;
+  height: 3px;
+  border-radius: 99px;
+  opacity: 0.85;
+}
+
+.studio-design-lignes span:nth-child(1) { width: 34px; }
+.studio-design-lignes span:nth-child(2) { width: 24px; opacity: 0.55; }
+.studio-design-lignes span:nth-child(3) { width: 16px; opacity: 0.9; }
+
+.studio-design-texte {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.studio-design-texte strong { font-size: 11px; }
+.studio-design-texte small {
+  color: var(--studio-muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+.studio-design-texte em {
+  color: #c58aac;
+  font-size: 8.5px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.studio-design.active .studio-design-texte em { color: #ff9cc9; }
 
 .studio-segments {
   display: grid;
@@ -649,6 +748,12 @@
 
 
 /* Aperçu des blocs de vitrine dans le Studio */
+
+/* Le back-office force les h1 en blanc : dans l'aperçu, la couleur doit
+   venir du bloc (et donc suivre le mode clair/sombre du design). */
+.studio .studio-page h1 {
+  color: inherit;
+}
 
 .studio .vt-hero {
   gap: 18px;
