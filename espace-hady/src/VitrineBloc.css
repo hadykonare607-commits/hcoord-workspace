@@ -298,6 +298,68 @@
   }
 }
 
+/* Variante icônes seules, pour un hero très éditorial. */
+.vt-hero-reseaux-icones {
+  align-items: center;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.vt-hero-reseaux-icones .vt-reseau-3d {
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 13px;
+  transform-style: preserve-3d;
+}
+
+.vt-hero-reseaux-icones .vt-reseau-libelle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vt-hero-reseaux-icones .vt-reseau-icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  transform: none;
+}
+
+.vt-hero-reseaux-icones .vt-reseau-3d:hover .vt-reseau-icone,
+.vt-hero-reseaux-icones .vt-reseau-3d:focus-visible .vt-reseau-icone {
+  transform: translateZ(14px) scale(1.05);
+}
+
+@media (max-width: 560px) {
+  .vt-hero-reseaux.vt-hero-reseaux-icones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .vt-hero-reseaux-icones .vt-reseau-3d {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .vt-hero-reseaux-icones .vt-reseau-icone {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+}
+
 .vt-hero-stats {
   display: flex;
   flex-wrap: wrap;
@@ -793,6 +855,499 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.5;
+}
+
+/* HERO — galerie produit */
+
+.vt-hero-galerie {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr) minmax(0, 0.66fr);
+  grid-template-areas:
+    "texte scene infos"
+    "texte signature infos";
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 44px);
+  row-gap: 6px;
+  isolation: isolate;
+}
+
+.vt-galerie-texte {
+  grid-area: texte;
+  min-width: 0;
+}
+
+.vt-galerie-texte h1 {
+  max-width: 15ch;
+  margin: 14px 0 16px;
+  font-family: var(--vt-display, "Manrope", sans-serif);
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 600;
+  letter-spacing: -0.9px;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+
+.vt-galerie-texte > p {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  opacity: 0.76;
+}
+
+.vt-galerie-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 24px;
+}
+
+.vt-galerie-bouton {
+  gap: 12px;
+  padding: 14px 22px;
+  box-shadow: 0 18px 38px -22px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+}
+
+.vt-galerie-bouton span {
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.vt-galerie-bouton:hover span {
+  transform: translateX(3px);
+}
+
+.vt-galerie-cta small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.vt-galerie-scene {
+  position: relative;
+  display: grid;
+  grid-area: scene;
+  place-items: center;
+  min-height: clamp(320px, 44vw, 540px);
+}
+
+.vt-galerie-halo {
+  position: absolute;
+  z-index: 0;
+  width: 56%;
+  height: 56%;
+  border-radius: 50%;
+  filter: blur(76px);
+  opacity: 0.26;
+}
+
+.vt-galerie-ombre {
+  position: absolute;
+  z-index: 0;
+  bottom: 13%;
+  width: 54%;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  filter: blur(16px);
+}
+
+.vt-galerie-produit {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 14px 48px;
+  animation: vt-galerie-apparait 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vt-galerie-produit img {
+  display: block;
+  max-width: 100%;
+  max-height: clamp(280px, 38vw, 470px);
+  border-radius: 20px;
+  object-fit: contain;
+  filter: drop-shadow(0 34px 34px rgba(0, 0, 0, 0.3));
+}
+
+.vt-galerie-produit-vide {
+  min-height: clamp(240px, 32vw, 380px);
+}
+
+.vt-galerie-initiales {
+  display: grid;
+  place-items: center;
+  width: clamp(200px, 24vw, 310px);
+  height: clamp(200px, 24vw, 310px);
+  border-radius: 50%;
+  color: #ffffff;
+  font-family: var(--vt-display, "Manrope", sans-serif);
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes vt-galerie-apparait {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vt-galerie-fleche {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--vt-bordure-forte);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--vt-fond) 84%, transparent);
+  box-shadow: 0 10px 26px -18px var(--vt-ombre);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.vt-galerie-fleche-gauche {
+  left: 2px;
+}
+
+.vt-galerie-fleche-droite {
+  right: 2px;
+}
+
+.vt-galerie-fleche:hover,
+.vt-galerie-fleche:focus-visible {
+  border-color: var(--vt-accent);
+  background: var(--vt-texte);
+  color: var(--vt-fond);
+  outline: none;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.vt-galerie-vignette {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 4%;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 90px;
+  padding: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #f4eee3;
+  box-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transform: rotate(-3deg);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.vt-galerie-vignette:hover,
+.vt-galerie-vignette:focus-visible {
+  outline: none;
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.7);
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.vt-galerie-vignette img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.vt-galerie-vignette > span {
+  color: #2a211a;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.vt-galerie-vignette i {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1b1510;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.vt-galerie-signature {
+  display: flex;
+  grid-area: signature;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.vt-galerie-signature a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vt-galerie-signature strong {
+  font-family: var(--vt-display, "Manrope", sans-serif);
+  font-size: clamp(19px, 2.1vw, 27px);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.vt-galerie-signature a:hover strong {
+  color: var(--vt-accent-texte);
+}
+
+.vt-galerie-signature span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.vt-galerie-infos {
+  display: flex;
+  grid-area: infos;
+  width: min(240px, 100%);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: end;
+  gap: 15px;
+}
+
+.vt-galerie-prix {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vt-galerie-prix s {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.42;
+}
+
+.vt-galerie-prix strong {
+  font-family: var(--vt-display, "Manrope", sans-serif);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.vt-galerie-prix em {
+  color: var(--vt-accent-texte);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vt-galerie-etat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.vt-galerie-etat i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.vt-galerie-collections {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vt-galerie-collections > small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.vt-galerie-puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.vt-galerie-puce {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--vt-bordure-forte);
+  border-radius: 50%;
+  background: var(--vt-surface-1);
+  color: inherit;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.vt-galerie-puce:hover,
+.vt-galerie-puce:focus-visible {
+  border-color: var(--vt-accent);
+  background: var(--vt-surface-2);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.vt-galerie-puce-tout {
+  border-color: transparent;
+  background: var(--vt-texte);
+  color: var(--vt-fond);
+}
+
+.vt-galerie-puce-tout:hover,
+.vt-galerie-puce-tout:focus-visible {
+  background: var(--vt-accent);
+  color: var(--vt-sur-accent);
+}
+
+.vt-galerie-whatsapp {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+@media (max-width: 1180px) {
+  .vt-hero-galerie {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.05fr) minmax(0, 0.7fr);
+    column-gap: 18px;
+  }
+
+  .vt-galerie-produit {
+    padding: 14px 40px;
+  }
+}
+
+@media (max-width: 980px) {
+  .vt-hero-galerie {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    grid-template-areas:
+      "texte scene"
+      "signature scene"
+      "infos infos";
+    row-gap: 22px;
+  }
+
+  .vt-galerie-infos {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+
+  .vt-galerie-whatsapp {
+    width: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .vt-hero-galerie {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "texte"
+      "scene"
+      "signature"
+      "infos";
+    row-gap: 18px;
+  }
+
+  .vt-galerie-texte h1 {
+    max-width: 16ch;
+    font-size: clamp(32px, 10vw, 48px);
+  }
+
+  .vt-galerie-scene {
+    min-height: 280px;
+  }
+
+  .vt-galerie-produit {
+    padding: 10px 38px;
+  }
+
+  .vt-galerie-produit img {
+    max-height: 330px;
+  }
+
+  .vt-galerie-fleche {
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .vt-galerie-vignette {
+    right: 0;
+    bottom: 0;
+    width: 62px;
+    height: 72px;
+  }
+
+  .vt-galerie-signature {
+    margin-top: 0;
+  }
+
+  .vt-galerie-infos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .vt-galerie-whatsapp {
+    width: 100%;
+  }
 }
 
 /* BANDEAU DÉFILANT */

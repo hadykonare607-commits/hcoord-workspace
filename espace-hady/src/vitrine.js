@@ -49,6 +49,11 @@ export const MODELES_VITRINE = {
       nom: "Minimal",
       description: "Typographie seule, centrée, très aérée.",
     },
+    {
+      id: "galerie",
+      nom: "Galerie produit",
+      description: "Produit vedette au centre, prix, collections et flèches.",
+    },
   ],
   produits: [
     {
@@ -606,6 +611,42 @@ export const DESIGNS_VITRINE = [
       defile: "classique",
     },
   },
+  {
+    id: "galerie-lin",
+    nom: "Galerie lin",
+    description: "Vitrine couture : produit vedette, Playfair et tons lin.",
+    resume: "Clair · Playfair · Couture",
+    theme: {
+      mode: "clair",
+      couleur: "#C7A98B",
+      fond: "#171310",
+      texte: "#F8F1E7",
+      ambiance: "aurore",
+      intensite: 1,
+      parallaxe: false,
+      police: "editorial",
+    },
+    bloc: {
+      fond: "#201A15",
+      couleur: "#C7A98B",
+      texteCouleur: "#F8F1E7",
+      typeFond: "gradient",
+      transparence: 100,
+      flou: 0,
+      rayon: 22,
+      ombre: 22,
+      marge: 38,
+    },
+    modeles: {
+      hero: "galerie",
+      produits: "editorial",
+      chiffres: "xl",
+      texte: "colonnes",
+      avis: "citation",
+      contact: "deux",
+      defile: "classique",
+    },
+  },
 ]
 
 export function nomBloc(type) {
@@ -802,6 +843,29 @@ export function normaliserConfig(config, boutique) {
     theme.mode = THEME_DEFAUT.mode
   }
 
+  // Aperçu local d'un design : /?vitrine=slug&apercu=galerie-lin
+  if (typeof window !== "undefined") {
+    const idApercu = new URLSearchParams(window.location.search).get("apercu")
+    const designApercu = DESIGNS_VITRINE.find((design) => design.id === idApercu)
+
+    if (designApercu) {
+      blocs = blocs.map((element) => ({
+        ...element,
+        ...designApercu.bloc,
+        ...(designApercu.modeles[element.type]
+          ? { modele: designApercu.modeles[element.type] }
+          : {}),
+      }))
+
+      return {
+        version: 3,
+        theme: { ...theme, ...designApercu.theme },
+        entete: { ...base.entete, ...(config.entete || {}) },
+        blocs,
+      }
+    }
+  }
+
   return {
     version: 3,
     theme,
@@ -889,6 +953,10 @@ export function lienVitrine(boutique, options = {}) {
 
   const params = new URLSearchParams()
   params.set("vitrine", identifiant)
+
+  // Conserve l'aperçu de design pendant la navigation dans la même visite.
+  const apercu = new URLSearchParams(window.location.search).get("apercu")
+  if (apercu) params.set("apercu", apercu)
 
   const page = options.page || "accueil"
   if (page !== "accueil") params.set("page", page)

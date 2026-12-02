@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { formatMontant, initiales, nombre } from "./backoffice"
 import { lienPage, lienProduit, lienReseau, lienWhatsapp } from "./vitrine"
 
@@ -124,7 +124,14 @@ function Bouton({
     )
   }
 
-  const externe = /^https?:\/\//i.test(href || "")
+  let externe = /^https?:\/\//i.test(href || "")
+  if (externe && typeof window !== "undefined") {
+    try {
+      externe = new URL(href).origin !== window.location.origin
+    } catch {
+      externe = true
+    }
+  }
 
   return (
     <a
@@ -625,12 +632,14 @@ function reseauxDe(boutique) {
   ].filter(Boolean)
 }
 
-function HeroReseaux({ boutique, interactif }) {
+function HeroReseaux({ boutique, interactif, variant = "" }) {
   const reseaux = reseauxDe(boutique)
   if (!reseaux.length) return null
 
   return (
-    <div className="vt-hero-reseaux">
+    <div
+      className={`vt-hero-reseaux ${variant ? `vt-hero-reseaux-${variant}` : ""}`.trim()}
+    >
       {reseaux.map((reseau) => {
         const Icone = ICONES_RESEAUX[reseau.id] || IconeInstagram
         const contenu = (
@@ -638,7 +647,7 @@ function HeroReseaux({ boutique, interactif }) {
             <span className="vt-reseau-icone">
               <Icone />
             </span>
-            <span>{reseau.libelle}</span>
+            <span className="vt-reseau-libelle">{reseau.libelle}</span>
           </>
         )
 
@@ -650,6 +659,7 @@ function HeroReseaux({ boutique, interactif }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`${reseau.libelle} — ${boutique.nom}`}
+            title={`${reseau.libelle} — ${boutique.nom}`}
           >
             {contenu}
           </a>
@@ -994,11 +1004,241 @@ function HeroMinimal({
   )
 }
 
+function HeroGalerie({
+  bloc,
+  boutique,
+  produits,
+  categories,
+  interactif,
+  onPage,
+}) {
+  const { image, whatsapp } = contenuHero(bloc, boutique, produits)
+  const hrefBoutique = lienPage(boutique, "boutique")
+  const galerie = produits.some((produit) => produit.image_url)
+    ? produits.filter((produit) => produit.image_url)
+    : produits
+  const [position, setPosition] = useState(0)
+  const total = galerie.length
+  const index = total > 0 ? position % total : 0
+  const actif = galerie[index] || null
+  const suivant = total > 1 ? galerie[(index + 1) % total] : null
+  const prix = actif ? prixEffectif(actif) : null
+  const devise = boutique.devise || "XOF"
+  const visuel = actif?.image_url || (!actif ? image : "")
+  const hrefPrincipal = actif ? lienProduit(boutique, actif) : hrefBoutique
+
+  function tourner(pas) {
+    if (total < 2) return
+    setPosition((valeur) => (valeur + pas + total) % total)
+  }
+
+  return (
+    <div className="vt-hero-galerie">
+      <div className="vt-galerie-texte">
+        <span
+          className="vt-kicker"
+          style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}
+        >
+          <i className="vt-kicker-dot" style={{ background: bloc.couleur }} />
+          {bloc.surtitre || "Boutique"}
+        </span>
+        <h1>{bloc.titre}</h1>
+        <p>{bloc.texte}</p>
+
+        <div className="vt-galerie-cta">
+          <Bouton
+            interactif={interactif}
+            href={hrefPrincipal}
+            onClick={
+              actif
+                ? undefined
+                : (event) => onPage?.("boutique", event)
+            }
+            className="vt-galerie-bouton"
+            style={{ background: "var(--vt-texte)", color: "var(--vt-fond)" }}
+          >
+            {bloc.bouton || "Voir la pièce"}
+            <span aria-hidden="true">→</span>
+          </Bouton>
+          <small>
+            {produits.length} pièce{produits.length > 1 ? "s" : ""} ·{" "}
+            {categories.length} collection{categories.length > 1 ? "s" : ""}
+          </small>
+        </div>
+
+        <HeroReseaux
+          boutique={boutique}
+          interactif={interactif}
+          variant="icones"
+        />
+      </div>
+
+      <div className="vt-galerie-scene">
+        <span
+          className="vt-galerie-halo"
+          style={{ background: bloc.couleur }}
+          aria-hidden="true"
+        />
+        <span className="vt-galerie-ombre" aria-hidden="true" />
+
+        {visuel ? (
+          <div className="vt-galerie-produit" key={actif?.id || "hero"}>
+            <img src={visuel} alt={actif?.nom || boutique.nom} />
+          </div>
+        ) : (
+          <div className="vt-galerie-produit vt-galerie-produit-vide" key="vide">
+            <span
+              className="vt-galerie-initiales"
+              style={{
+                background: `radial-gradient(circle at 30% 20%, ${bloc.couleur}, #1a1220 72%)`,
+              }}
+            >
+              {initiales(boutique.nom)}
+            </span>
+          </div>
+        )}
+
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              className="vt-galerie-fleche vt-galerie-fleche-gauche"
+              onClick={() => tourner(-1)}
+              aria-label="Pièce précédente"
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              className="vt-galerie-fleche vt-galerie-fleche-droite"
+              onClick={() => tourner(1)}
+              aria-label="Pièce suivante"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </>
+        )}
+
+        {suivant && (
+          <button
+            type="button"
+            className="vt-galerie-vignette"
+            onClick={() => tourner(1)}
+            aria-label={`Voir ${suivant.nom}`}
+          >
+            {suivant.image_url ? (
+              <img src={suivant.image_url} alt="" />
+            ) : (
+              <span>{initiales(suivant.nom)}</span>
+            )}
+            <i aria-hidden="true">↗</i>
+          </button>
+        )}
+      </div>
+
+      <div className="vt-galerie-signature" aria-live="polite">
+        {actif && interactif ? (
+          <a href={lienProduit(boutique, actif)}>
+            <strong>{actif.nom}</strong>
+            <span>Voir la fiche →</span>
+          </a>
+        ) : (
+          <>
+            <strong>{actif?.nom || boutique.nom}</strong>
+            <span>{actif ? "Pièce signature" : "Collection"}</span>
+          </>
+        )}
+      </div>
+
+      <div className="vt-galerie-infos">
+        <div className="vt-galerie-prix">
+          {prix?.enPromo && <s>{formatMontant(prix.normal, devise)}</s>}
+          <strong>
+            {actif ? formatMontant(prix.prix, devise) : "Sur commande"}
+          </strong>
+          {prix?.enPromo && <em>−{remiseDe(actif)} %</em>}
+        </div>
+
+        <span className="vt-galerie-etat">
+          <i
+            style={{
+              background:
+                actif && nombre(actif.stock) > 0
+                  ? bloc.couleur
+                  : "currentColor",
+            }}
+          />
+          {actif && nombre(actif.stock) > 0 ? "En stock" : "Sur commande"}
+        </span>
+
+        {categories.length > 0 && (
+          <div className="vt-galerie-collections">
+            <small>Collections</small>
+            <div className="vt-galerie-puces">
+              {interactif ? (
+                <a
+                  className="vt-galerie-puce vt-galerie-puce-tout"
+                  href={hrefBoutique}
+                  onClick={(event) => onPage?.("boutique", event)}
+                  aria-label="Toute la boutique"
+                  title="Toute la boutique"
+                >
+                  ✦
+                </a>
+              ) : (
+                <span
+                  className="vt-galerie-puce vt-galerie-puce-tout"
+                  aria-hidden="true"
+                >
+                  ✦
+                </span>
+              )}
+              {categories.slice(0, 4).map((categorie) =>
+                interactif ? (
+                  <a
+                    key={categorie.id}
+                    className="vt-galerie-puce"
+                    href={hrefBoutique}
+                    onClick={(event) => onPage?.("boutique", event)}
+                    aria-label={categorie.nom}
+                    title={categorie.nom}
+                  >
+                    {initiales(categorie.nom)}
+                  </a>
+                ) : (
+                  <span
+                    key={categorie.id}
+                    className="vt-galerie-puce"
+                    title={categorie.nom}
+                  >
+                    {initiales(categorie.nom)}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+        )}
+
+        {whatsapp && (
+          <Bouton
+            interactif={interactif}
+            href={whatsapp}
+            className="vt-btn-ghost vt-btn-small vt-galerie-whatsapp"
+          >
+            Commander sur WhatsApp
+          </Bouton>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function BlocHero(props) {
   const modele = props.bloc.modele || "scene"
   if (modele === "editorial") return <HeroEditorial {...props} />
   if (modele === "plein") return <HeroPlein {...props} />
   if (modele === "minimal") return <HeroMinimal {...props} />
+  if (modele === "galerie") return <HeroGalerie {...props} />
   return <HeroScene {...props} />
 }
 
