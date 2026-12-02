@@ -3,7 +3,10 @@
 export const PAGES_VITRINE = [
   { id: "accueil", nom: "Accueil" },
   { id: "boutique", nom: "Boutique" },
+  { id: "services", nom: "Services" },
+  { id: "realisations", nom: "Réalisations" },
   { id: "apropos", nom: "À propos" },
+  { id: "faq", nom: "FAQ" },
   { id: "contact", nom: "Contact" },
 ]
 
@@ -12,18 +15,30 @@ export const PAGE_PAR_TYPE = {
   defile: "accueil",
   chiffres: "accueil",
   produits: "boutique",
+  collections: "boutique",
+  atouts: "accueil",
+  services: "services",
+  galerie: "realisations",
   texte: "apropos",
   avis: "apropos",
+  faq: "faq",
+  horaires: "contact",
   contact: "contact",
 }
 
 export const BLOCS_VITRINE = [
   { id: "hero", nom: "Bannière principale" },
   { id: "produits", nom: "Grille de produits" },
+  { id: "collections", nom: "Collections" },
+  { id: "services", nom: "Prestations" },
+  { id: "atouts", nom: "Points forts" },
+  { id: "galerie", nom: "Galerie de réalisations" },
   { id: "defile", nom: "Bandeau défilant" },
   { id: "chiffres", nom: "Chiffres clés" },
   { id: "texte", nom: "Bloc de texte" },
   { id: "avis", nom: "Témoignages" },
+  { id: "faq", nom: "Questions fréquentes" },
+  { id: "horaires", nom: "Horaires" },
   { id: "contact", nom: "Contact" },
 ]
 
@@ -77,6 +92,74 @@ export const MODELES_VITRINE = {
       description: "Défilement horizontal, très mobile.",
     },
   ],
+  collections: [
+    {
+      id: "tuiles",
+      nom: "Tuiles",
+      description: "Les collections en cartes visuelles, avec le nombre de pièces.",
+    },
+    {
+      id: "liste",
+      nom: "Liste",
+      description: "Des lignes sobres pour parcourir les collections.",
+    },
+    {
+      id: "editorial",
+      nom: "Éditorial",
+      description: "Une collection vedette, les autres en second plan.",
+    },
+  ],
+  services: [
+    {
+      id: "cartes",
+      nom: "Cartes",
+      description: "Trois prestations en cartes, avec tarif et appel à l'action.",
+    },
+    {
+      id: "liste",
+      nom: "Liste",
+      description: "Des lignes numérotées, idéales pour un cabinet ou un atelier.",
+    },
+    {
+      id: "editorial",
+      nom: "Éditorial",
+      description: "Une grande accroche et les prestations en colonne.",
+    },
+  ],
+  atouts: [
+    {
+      id: "bandeau",
+      nom: "Bandeau",
+      description: "Une ligne de réassurance, très lisible.",
+    },
+    {
+      id: "cartes",
+      nom: "Cartes",
+      description: "Des cartes avec numéro, titre et description.",
+    },
+    {
+      id: "icones",
+      nom: "Icônes",
+      description: "Des points forts alignés, sans cartes.",
+    },
+  ],
+  galerie: [
+    {
+      id: "mosaique",
+      nom: "Mosaïque",
+      description: "Une composition éditoriale avec une image vedette.",
+    },
+    {
+      id: "bande",
+      nom: "Bande",
+      description: "Un défilement horizontal de réalisations.",
+    },
+    {
+      id: "plein",
+      nom: "Plein",
+      description: "Deux grandes images, très immersives.",
+    },
+  ],
   chiffres: [
     {
       id: "cartes",
@@ -126,6 +209,35 @@ export const MODELES_VITRINE = {
       id: "citation",
       nom: "Grande citation",
       description: "Un avis en pleine largeur, très typographique.",
+    },
+  ],
+  faq: [
+    {
+      id: "liste",
+      nom: "Liste",
+      description: "Les questions s'ouvrent une à une, sans quitter la page.",
+    },
+    {
+      id: "deux",
+      nom: "Deux colonnes",
+      description: "Deux colonnes de questions pour les longues FAQ.",
+    },
+    {
+      id: "carte",
+      nom: "Carte",
+      description: "Une carte centrée, plus intime.",
+    },
+  ],
+  horaires: [
+    {
+      id: "table",
+      nom: "Tableau",
+      description: "Les jours et horaires alignés, comme sur une devanture.",
+    },
+    {
+      id: "cartes",
+      nom: "Cartes",
+      description: "Chaque jour dans une petite carte.",
     },
   ],
   contact: [
@@ -192,6 +304,102 @@ export const NOUVEAU_BLOC = {
     rayon: 18,
     ombre: 18,
     marge: 26,
+  },
+  collections: {
+    page: "boutique",
+    modele: "tuiles",
+    titre: "Nos collections",
+    texte:
+      "Parcourez les univers de la boutique. Chaque collection ouvre le catalogue filtré.",
+    fond: "#141218",
+    couleur: "#D81B60",
+    texteCouleur: "#ffffff",
+    typeFond: "solid",
+    transparence: 100,
+    flou: 0,
+    rayon: 18,
+    ombre: 18,
+    marge: 26,
+  },
+  services: {
+    page: "services",
+    modele: "cartes",
+    titre: "Nos prestations",
+    texte:
+      "Conseil et accompagnement | Un échange pour cadrer votre besoin, puis une proposition claire. | Sur devis\nCréation sur mesure | Une réalisation pensée pour votre marque et vos clients. | À partir de 50 000 XOF\nSuivi | Un accompagnement après la livraison, pour tenir la promesse. | Inclus",
+    bouton: "Demander un devis",
+    fond: "#17121f",
+    couleur: "#D81B60",
+    texteCouleur: "#ffffff",
+    typeFond: "solid",
+    transparence: 100,
+    flou: 0,
+    rayon: 18,
+    ombre: 18,
+    marge: 28,
+  },
+  atouts: {
+    page: "accueil",
+    modele: "bandeau",
+    titre: "Pourquoi nous choisir",
+    texte:
+      "Commande simple | Un message WhatsApp suffit.\nLivraison rapide | Dakar et régions sous 48 h.\nQualité garantie | Une sélection vérifiée avec soin.",
+    fond: "#17121f",
+    couleur: "#D81B60",
+    texteCouleur: "#ffffff",
+    typeFond: "glass",
+    transparence: 28,
+    flou: 18,
+    rayon: 18,
+    ombre: 18,
+    marge: 24,
+  },
+  galerie: {
+    page: "realisations",
+    modele: "mosaique",
+    titre: "Réalisations récentes",
+    texte: "",
+    fond: "#17121f",
+    couleur: "#D81B60",
+    texteCouleur: "#ffffff",
+    typeFond: "solid",
+    transparence: 100,
+    flou: 0,
+    rayon: 18,
+    ombre: 18,
+    marge: 28,
+  },
+  faq: {
+    page: "faq",
+    modele: "liste",
+    titre: "Questions fréquentes",
+    texte:
+      "Comment passer commande ? | Ajoutez vos articles au panier ou écrivez-nous sur WhatsApp. Nous confirmons la disponibilité et le mode de livraison.\nQuels sont les délais ? | La préparation prend 24 à 48 h. La livraison à Dakar est généralement faite le jour suivant.\nPuis-je payer à la livraison ? | Oui, le paiement à la livraison est disponible à Dakar. Pour les régions, nous convenons du mode de paiement ensemble.\nPuis-je échanger un article ? | Oui, sous 7 jours, si l'article est dans son état d'origine.",
+    fond: "#17121f",
+    couleur: "#D81B60",
+    texteCouleur: "#ffffff",
+    typeFond: "solid",
+    transparence: 100,
+    flou: 0,
+    rayon: 18,
+    ombre: 18,
+    marge: 28,
+  },
+  horaires: {
+    page: "contact",
+    modele: "table",
+    titre: "Horaires d'ouverture",
+    texte:
+      "Lundi – Vendredi | 09:00 – 19:00\nSamedi | 09:00 – 14:00\nDimanche | Fermé",
+    fond: "#17121f",
+    couleur: "#D81B60",
+    texteCouleur: "#ffffff",
+    typeFond: "glass",
+    transparence: 28,
+    flou: 18,
+    rayon: 18,
+    ombre: 18,
+    marge: 24,
   },
   defile: {
     page: "accueil",
@@ -647,7 +855,1044 @@ export const DESIGNS_VITRINE = [
       defile: "classique",
     },
   },
+  {
+    id: "atelier-olive",
+    nom: "Atelier olive",
+    description: "Papier, olive et typographie éditoriale pour les indépendants.",
+    resume: "Clair · Playfair · Atelier",
+    theme: {
+      mode: "clair",
+      couleur: "#7C8B5B",
+      fond: "#11130E",
+      texte: "#F5F1E6",
+      ambiance: "aurore",
+      intensite: 1,
+      parallaxe: false,
+      police: "editorial",
+    },
+    bloc: {
+      fond: "#1A1D14",
+      couleur: "#A7B68A",
+      texteCouleur: "#F5F1E6",
+      typeFond: "solid",
+      transparence: 100,
+      flou: 0,
+      rayon: 4,
+      ombre: 8,
+      marge: 40,
+    },
+    modeles: {
+      hero: "editorial",
+      produits: "editorial",
+      chiffres: "xl",
+      texte: "colonnes",
+      avis: "citation",
+      contact: "deux",
+      defile: "classique",
+    },
+  },
+  {
+    id: "marche-soleil",
+    nom: "Marché soleil",
+    description: "Épicerie fine : crème, terre cuite et chaleur du marché.",
+    resume: "Clair · Manrope · Terroir",
+    theme: {
+      mode: "clair",
+      couleur: "#C97B2E",
+      fond: "#151008",
+      texte: "#FFF8EC",
+      ambiance: "nuit",
+      intensite: 1,
+      parallaxe: false,
+      police: "manrope",
+    },
+    bloc: {
+      fond: "#21180D",
+      couleur: "#E0A458",
+      texteCouleur: "#FFF8EC",
+      typeFond: "solid",
+      transparence: 100,
+      flou: 0,
+      rayon: 14,
+      ombre: 10,
+      marge: 32,
+    },
+    modeles: {
+      hero: "galerie",
+      produits: "editorial",
+      chiffres: "bandeau",
+      texte: "colonnes",
+      avis: "citation",
+      contact: "deux",
+      defile: "classique",
+    },
+  },
+  {
+    id: "eclat-rose",
+    nom: "Éclat rose",
+    description: "Beauté douce : rose poudré, courbes et lumière.",
+    resume: "Clair · Playfair · Douceur",
+    theme: {
+      mode: "clair",
+      couleur: "#C46A7E",
+      fond: "#160F12",
+      texte: "#FFF5F6",
+      ambiance: "aurore",
+      intensite: 1,
+      parallaxe: false,
+      police: "editorial",
+    },
+    bloc: {
+      fond: "#211419",
+      couleur: "#D98A9C",
+      texteCouleur: "#FFF5F6",
+      typeFond: "gradient",
+      transparence: 100,
+      flou: 0,
+      rayon: 24,
+      ombre: 14,
+      marge: 36,
+    },
+    modeles: {
+      hero: "editorial",
+      produits: "carrousel",
+      chiffres: "xl",
+      texte: "colonnes",
+      avis: "carrousel",
+      contact: "carte",
+      defile: "classique",
+    },
+  },
 ]
+
+/* ------------------------------------------------------------------ */
+/* MODÈLES DE SITES COMPLETS                                           */
+/* ------------------------------------------------------------------ */
+
+export const CATEGORIES_TEMPLATES = [
+  {
+    id: "vitrine",
+    nom: "HC Vitrine",
+    accroche: "Être trouvé, inspirer confiance.",
+    description:
+      "Pour les entreprises, indépendants et organisations qui ont besoin d'un site clair : prestations, réalisations, histoire et prise de contact.",
+    fonctionnalites: [
+      "Pages services et réalisations",
+      "Chiffres personnalisés",
+      "Devis et rendez-vous WhatsApp",
+    ],
+  },
+  {
+    id: "business",
+    nom: "HC Business",
+    accroche: "Montrer, vendre, encaisser.",
+    description:
+      "Pour les commerçants et petites entreprises qui veulent présenter un catalogue, recevoir des commandes et rassurer avant l'achat.",
+    fonctionnalites: [
+      "Catalogue et collections",
+      "Commande WhatsApp",
+      "Horaires, avis et FAQ",
+    ],
+  },
+  {
+    id: "ecommerce",
+    nom: "HC E-commerce Pro",
+    accroche: "Une boutique qui travaille pour vous.",
+    description:
+      "Pour les marques qui veulent une expérience commerciale plus complète : collections, fiches produits, filtres, réassurance et contenus éditoriaux.",
+    fonctionnalites: [
+      "Collections et filtres",
+      "Fiches produits détaillées",
+      "Lookbook, réassurance et FAQ",
+    ],
+  },
+]
+
+export const TEMPLATES_VITRINE = [
+  {
+    id: "atelier-signature",
+    categorie: "vitrine",
+    nom: "Atelier signature",
+    badge: "Artisan & indépendant",
+    description:
+      "Un site éditorial et chaleureux pour un atelier, un artisan ou un studio. Les prestations, le portfolio et l'histoire sont au premier plan.",
+    design: "editorial-papier",
+    apercu: "editorial",
+    pages: ["Accueil", "Services", "Réalisations", "À propos", "Contact"],
+    fonctionnalites: [
+      "Prestations avec tarifs",
+      "Portfolio de réalisations",
+      "Chiffres personnalisés",
+      "Témoignages",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "editorial",
+        surtitre: "Atelier indépendant",
+        titre: "Le geste juste, la matière durable.",
+        texte:
+          "{{nom}} imagine des pièces sur mesure pour les particuliers et les professionnels. Chaque projet commence par une conversation.",
+        bouton: "Découvrir les prestations",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "bandeau",
+        titre: "Le travail de l'atelier",
+        texte:
+          "Fait main | Chaque pièce est réalisée dans l'atelier.\nSur mesure | Dimensions, matières et finitions à votre goût.\nLivraison soignée | Emballage protecteur et remise en main propre.",
+      },
+      {
+        type: "services",
+        page: "services",
+        modele: "editorial",
+        titre: "Ce que nous façonnons",
+        texte:
+          "Pièce sur mesure | Un meuble, un objet ou un élément décoratif pensé pour votre espace. | Sur devis\nSérie limitée | Une petite série numérotée, dessinée et fabriquée à l'atelier. | À partir de 75 000 XOF\nConseil & plan | Prise de mesures, choix des matières et plans de fabrication. | 25 000 XOF",
+        bouton: "Demander un devis",
+      },
+      {
+        type: "galerie",
+        page: "realisations",
+        modele: "mosaique",
+        titre: "Réalisations récentes",
+        texte: "",
+      },
+      {
+        type: "chiffres",
+        page: "apropos",
+        modele: "xl",
+        titre: "L'atelier en chiffres",
+        texte:
+          "12 | années de pratique\n240 | pièces réalisées\n98 | % de clients satisfaits",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "colonnes",
+        titre: "Une matière, une rencontre",
+        texte:
+          "Tout commence par une matière et une envie. {{nom}} travaille avec des fournisseurs locaux, privilégie les finitions durables et garde chaque étape visible. Le résultat n'est pas un objet de série : c'est une pièce qui raconte votre lieu, votre usage et votre goût.",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "citation",
+        titre: "Ils ont fait appel à l'atelier",
+        texte:
+          "Un travail d'écoute rare. La pièce est encore plus juste que ce que j'avais imaginé. — Aïssatou D.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "deux",
+        titre: "Parlons de votre projet",
+        texte:
+          "Décrivez-nous votre idée, vos dimensions et votre budget. Nous revenons vers vous avec une proposition claire.",
+        bouton: "Écrire sur WhatsApp",
+      },
+    ],
+  },
+  {
+    id: "cabinet-clair",
+    categorie: "vitrine",
+    nom: "Cabinet clair",
+    badge: "Conseil & services",
+    description:
+      "Un site de conseil structuré et rassurant : méthode, offres, références et prise de rendez-vous. Idéal pour un cabinet, une agence ou une organisation.",
+    design: "atelier-olive",
+    apercu: "minimal",
+    pages: ["Accueil", "Services", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Offres de conseil",
+      "Méthode en 3 étapes",
+      "FAQ de qualification",
+      "Prise de rendez-vous",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "editorial",
+        surtitre: "Conseil & stratégie",
+        titre: "Clarifier. Décider. Avancer.",
+        texte:
+          "{{nom}} accompagne les entreprises et les organisations qui veulent prendre de bonnes décisions, avec une méthode simple et des livrables utiles.",
+        bouton: "Voir les accompagnements",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "cartes",
+        titre: "Une méthode en trois temps",
+        texte:
+          "Diagnostic | Nous regardons la situation réelle, sans jargon.\nPlan d'action | Nous priorisons les décisions et les prochaines étapes.\nSuivi | Nous restons présents pendant la mise en œuvre.",
+      },
+      {
+        type: "services",
+        page: "services",
+        modele: "liste",
+        titre: "Nos accompagnements",
+        texte:
+          "Diagnostic express | Un regard extérieur sur votre organisation, votre offre ou votre communication. | Sur devis\nStratégie & plan d'action | Un cap clair, des priorités et un calendrier réaliste. | Sur devis\nAccompagnement mensuel | Un suivi régulier pour ajuster et tenir le cap. | À partir de 150 000 XOF / mois",
+        bouton: "Prendre rendez-vous",
+      },
+      {
+        type: "chiffres",
+        page: "accueil",
+        modele: "bandeau",
+        titre: "Quelques repères",
+        texte:
+          "15 | années d'expérience\n40 | missions menées\n98 | % de recommandations",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "colonnes",
+        titre: "Une méthode simple",
+        texte:
+          "Pas de rapport de 80 pages qui finit dans un tiroir. {{nom}} travaille avec des formats courts, des ateliers concrets et des décisions partagées. L'objectif est que votre équipe puisse avancer seule après la mission.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "deux",
+        titre: "Questions fréquentes",
+        texte:
+          "Comment se passe un premier échange ? | Une visio ou un appel de 30 minutes pour comprendre votre besoin. C'est gratuit et sans engagement.\nQuels sont vos délais ? | Un diagnostic prend généralement 2 à 3 semaines. Le planning est confirmé après le premier échange.\nTravaillez-vous à distance ? | Oui, nous accompagnons des équipes à Dakar et dans les régions, en présentiel ou en visio.\nComment se règle la prestation ? | Un devis est établi avant le démarrage. Le paiement se fait par virement ou mobile money, selon l'échéancier.",
+      },
+      {
+        type: "avis",
+        page: "apropos",
+        modele: "carrousel",
+        titre: "Ce que disent les clients",
+        texte:
+          "Un regard extérieur très utile, sans détour. Nous avons gagné des semaines de travail. — Moussa N.\nUne écoute réelle et des recommandations applicables dès le lendemain. — Fatou S.\nLa méthode nous a permis de prioriser au lieu de tout changer. — Cheikh D.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "carte",
+        titre: "Prenons rendez-vous",
+        texte:
+          "Un projet, une décision à prendre, une équipe à aligner ? Écrivez-nous avec quelques lignes de contexte.",
+        bouton: "Demander un rendez-vous",
+      },
+    ],
+  },
+  {
+    id: "maison-lumiere",
+    categorie: "vitrine",
+    nom: "Maison Lumière",
+    badge: "Hôtellerie & événements",
+    description:
+      "Un site immersif et haut de gamme pour une maison d'hôtes, un restaurant ou un lieu d'événements. Photos, atmosphère et réservation.",
+    design: "nuit-champagne",
+    apercu: "plein",
+    pages: ["Accueil", "Services", "Réalisations", "À propos", "Contact"],
+    fonctionnalites: [
+      "Bannière immersive",
+      "Prestations et tarifs",
+      "Galerie de lieux",
+      "Réservation WhatsApp",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "plein",
+        surtitre: "Maison d'hôtes & événements",
+        titre: "Une maison, une parenthèse.",
+        texte:
+          "{{nom}} ouvre ses portes pour un séjour, un dîner ou une célébration. Un lieu calme, une table soignée et une équipe qui prend le temps.",
+        bouton: "Découvrir la maison",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "bandeau",
+        titre: "L'esprit de la maison",
+        texte:
+          "Accueil personnalisé | Une équipe disponible, discrète et attentionnée.\nEspaces privatisables | Salons, terrasse et jardin pour vos événements.\nSur réservation | Chaque séjour est préparé selon vos envies.",
+      },
+      {
+        type: "services",
+        page: "services",
+        modele: "cartes",
+        titre: "Séjourner, dîner, célébrer",
+        texte:
+          "Séjour | Chambres climatisées, petit-déjeuner maison et accès au jardin. | À partir de 45 000 XOF / nuit\nÉvénement | Un espace privatisable pour vos réceptions et séminaires. | Sur devis\nTable d'hôtes | Une cuisine de saison, servie à la table de la maison. | 15 000 XOF / personne",
+        bouton: "Réserver",
+      },
+      {
+        type: "galerie",
+        page: "realisations",
+        modele: "bande",
+        titre: "La maison en images",
+        texte: "",
+      },
+      {
+        type: "chiffres",
+        page: "apropos",
+        modele: "xl",
+        titre: "La maison en quelques mots",
+        texte:
+          "8 | chambres\n120 | convives\n4,9/5 | note des voyageurs",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "citation",
+        titre: "Ils ont dormi, dîné, célébré",
+        texte:
+          "Un accueil rare, une table généreuse et un jardin qui invite au calme. Nous reviendrons. — Mariama & Julien",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "bandeau",
+        titre: "Réserver un séjour",
+        texte:
+          "Dites-nous vos dates, le nombre de personnes et l'occasion. Nous vous répondons avec les disponibilités.",
+        bouton: "Écrire à la maison",
+      },
+    ],
+  },
+  {
+    id: "comptoir-quartier",
+    categorie: "business",
+    nom: "Comptoir de quartier",
+    badge: "Commerce local",
+    description:
+      "Un site de proximité chaleureux : rayons, produits du jour, horaires et commande WhatsApp. Parfait pour une épicerie, une boulangerie ou un concept store.",
+    design: "douceur-terracotta",
+    apercu: "scene",
+    pages: ["Accueil", "Boutique", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Catalogue du jour",
+      "Collections par rayon",
+      "Horaires d'ouverture",
+      "Commande WhatsApp",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "scene",
+        surtitre: "Épicerie & produits frais",
+        titre: "Le comptoir du quartier.",
+        texte:
+          "{{nom}} sélectionne des produits frais, locaux et utiles. Passez au comptoir ou commandez sur WhatsApp, on prépare votre panier.",
+        bouton: "Voir la sélection",
+      },
+      {
+        type: "defile",
+        page: "accueil",
+        modele: "classique",
+        titre: "Bandeau",
+        texte:
+          "Nouveautés chaque semaine\nCommande WhatsApp\nRetrait en boutique\nLivraison à Dakar",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "cartes",
+        titre: "Simple comme un message",
+        texte:
+          "Commande simple | Un message WhatsApp suffit, on confirme la disponibilité.\nRetrait rapide | Votre panier est prêt au comptoir en 2 heures.\nProduits frais | Une sélection courte, renouvelée chaque semaine.",
+      },
+      {
+        type: "collections",
+        page: "accueil",
+        modele: "tuiles",
+        titre: "Nos rayons",
+        texte:
+          "Parcourez les rayons du comptoir. Chaque collection ouvre le catalogue filtré.",
+      },
+      {
+        type: "produits",
+        page: "boutique",
+        modele: "grille",
+        titre: "La sélection du jour",
+        texte:
+          "Les produits disponibles maintenant. Les quantités sont mises à jour depuis le back-office.",
+      },
+      {
+        type: "horaires",
+        page: "contact",
+        modele: "table",
+        titre: "Horaires d'ouverture",
+        texte:
+          "Lundi – Vendredi | 08:00 – 20:00\nSamedi | 08:00 – 21:00\nDimanche | 09:00 – 13:00",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "carte",
+        titre: "Le mot du quartier",
+        texte:
+          "On y trouve toujours ce qu'il faut, et l'accueil est vraiment sympa. — Awa S.\nLa commande WhatsApp est prête en deux heures, parfait pour le retour du travail. — Ibrahima D.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "liste",
+        titre: "Questions fréquentes",
+        texte:
+          "Comment passer commande ? | Ajoutez vos produits au panier ou envoyez-nous un message WhatsApp. Nous confirmons la disponibilité avant la préparation.\nPuis-je retirer sur place ? | Oui, le retrait au comptoir est gratuit. Votre panier est préparé sous 2 heures.\nLivrez-vous en dehors de Dakar ? | Oui, nous expédions dans les régions via nos partenaires. Le délai et le tarif sont confirmés sur WhatsApp.\nPuis-je payer à la livraison ? | Oui, à Dakar. Pour les régions, nous convenons du mode de paiement ensemble.",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "centre",
+        titre: "Derrière le comptoir",
+        texte:
+          "{{nom}} est né d'une envie simple : rendre les bons produits accessibles au quotidien. Nous travaillons avec des producteurs et des fournisseurs de confiance, en gardant une sélection courte et lisible.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "deux",
+        titre: "Une question ?",
+        texte:
+          "Un produit, une commande, une livraison ? Écrivez-nous, nous répondons pendant les heures d'ouverture.",
+        bouton: "Écrire sur WhatsApp",
+      },
+    ],
+  },
+  {
+    id: "concept-store",
+    categorie: "business",
+    nom: "Concept store",
+    badge: "Mode & lifestyle",
+    description:
+      "Un site au caractère affirmé pour une marque, un drop ou une boutique lifestyle. Typographie franche, lookbook et catalogue carrousel.",
+    design: "neo-brutaliste",
+    apercu: "minimal",
+    pages: ["Accueil", "Boutique", "Réalisations", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Catalogue carrousel",
+      "Lookbook",
+      "Collections par univers",
+      "FAQ d'achat",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "minimal",
+        surtitre: "Concept store",
+        titre: "Des pièces qui ne passent pas inaperçues.",
+        texte:
+          "{{nom}} rassemble une sélection courte de vêtements, d'accessoires et d'objets. Des pièces choisies pour leur matière, leur coupe et leur caractère.",
+        bouton: "Voir le drop",
+      },
+      {
+        type: "defile",
+        page: "accueil",
+        modele: "plein",
+        titre: "Bandeau",
+        texte:
+          "DROP 04 · PIÈCES LIMITÉES · COMMANDE WHATSAPP · ÉCHANGES 7 JOURS",
+      },
+      {
+        type: "collections",
+        page: "accueil",
+        modele: "tuiles",
+        titre: "Par univers",
+        texte:
+          "Trois façons d'entrer dans la sélection. Chaque univers ouvre le catalogue filtré.",
+      },
+      {
+        type: "produits",
+        page: "boutique",
+        modele: "carrousel",
+        titre: "Le drop en cours",
+        texte:
+          "Les pièces disponibles maintenant. Fais défiler la sélection, puis commande directement sur WhatsApp.",
+      },
+      {
+        type: "galerie",
+        page: "realisations",
+        modele: "mosaique",
+        titre: "Lookbook",
+        texte: "",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "bandeau",
+        titre: "Avant de commander",
+        texte:
+          "Pièces limitées | Chaque drop est produit en petite quantité.\nCommande WhatsApp | Un échange direct pour la taille et la disponibilité.\nÉchanges 7 jours | Une pièce qui ne va pas ? On trouve une solution.",
+      },
+      {
+        type: "avis",
+        page: "apropos",
+        modele: "carrousel",
+        titre: "Ils portent le drop",
+        texte:
+          "La coupe est parfaite et la matière est vraiment belle. — Ndeye F.\nCommande simple, réponse rapide, colis soigné. — Karim S.\nEnfin une sélection qui sort des sentiers battus. — Amina T.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "deux",
+        titre: "Questions fréquentes",
+        texte:
+          "Comment choisir ma taille ? | Chaque fiche produit indique les mesures. En cas de doute, écris-nous sur WhatsApp avec ta taille habituelle.\nLes pièces sont-elles limitées ? | Oui, les drops sont produits en petite quantité. Une fois épuisée, une pièce peut ne pas revenir.\nPuis-je échanger un article ? | Oui, sous 7 jours, si l'article est dans son état d'origine.\nQuels sont les délais de livraison ? | Dakar sous 24 à 48 h, régions sous 3 à 5 jours.",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "citation",
+        titre: "L'esprit du lieu",
+        texte:
+          "Un concept store, c'est une manière de regarder les objets : moins, mais mieux. {{nom}} défend une sélection qui dure, des matières qui se patinent et des pièces qui racontent quelque chose.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "bandeau",
+        titre: "Une pièce vous plaît ?",
+        texte:
+          "Envoie-nous une capture ou le nom de la pièce. On te confirme la taille, le prix et la livraison.",
+        bouton: "Commander sur WhatsApp",
+      },
+    ],
+  },
+  {
+    id: "terroir-table",
+    categorie: "business",
+    nom: "Terroir & table",
+    badge: "Épicerie fine",
+    description:
+      "Un site gourmand et solaire pour les produits du terroir. Le panier de la semaine, l'origine des produits et la commande directe.",
+    design: "marche-soleil",
+    apercu: "galerie",
+    pages: ["Accueil", "Boutique", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Panier de la semaine",
+      "Origines racontées",
+      "Livraison Dakar",
+      "Commande WhatsApp",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "galerie",
+        surtitre: "Épicerie fine",
+        titre: "Le goût du terroir, directement chez vous.",
+        texte:
+          "{{nom}} sélectionne des produits de saison auprès de producteurs locaux. Des paniers simples, généreux et traçables.",
+        bouton: "Composer mon panier",
+      },
+      {
+        type: "defile",
+        page: "accueil",
+        modele: "classique",
+        titre: "Bandeau",
+        texte:
+          "Produits du terroir\nLivraison Dakar\nPaiement à la livraison\nCommande WhatsApp",
+      },
+      {
+        type: "produits",
+        page: "boutique",
+        modele: "editorial",
+        titre: "Le panier de la semaine",
+        texte:
+          "Une sélection de saison, disponible en quantité limitée. Les produits sont préparés après confirmation de votre commande.",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "cartes",
+        titre: "Du champ à votre table",
+        texte:
+          "Origines tracées | Nous connaissons les producteurs et les parcelles.\nFraîcheur | Les paniers sont préparés après votre commande.\nLivraison | Dakar et régions, avec un créneau confirmé sur WhatsApp.",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "colonnes",
+        titre: "Le goût des choses vraies",
+        texte:
+          "{{nom}} travaille avec des producteurs de la région. Nous privilégions les variétés locales, les récoltes de saison et les emballages simples. L'idée n'est pas de tout vendre, mais de bien choisir ce qui arrive sur votre table.",
+      },
+      {
+        type: "galerie",
+        page: "apropos",
+        modele: "bande",
+        titre: "Dans les paniers",
+        texte: "",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "citation",
+        titre: "Un panier qui se remarque",
+        texte:
+          "Des produits frais, bien emballés, avec une vraie différence de goût. La livraison a été ponctuelle. — Coumba N.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "liste",
+        titre: "Questions fréquentes",
+        texte:
+          "Comment composer un panier ? | Choisis tes produits dans la boutique, puis envoie ta commande sur WhatsApp. Nous confirmons la disponibilité et le total.\nLes produits sont-ils de saison ? | Oui, la sélection suit les récoltes. Certains produits peuvent donc manquer selon la période.\nQuels sont les délais ? | Le panier est préparé sous 24 h. La livraison à Dakar est proposée le jour suivant.\nPuis-je payer à la livraison ? | Oui, à Dakar. Pour les régions, nous convenons du mode de paiement avant l'expédition.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "deux",
+        titre: "Commandez votre panier",
+        texte:
+          "Une envie, un régime, un budget ? Dites-nous ce que vous cherchez, nous composons une proposition.",
+        bouton: "Écrire sur WhatsApp",
+      },
+    ],
+  },
+  {
+    id: "maison-couture",
+    categorie: "ecommerce",
+    nom: "Maison couture",
+    badge: "Mode & luxe",
+    description:
+      "Une boutique en ligne couture : produit vedette, collections, lookbook et fiches détaillées. L'expérience d'une maison, sans compromis.",
+    design: "galerie-lin",
+    apercu: "galerie",
+    pages: ["Accueil", "Boutique", "Réalisations", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Produit vedette interactif",
+      "Collections et filtres",
+      "Lookbook",
+      "FAQ tailles & livraison",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "galerie",
+        surtitre: "Maison de couture",
+        titre: "La pièce qui change la silhouette.",
+        texte:
+          "{{nom}} dessine des pièces en petite série, pensées pour durer. Des lignes nettes, des matières choisies et un accompagnement personnel.",
+        bouton: "Voir la pièce",
+      },
+      {
+        type: "collections",
+        page: "accueil",
+        modele: "tuiles",
+        titre: "Les collections",
+        texte:
+          "Chaque collection raconte une saison, une matière, une manière de porter. Ouvre un univers pour voir les pièces disponibles.",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "bandeau",
+        titre: "L'expérience maison",
+        texte:
+          "Pièces limitées | Des séries courtes, numérotées et suivies.\nLivraison offerte dès 50 000 XOF | Dakar et régions, avec suivi.\nÉchanges 7 jours | Une pièce qui ne va pas ? On trouve une solution.",
+      },
+      {
+        type: "produits",
+        page: "boutique",
+        modele: "editorial",
+        titre: "La sélection",
+        texte:
+          "Les pièces disponibles maintenant. Chaque fiche détaille les matières, les mesures et les conseils de taille.",
+      },
+      {
+        type: "galerie",
+        page: "realisations",
+        modele: "mosaique",
+        titre: "Lookbook",
+        texte: "",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "citation",
+        titre: "Portée et approuvée",
+        texte:
+          "Une coupe impeccable et un accompagnement très attentionné. La pièce est encore plus belle en vrai. — Awa T.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "liste",
+        titre: "Questions fréquentes",
+        texte:
+          "Comment choisir ma taille ? | Chaque fiche indique les mesures à plat. Si tu hésites entre deux tailles, écris-nous : nous te conseillons selon la coupe.\nLes pièces sont-elles disponibles en plusieurs exemplaires ? | Les collections sont produites en petite série. Une pièce peut ne pas être réassortie.\nPuis-je échanger une pièce ? | Oui, sous 7 jours, dans son état d'origine, avec l'emballage.\nQuels sont les délais ? | Dakar sous 24 à 48 h, régions sous 3 à 5 jours. La livraison est offerte dès 50 000 XOF.",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "colonnes",
+        titre: "L'atelier",
+        texte:
+          "{{nom}} travaille avec des ateliers partenaires à Dakar. Chaque modèle est prototypé, porté, ajusté, puis produit en petite série. Nous privilégions les matières naturelles et les finitions qui vieillissent bien.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "deux",
+        titre: "Un conseil, une taille ?",
+        texte:
+          "Envoie-nous tes mesures ou la pièce qui t'intéresse. Nous te répondons avec une recommandation personnelle.",
+        bouton: "Parler à la maison",
+      },
+    ],
+  },
+  {
+    id: "tech-lab",
+    categorie: "ecommerce",
+    nom: "Tech Lab",
+    badge: "High-tech",
+    description:
+      "Une boutique tech sombre et précise : catalogue liste, garanties, support et fiches techniques. Pour vendre des produits qui doivent rassurer.",
+    design: "street-acid",
+    apercu: "scene",
+    pages: ["Accueil", "Boutique", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Catalogue liste",
+      "Garantie et support",
+      "Univers produits",
+      "FAQ technique",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "scene",
+        surtitre: "Tech lab",
+        titre: "La tech qui tient ses promesses.",
+        texte:
+          "{{nom}} sélectionne des appareils testés, garantis et réellement utiles. Pas de fiche marketing : des produits qui font le travail.",
+        bouton: "Explorer le catalogue",
+      },
+      {
+        type: "defile",
+        page: "accueil",
+        modele: "plein",
+        titre: "Bandeau",
+        texte:
+          "GARANTIE 12 MOIS · PAIEMENT À LA LIVRAISON · SUPPORT 7J/7",
+      },
+      {
+        type: "collections",
+        page: "accueil",
+        modele: "tuiles",
+        titre: "Nos univers",
+        texte:
+          "Audio, mobilité, maison connectée : entre par usage plutôt que par marque.",
+      },
+      {
+        type: "produits",
+        page: "boutique",
+        modele: "liste",
+        titre: "Le catalogue",
+        texte:
+          "Les références disponibles, avec prix, stock et commande directe. Un doute ? Le support répond sur WhatsApp.",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "cartes",
+        titre: "Acheter sans se tromper",
+        texte:
+          "Produits testés | Chaque référence est vérifiée avant mise en ligne.\nGarantie 12 mois | Un échange ou une réparation, selon le cas.\nSupport 7j/7 | Une question avant ou après l'achat ? On répond.",
+      },
+      {
+        type: "chiffres",
+        page: "apropos",
+        modele: "bandeau",
+        titre: "Le lab en chiffres",
+        texte:
+          "12 | mois de garantie\n48 | h d'expédition\n7j/7 | support client",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "carrousel",
+        titre: "Ils ont testé",
+        texte:
+          "Produit conforme, livraison rapide et vraie garantie. — Abdoulaye G.\nLe support m'a aidé à choisir sans me pousser vers le plus cher. — Marième F.\nEmballage soigné, tout fonctionne parfaitement. — Ousmane S.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "deux",
+        titre: "Questions techniques",
+        texte:
+          "Les produits sont-ils neufs ? | Oui, tous nos produits sont neufs et sous garantie constructeur ou boutique.\nComment fonctionne la garantie ? | Douze mois sur les défauts de fabrication. Contacte le support avec ta commande et une description du problème.\nPuis-je payer à la livraison ? | Oui, à Dakar. Pour les régions, un acompte peut être demandé.\nProposez-vous l'installation ? | Oui, pour certains produits, sur Dakar. Le tarif est confirmé avant l'intervention.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "bandeau",
+        titre: "Un doute sur un modèle ?",
+        texte:
+          "Décris-nous ton usage et ton budget. Nous te proposons deux ou trois options, sans jargon.",
+        bouton: "Contacter le support",
+      },
+    ],
+  },
+  {
+    id: "beaute-rituel",
+    categorie: "ecommerce",
+    nom: "Beauté rituel",
+    badge: "Soin & beauté",
+    description:
+      "Une boutique beauté douce et lumineuse : rituels, essentiels, conseils et réassurance. Une expérience calme, même en ligne.",
+    design: "eclat-rose",
+    apercu: "editorial",
+    pages: ["Accueil", "Boutique", "À propos", "FAQ", "Contact"],
+    fonctionnalites: [
+      "Rituels par besoin",
+      "Catalogue carrousel",
+      "Conseil personnalisé",
+      "FAQ produits",
+    ],
+    sections: [
+      {
+        type: "hero",
+        page: "accueil",
+        modele: "editorial",
+        surtitre: "Soin & beauté",
+        titre: "Le rituel qui vous ressemble.",
+        texte:
+          "{{nom}} compose des soins simples et sensoriels, pour le visage, le corps et les cheveux. Des formules douces, une routine qui tient dans le temps.",
+        bouton: "Découvrir les rituels",
+      },
+      {
+        type: "atouts",
+        page: "accueil",
+        modele: "bandeau",
+        titre: "Le soin, autrement",
+        texte:
+          "Formules douces | Des textures agréables, pensées pour les peaux sensibles.\nConseil personnalisé | Un diagnostic simple sur WhatsApp avant d'acheter.\nLivraison soignée | Chaque commande est emballée avec attention.",
+      },
+      {
+        type: "collections",
+        page: "accueil",
+        modele: "tuiles",
+        titre: "Les rituels",
+        texte:
+          "Un besoin, une routine. Chaque rituel rassemble les essentiels pour le visage, le corps ou les cheveux.",
+      },
+      {
+        type: "produits",
+        page: "boutique",
+        modele: "carrousel",
+        titre: "Les essentiels",
+        texte:
+          "Les produits disponibles maintenant. Prends le temps de lire la fiche, puis écris-nous si tu hésites.",
+      },
+      {
+        type: "texte",
+        page: "apropos",
+        modele: "colonnes",
+        titre: "La beauté, sans détour",
+        texte:
+          "{{nom}} est né d'une conviction : une routine efficace n'a pas besoin d'être compliquée. Nous sélectionnons des formules courtes, des textures agréables et des gestes simples, pour que le soin reste un plaisir.",
+      },
+      {
+        type: "avis",
+        page: "accueil",
+        modele: "carrousel",
+        titre: "Elles ont adopté le rituel",
+        texte:
+          "Ma peau est plus confortable et la routine est devenue un vrai moment pour moi. — Ndèye A.\nLe conseil WhatsApp m'a évité d'acheter trois produits inutiles. — Sokhna F.\nLes textures sont délicieuses et l'emballage est magnifique. — Aïda S.",
+      },
+      {
+        type: "faq",
+        page: "faq",
+        modele: "liste",
+        titre: "Questions fréquentes",
+        texte:
+          "Comment choisir mon rituel ? | Décris ton type de peau et ton besoin sur WhatsApp. Nous te proposons une routine courte, adaptée à ton budget.\nLes produits conviennent-ils aux peaux sensibles ? | Nos formules sont pensées pour être douces. En cas d'allergie connue, vérifie la liste des ingrédients ou demande-nous conseil.\nQuels sont les délais ? | Dakar sous 24 à 48 h, régions sous 3 à 5 jours.\nPuis-je retourner un produit ? | Les produits scellés peuvent être retournés sous 7 jours. Les produits ouverts ne sont pas repris, pour des raisons d'hygiène.",
+      },
+      {
+        type: "contact",
+        page: "contact",
+        modele: "carte",
+        titre: "Un conseil personnalisé ?",
+        texte:
+          "Parle-nous de ta peau, de tes habitudes et de ce que tu cherches. On construit une routine simple ensemble.",
+        bouton: "Demander un conseil",
+      },
+    ],
+  },
+]
+
+/* Construit une configuration complète à partir d'un modèle. Les textes
+   utilisent {{nom}} et {{description}} pour rester personnalisés à la
+   boutique, sans stocker de données propres au client dans le catalogue. */
+export function configDepuisTemplate(modele, boutique, enteteActuel = {}) {
+  if (!modele) return null
+
+  const design =
+    DESIGNS_VITRINE.find((element) => element.id === modele.design) ||
+    DESIGNS_VITRINE[0]
+  const nom = String(boutique?.nom || "").trim() || "Votre maison"
+  const description =
+    String(boutique?.description || "").trim() ||
+    "Une sélection pensée avec soin, à découvrir et à commander simplement."
+
+  function personnaliser(valeur) {
+    if (typeof valeur !== "string") return valeur
+    return valeur
+      .replaceAll("{{nom}}", nom)
+      .replaceAll("{{description}}", description)
+  }
+
+  const blocs = modele.sections.map((section, index) => {
+    const { style = {}, ...contenu } = section
+    const defauts = NOUVEAU_BLOC[section.type] || {}
+    const modeleSection =
+      contenu.modele ||
+      design.modeles?.[section.type] ||
+      modeleParDefaut(section.type)
+
+    return {
+      id: `${modele.id}-${section.type}-${index + 1}`,
+      type: section.type,
+      ...defauts,
+      ...design.bloc,
+      ...style,
+      ...contenu,
+      modele: modeleSection,
+      titre: personnaliser(contenu.titre ?? defauts.titre ?? ""),
+      texte: personnaliser(contenu.texte ?? defauts.texte ?? ""),
+      surtitre: personnaliser(contenu.surtitre ?? defauts.surtitre ?? ""),
+      bouton: personnaliser(contenu.bouton ?? defauts.bouton ?? ""),
+    }
+  })
+
+  return {
+    version: 3,
+    template: modele.id,
+    theme: { ...THEME_DEFAUT, ...design.theme, ...(modele.theme || {}) },
+    entete: {
+      titre: enteteActuel.titre || nom,
+      slogan:
+        personnaliser(modele.slogan) ||
+        String(enteteActuel.slogan || "").trim() ||
+        description,
+      bouton:
+        personnaliser(modele.bouton) ||
+        enteteActuel.bouton ||
+        "Découvrir la boutique",
+    },
+    blocs,
+  }
+}
 
 export function nomBloc(type) {
   return BLOCS_VITRINE.find((bloc) => bloc.id === type)?.nom ?? "Section"
@@ -843,9 +2088,21 @@ export function normaliserConfig(config, boutique) {
     theme.mode = THEME_DEFAUT.mode
   }
 
-  // Aperçu local d'un design : /?vitrine=slug&apercu=galerie-lin
   if (typeof window !== "undefined") {
-    const idApercu = new URLSearchParams(window.location.search).get("apercu")
+    const params = new URLSearchParams(window.location.search)
+
+    // Aperçu complet d'un modèle : /?vitrine=slug&modele=maison-couture
+    const idModele = params.get("modele")
+    const modeleApercu = TEMPLATES_VITRINE.find(
+      (element) => element.id === idModele
+    )
+
+    if (modeleApercu) {
+      return configDepuisTemplate(modeleApercu, boutique, config.entete || {})
+    }
+
+    // Aperçu local d'un design : /?vitrine=slug&apercu=galerie-lin
+    const idApercu = params.get("apercu")
     const designApercu = DESIGNS_VITRINE.find((design) => design.id === idApercu)
 
     if (designApercu) {
@@ -859,6 +2116,7 @@ export function normaliserConfig(config, boutique) {
 
       return {
         version: 3,
+        template: config.template || "",
         theme: { ...theme, ...designApercu.theme },
         entete: { ...base.entete, ...(config.entete || {}) },
         blocs,
@@ -868,6 +2126,7 @@ export function normaliserConfig(config, boutique) {
 
   return {
     version: 3,
+    template: typeof config.template === "string" ? config.template : "",
     theme,
     entete: { ...base.entete, ...(config.entete || {}) },
     blocs,
@@ -925,6 +2184,7 @@ export function creerConfigVitrine(boutique) {
 
   return {
     version: 3,
+    template: "",
     theme,
     entete: {
       titre: nom,
@@ -954,22 +2214,27 @@ export function lienVitrine(boutique, options = {}) {
   const params = new URLSearchParams()
   params.set("vitrine", identifiant)
 
-  // Conserve l'aperçu de design pendant la navigation dans la même visite.
-  const apercu = new URLSearchParams(window.location.search).get("apercu")
+  // Conserve l'aperçu de design ou de modèle pendant la navigation.
+  const actuels = new URLSearchParams(window.location.search)
+  const apercu = options.apercu || actuels.get("apercu")
+  const modele = options.modele || actuels.get("modele")
   if (apercu) params.set("apercu", apercu)
+  if (modele) params.set("modele", modele)
 
   const page = options.page || "accueil"
   if (page !== "accueil") params.set("page", page)
   if (options.produit) {
     params.set("page", "produit")
     params.set("p", options.produit)
+  } else if (page === "boutique" && options.cat) {
+    params.set("cat", options.cat)
   }
 
   return `${window.location.origin}${window.location.pathname}?${params.toString()}`
 }
 
-export function lienPage(boutique, page) {
-  return lienVitrine(boutique, { page })
+export function lienPage(boutique, page, options = {}) {
+  return lienVitrine(boutique, { ...options, page })
 }
 
 export function lienProduit(boutique, produit) {

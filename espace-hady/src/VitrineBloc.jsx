@@ -193,6 +193,16 @@ function messageProduit(boutique, produit) {
   return `Bonjour, je souhaite commander « ${produit.nom} » sur ${boutique.nom}.`
 }
 
+/* Les blocs éditoriaux utilisent une ligne = un élément, avec des champs
+   séparés par « | ». On tolère les espaces et les lignes vides. */
+function lignesStructurees(texte) {
+  return String(texte || "")
+    .split(/\n+/)
+    .map((ligne) => ligne.trim())
+    .filter(Boolean)
+    .map((ligne) => ligne.split("|").map((morceau) => morceau.trim()))
+}
+
 /* ------------------------------------------------------------------ */
 /* PRODUITS                                                            */
 /* ------------------------------------------------------------------ */
@@ -427,19 +437,30 @@ function BlocChiffres({ bloc, boutique, produits = [], categories = [] }) {
   const maximum = Math.max(1, ...parCategorie.map((ligne) => ligne.total))
   const modele = bloc.modele || "cartes"
 
-  const donnees = [
-    { valeur: produits.length, libelle: "produits en ligne" },
-    { valeur: enStock, libelle: "références en stock" },
-    { valeur: formatMontant(prixMoyen, devise), libelle: "prix moyen", texte: true },
-    { valeur: categories.length, libelle: "catégories" },
-  ]
+  const personnalises = lignesStructurees(bloc.texte).filter(
+    (ligne) => ligne.length >= 2
+  )
+  const personnalise = personnalises.length > 0
+
+  const donnees = personnalise
+    ? personnalises.map(([valeur, libelle]) => ({
+        valeur,
+        libelle,
+        texte: !/^\d+$/.test(valeur),
+      }))
+    : [
+        { valeur: produits.length, libelle: "produits en ligne" },
+        { valeur: enStock, libelle: "références en stock" },
+        { valeur: formatMontant(prixMoyen, devise), libelle: "prix moyen", texte: true },
+        { valeur: categories.length, libelle: "catégories" },
+      ]
 
   return (
     <>
       <header className="vt-section-tete">
         <div>
           {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
-          {bloc.texte && <p className="vt-intro">{bloc.texte}</p>}
+          {!personnalise && bloc.texte && <p className="vt-intro">{bloc.texte}</p>}
         </div>
       </header>
 
@@ -483,7 +504,7 @@ function BlocChiffres({ bloc, boutique, produits = [], categories = [] }) {
         </div>
       )}
 
-      {parCategorie.length > 0 && modele !== "bandeau" && (
+      {!personnalise && parCategorie.length > 0 && modele !== "bandeau" && (
         <div
           className="vt-graphique"
           aria-label="Répartition des produits par catégorie"
@@ -1562,6 +1583,368 @@ function BlocContact({ bloc, boutique, interactif }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* POINTS FORTS                                                        */
+/* ------------------------------------------------------------------ */
+
+function BlocAtouts({ bloc }) {
+  const points = lignesStructurees(bloc.texte)
+    .filter((ligne) => ligne[0])
+    .map(([titre, description]) => ({ titre, description }))
+  const modele = bloc.modele || "bandeau"
+
+  return (
+    <>
+      <header className="vt-section-tete">
+        <div>
+          {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
+        </div>
+      </header>
+
+      {points.length === 0 ? (
+        <p className="vt-vide">
+          Ajoutez vos points forts dans le Studio : un titre et une phrase par
+          ligne.
+        </p>
+      ) : (
+        <div className={`vt-atouts vt-atouts-${modele}`}>
+          {points.map((point, index) => (
+            <article className="vt-atout" key={`${point.titre}-${index}`}>
+              <span
+                className="vt-atout-marque"
+                style={{ color: "var(--vt-bloc-accent-texte, var(--vt-accent))" }}
+                aria-hidden="true"
+              >
+                {modele === "icones" ? "✓" : String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <strong>{point.titre}</strong>
+                {point.description && <p>{point.description}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* PRESTATIONS                                                         */
+/* ------------------------------------------------------------------ */
+
+function BlocServices({ bloc, boutique, interactif, onPage }) {
+  const prestations = lignesStructurees(bloc.texte)
+    .filter((ligne) => ligne[0])
+    .map(([nom, description, prix]) => ({ nom, description, prix }))
+  const modele = bloc.modele || "cartes"
+  const hrefContact = lienPage(boutique, "contact")
+
+  return (
+    <>
+      <header className="vt-section-tete">
+        <div>
+          {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
+        </div>
+      </header>
+
+      {prestations.length === 0 ? (
+        <p className="vt-vide">
+          Ajoutez vos prestations dans le Studio : une prestation, sa
+          description et son tarif par ligne.
+        </p>
+      ) : (
+        <div className={`vt-services vt-services-${modele}`}>
+          {prestations.map((prestation, index) => (
+            <article className="vt-service" key={`${prestation.nom}-${index}`}>
+              <span className="vt-service-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="vt-service-corps">
+                <h3>{prestation.nom}</h3>
+                {prestation.description && <p>{prestation.description}</p>}
+              </div>
+              {prestation.prix && (
+                <strong className="vt-service-prix">{prestation.prix}</strong>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+
+      {bloc.bouton && (
+        <div className="vt-services-cta">
+          <Bouton
+            interactif={interactif}
+            href={hrefContact}
+            onClick={(event) => onPage?.("contact", event)}
+            className="vt-btn-glow"
+            style={{ background: bloc.couleur }}
+          >
+            {bloc.bouton}
+          </Bouton>
+        </div>
+      )}
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* GALERIE DE RÉALISATIONS                                             */
+/* ------------------------------------------------------------------ */
+
+function BlocGalerie({ bloc, boutique, produits = [] }) {
+  const personnalisees = lignesStructurees(bloc.texte)
+    .filter((ligne) => ligne[0])
+    .map(([url, legende]) => ({ url, legende }))
+  const produitsIllustres = produits
+    .filter((produit) => produit.image_url)
+    .slice(0, 6)
+    .map((produit) => ({ url: produit.image_url, legende: produit.nom }))
+  const images = personnalisees.length ? personnalisees.slice(0, 6) : produitsIllustres
+  const modele = bloc.modele || "mosaique"
+  const elements = images.length
+    ? images
+    : [0, 1, 2].map((index) => ({
+        url: "",
+        legende: `Réalisation ${String(index + 1).padStart(2, "0")}`,
+      }))
+
+  return (
+    <>
+      <header className="vt-section-tete">
+        <div>
+          {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
+        </div>
+      </header>
+
+      <div className={`vt-real vt-real-${modele}`}>
+        {elements.map((image, index) => (
+          <figure className="vt-real-item" key={`${image.url}-${index}`}>
+            {image.url ? (
+              <img src={image.url} alt={image.legende || ""} loading="lazy" />
+            ) : (
+              <span
+                className="vt-real-vide"
+                style={{
+                  background: `radial-gradient(circle at 30% 20%, ${bloc.couleur}, #17121f 74%)`,
+                }}
+                aria-hidden="true"
+              >
+                {initiales(boutique.nom)}
+              </span>
+            )}
+            {image.legende && <figcaption>{image.legende}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* FAQ                                                                 */
+/* ------------------------------------------------------------------ */
+
+function BlocFaq({ bloc }) {
+  const questions = lignesStructurees(bloc.texte)
+    .filter((ligne) => ligne[0])
+    .map(([question, reponse]) => ({ question, reponse }))
+  const modele = bloc.modele || "liste"
+
+  return (
+    <>
+      <header className="vt-section-tete">
+        <div>
+          {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
+        </div>
+      </header>
+
+      {questions.length === 0 ? (
+        <p className="vt-vide">
+          Ajoutez vos questions dans le Studio : une question et sa réponse par
+          ligne.
+        </p>
+      ) : (
+        <div className={`vt-faq vt-faq-${modele}`}>
+          {questions.map((element, index) => (
+            <details
+              className="vt-faq-item"
+              key={`${element.question}-${index}`}
+              open={modele === "carte" && index === 0}
+            >
+              <summary>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <strong>{element.question}</strong>
+                <i aria-hidden="true">+</i>
+              </summary>
+              {element.reponse && <p>{element.reponse}</p>}
+            </details>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* HORAIRES                                                            */
+/* ------------------------------------------------------------------ */
+
+function BlocHoraires({ bloc, boutique, interactif, onPage }) {
+  const jours = lignesStructurees(bloc.texte)
+    .filter((ligne) => ligne[0])
+    .map(([jour, horaire]) => ({ jour, horaire }))
+  const modele = bloc.modele || "table"
+  const whatsapp = lienWhatsapp(
+    boutique,
+    `Bonjour ${boutique.nom}, je souhaite connaître vos disponibilités.`
+  )
+  const href = whatsapp || lienPage(boutique, "contact")
+
+  return (
+    <>
+      <header className="vt-section-tete">
+        <div>
+          {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
+        </div>
+      </header>
+
+      {jours.length === 0 ? (
+        <p className="vt-vide">
+          Ajoutez vos horaires dans le Studio : un jour et ses horaires par
+          ligne.
+        </p>
+      ) : (
+        <div className={`vt-horaires vt-horaires-${modele}`}>
+          {jours.map((element, index) => (
+            <div className="vt-horaire" key={`${element.jour}-${index}`}>
+              <span>{element.jour}</span>
+              <strong>{element.horaire || "Fermé"}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {bloc.bouton && (
+        <div className="vt-horaires-cta">
+          <Bouton
+            interactif={interactif}
+            href={href}
+            onClick={whatsapp ? undefined : (event) => onPage?.("contact", event)}
+            className="vt-btn-ghost vt-btn-small"
+          >
+            {bloc.bouton}
+          </Bouton>
+        </div>
+      )}
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* COLLECTIONS                                                         */
+/* ------------------------------------------------------------------ */
+
+function BlocCollections({
+  bloc,
+  boutique,
+  produits = [],
+  categories = [],
+  interactif,
+  onCategorie,
+}) {
+  const collections = categories
+    .map((categorie) => {
+      const articles = produits.filter(
+        (produit) => produit.categorie_id === categorie.id
+      )
+      return {
+        ...categorie,
+        total: articles.length,
+        image: articles.find((produit) => produit.image_url)?.image_url || "",
+      }
+    })
+    .filter((categorie) => categorie.total > 0)
+  const modele = bloc.modele || "tuiles"
+
+  function contenuCollection(collection) {
+    return (
+      <>
+        <span className="vt-collection-visuel">
+          {collection.image ? (
+            <img src={collection.image} alt="" loading="lazy" />
+          ) : (
+            <span className="vt-collection-initiales">
+              {initiales(collection.nom)}
+            </span>
+          )}
+          <i>
+            {collection.total} pièce{collection.total > 1 ? "s" : ""}
+          </i>
+        </span>
+        <span className="vt-collection-corps">
+          <strong>{collection.nom}</strong>
+          <small>Découvrir la collection</small>
+          <b aria-hidden="true">→</b>
+        </span>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <header className="vt-section-tete">
+        <div>
+          {bloc.titre && <h2 className="vt-titre">{bloc.titre}</h2>}
+          {bloc.texte && <p className="vt-intro">{bloc.texte}</p>}
+        </div>
+        {collections.length > 0 && (
+          <span className="vt-compte-pastille">
+            {collections.length} collection{collections.length > 1 ? "s" : ""}
+          </span>
+        )}
+      </header>
+
+      {collections.length === 0 ? (
+        <p className="vt-vide">
+          Les collections apparaîtront ici dès que des produits seront publiés
+          dans une catégorie.
+        </p>
+      ) : (
+        <div className={`vt-collections vt-collections-${modele}`}>
+          {collections.map((collection, index) => {
+            const href = lienPage(boutique, "boutique", { cat: collection.id })
+            const ouvrir = (event) => {
+              event?.preventDefault?.()
+              onCategorie?.(collection.id)
+            }
+
+            return (
+              <article className="vt-collection" key={collection.id}>
+                {interactif ? (
+                  <a
+                    className="vt-collection-lien"
+                    href={href}
+                    onClick={ouvrir}
+                    style={{ "--i": index }}
+                  >
+                    {contenuCollection(collection)}
+                  </a>
+                ) : (
+                  <div className="vt-collection-lien" style={{ "--i": index }}>
+                    {contenuCollection(collection)}
+                  </div>
+                )}
+              </article>
+            )
+          })}
+        </div>
+      )}
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* RENDU PUBLIC                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -1573,6 +1956,7 @@ export function BlocVitrine({
   interactif = true,
   onPage,
   onProduit,
+  onCategorie,
   messageVide,
 }) {
   if (!bloc) return null
@@ -1606,6 +1990,40 @@ export function BlocVitrine({
     )
   }
 
+  if (bloc.type === "collections") {
+    return (
+      <BlocCollections
+        bloc={bloc}
+        boutique={boutique}
+        produits={produits}
+        categories={categories}
+        interactif={interactif}
+        onCategorie={onCategorie}
+      />
+    )
+  }
+
+  if (bloc.type === "services") {
+    return (
+      <BlocServices
+        bloc={bloc}
+        boutique={boutique}
+        interactif={interactif}
+        onPage={onPage}
+      />
+    )
+  }
+
+  if (bloc.type === "atouts") {
+    return <BlocAtouts bloc={bloc} />
+  }
+
+  if (bloc.type === "galerie") {
+    return (
+      <BlocGalerie bloc={bloc} boutique={boutique} produits={produits} />
+    )
+  }
+
   if (bloc.type === "defile") {
     return <BlocDefile bloc={bloc} />
   }
@@ -1617,6 +2035,21 @@ export function BlocVitrine({
         boutique={boutique}
         produits={produits}
         categories={categories}
+      />
+    )
+  }
+
+  if (bloc.type === "faq") {
+    return <BlocFaq bloc={bloc} />
+  }
+
+  if (bloc.type === "horaires") {
+    return (
+      <BlocHoraires
+        bloc={bloc}
+        boutique={boutique}
+        interactif={interactif}
+        onPage={onPage}
       />
     )
   }

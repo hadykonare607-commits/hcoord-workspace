@@ -29,7 +29,10 @@ const ANNEE = new Date().getFullYear()
 const TITRES_PAGES = {
   accueil: "Accueil",
   boutique: "Boutique",
+  services: "Services",
+  realisations: "Réalisations",
   apropos: "À propos",
+  faq: "FAQ",
   contact: "Contact",
 }
 
@@ -41,12 +44,15 @@ function mouvementReduit() {
 }
 
 function lireRoute() {
-  if (typeof window === "undefined") return { page: "accueil", produit: "" }
+  if (typeof window === "undefined") {
+    return { page: "accueil", produit: "", cat: "" }
+  }
   const params = new URLSearchParams(window.location.search)
   const page = params.get("page") || "accueil"
   const produit = params.get("p") || ""
-  if (page === "produit") return { page: "produit", produit }
-  return { page, produit: "" }
+  const cat = params.get("cat") || ""
+  if (page === "produit") return { page: "produit", produit, cat: "" }
+  return { page, produit: "", cat: page === "boutique" ? cat : "" }
 }
 
 function prixEffectif(produit) {
@@ -289,7 +295,9 @@ export default function VitrinePublique({ identifiant }) {
       : "sombre"
   )
 
-  const [categorieActive, setCategorieActive] = useState("")
+  const [categorieActive, setCategorieActive] = useState(
+    () => lireRoute().cat || ""
+  )
   const [recherche, setRecherche] = useState("")
   const [tri, setTri] = useState("recent")
 
@@ -328,7 +336,9 @@ export default function VitrinePublique({ identifiant }) {
 
   useEffect(() => {
     function surRetour() {
-      setRoute(lireRoute())
+      const suivante = lireRoute()
+      setRoute(suivante)
+      setCategorieActive(suivante.cat || "")
       window.scrollTo({ top: 0, behavior: "auto" })
     }
     window.addEventListener("popstate", surRetour)
@@ -420,20 +430,32 @@ export default function VitrinePublique({ identifiant }) {
     )
   }, [produits, route])
 
-  const naviguer = useCallback((page, produit) => {
+  const naviguer = useCallback((page, produit, categorie) => {
     const url = new URL(window.location.href)
 
     if (page === "produit" && produit) {
       url.searchParams.set("page", "produit")
       url.searchParams.set("p", produit)
+      url.searchParams.delete("cat")
     } else {
       if (page && page !== "accueil") url.searchParams.set("page", page)
       else url.searchParams.delete("page")
       url.searchParams.delete("p")
+
+      if (page === "boutique" && categorie) {
+        url.searchParams.set("cat", categorie)
+      } else {
+        url.searchParams.delete("cat")
+      }
     }
 
     window.history.pushState({}, "", `${url.pathname}${url.search}`)
-    setRoute({ page, produit: produit || "" })
+    setRoute({
+      page,
+      produit: produit || "",
+      cat: page === "boutique" ? categorie || "" : "",
+    })
+    setCategorieActive(page === "boutique" ? categorie || "" : "")
     setMenuOuvert(false)
     window.scrollTo({ top: 0, behavior: "auto" })
   }, [])
@@ -448,6 +470,13 @@ export default function VitrinePublique({ identifiant }) {
       }
       event?.preventDefault?.()
       naviguer(page, produit)
+    },
+    [naviguer]
+  )
+
+  const ouvrirCategorie = useCallback(
+    (categorie) => {
+      naviguer("boutique", "", categorie)
     },
     [naviguer]
   )
@@ -691,11 +720,17 @@ export default function VitrinePublique({ identifiant }) {
       ? `${produits.length} produit${produits.length > 1 ? "s" : ""} publié${
           produits.length > 1 ? "s" : ""
         }${boutique.ville ? ` · ${boutique.ville}` : ""}`
-      : route.page === "apropos"
-        ? config.entete.slogan || boutique.description || ""
-        : route.page === "contact"
-          ? "Une question, une commande ? Écris-nous, la réponse arrive vite."
-          : ""
+      : route.page === "services"
+        ? "Prestations, accompagnements et savoir-faire."
+        : route.page === "realisations"
+          ? "Une sélection de projets et de réalisations."
+          : route.page === "apropos"
+            ? config.entete.slogan || boutique.description || ""
+            : route.page === "faq"
+              ? "Les réponses aux questions les plus fréquentes."
+              : route.page === "contact"
+                ? "Une question, une commande ? Écris-nous, la réponse arrive vite."
+                : ""
 
   return (
     <div
@@ -961,6 +996,7 @@ export default function VitrinePublique({ identifiant }) {
                       categories={categories}
                       onPage={aller}
                       onProduit={ouvrirProduit}
+                      onCategorie={ouvrirCategorie}
                       messageVide={
                         filtreActif
                           ? "Aucun produit ne correspond à ta recherche."

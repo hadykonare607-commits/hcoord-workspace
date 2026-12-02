@@ -22,14 +22,25 @@ import {
   Sparkles,
   MousePointerClick,
   Megaphone,
+  Briefcase,
+  BadgeCheck,
+  Clock,
+  HelpCircle,
+  Images,
+  LayoutGrid,
+  Check,
 } from "lucide-react"
 import {
   BLOCS_VITRINE,
+  CATEGORIES_TEMPLATES,
   DESIGNS_VITRINE,
   MODES_VITRINE,
   NOUVEAU_BLOC,
   PAGES_VITRINE,
   PRESETS_VITRINE,
+  TEMPLATES_VITRINE,
+  configDepuisTemplate,
+  lienVitrine,
   normaliserConfig,
   paletteVitrine,
   styleBloc,
@@ -45,9 +56,15 @@ import "./VitrineBloc.css"
 const ICONES = {
   hero: Image,
   produits: ShoppingBag,
+  collections: LayoutGrid,
+  services: Briefcase,
+  atouts: BadgeCheck,
+  galerie: Images,
   chiffres: BarChart3,
   texte: Type,
   avis: MessageSquare,
+  faq: HelpCircle,
+  horaires: Clock,
   contact: Mail,
   defile: Megaphone,
 }
@@ -57,8 +74,31 @@ const HINTS_TEXTE = {
   avis: "Une ligne = un témoignage. Ajoute « — Prénom » pour signer l'avis.",
   produits:
     "Les produits affichés viennent du catalogue publié. Un produit en brouillon disparaît de la vitrine.",
+  collections:
+    "Les collections sont calculées à partir des catégories et des produits publiés.",
+  services:
+    "Une ligne = prestation | description | tarif. Le bouton ouvre la page Contact.",
+  atouts: "Une ligne = point fort | description courte.",
+  galerie:
+    "Une ligne = URL de photo | légende. Sans URL, les photos des produits sont utilisées.",
+  faq: "Une ligne = question | réponse.",
+  horaires: "Une ligne = jour | horaires.",
   contact: "Le bouton ouvre WhatsApp avec le message prérempli du client.",
-  chiffres: "Les chiffres et le graphique sont calculés à partir du catalogue.",
+  chiffres:
+    "Une ligne = valeur | libellé pour des chiffres personnalisés. Sans ligne avec « | », les chiffres du catalogue sont utilisés.",
+}
+
+const LABELS_TEXTE = {
+  defile: "Éléments du bandeau",
+  avis: "Témoignages",
+  collections: "Collections",
+  services: "Prestations",
+  atouts: "Points forts",
+  galerie: "Photos (URL | légende)",
+  faq: "Questions & réponses",
+  horaires: "Jours & horaires",
+  produits: "Introduction",
+  chiffres: "Chiffres ou introduction",
 }
 
 const AMBIANCES = [
@@ -98,6 +138,11 @@ export default function StudioVitrine({
   const [selection, setSelection] = useState(0)
   const [mode, setMode] = useState("desktop")
   const [onglet, setOnglet] = useState("contenu")
+  const [categorieModele, setCategorieModele] = useState(
+    () =>
+      TEMPLATES_VITRINE.find((modele) => modele.id === config.template)
+        ?.categorie || "vitrine"
+  )
   const [historique, setHistorique] = useState([])
   const [futur, setFutur] = useState([])
 
@@ -114,7 +159,12 @@ export default function StudioVitrine({
   const palette = paletteVitrine(config.theme, modeCouleur)
 
   function instantane() {
-    return { blocs: config.blocs, theme: config.theme }
+    return {
+      blocs: config.blocs,
+      theme: config.theme,
+      entete: config.entete,
+      template: config.template || "",
+    }
   }
 
   function appliquerBlocs(nouveauxBlocs) {
@@ -180,6 +230,17 @@ export default function StudioVitrine({
     return themeIdentique && modelesIdentiques
   }
 
+  function appliquerTemplate(modele) {
+    const nouvelle = configDepuisTemplate(modele, boutique, config.entete)
+    if (!nouvelle) return
+
+    setHistorique((actuel) => [...actuel, instantane()].slice(-30))
+    setFutur([])
+    setConfig(nouvelle)
+    setSelection(0)
+    setOnglet("contenu")
+  }
+
   function modifierEntete(champ, valeur) {
     setConfig((actuel) => ({
       ...actuel,
@@ -216,6 +277,8 @@ export default function StudioVitrine({
       ...actuel,
       blocs: precedent.blocs,
       theme: precedent.theme,
+      entete: precedent.entete || actuel.entete,
+      template: precedent.template || "",
     }))
     setSelection(Math.min(selection, precedent.blocs.length - 1))
   }
@@ -229,6 +292,8 @@ export default function StudioVitrine({
       ...actuel,
       blocs: suivant.blocs,
       theme: suivant.theme,
+      entete: suivant.entete || actuel.entete,
+      template: suivant.template || "",
     }))
     setSelection(Math.min(selection, suivant.blocs.length - 1))
   }
@@ -534,6 +599,13 @@ export default function StudioVitrine({
             </button>
             <button
               type="button"
+              className={onglet === "modeles" ? "active" : ""}
+              onClick={() => setOnglet("modeles")}
+            >
+              <LayoutTemplate size={14} /> Modèles
+            </button>
+            <button
+              type="button"
               className={onglet === "designs" ? "active" : ""}
               onClick={() => setOnglet("designs")}
             >
@@ -618,26 +690,34 @@ export default function StudioVitrine({
                   </>
                 )}
 
-                <label>
-                  {bloc.type === "defile"
-                    ? "Éléments du bandeau"
-                    : bloc.type === "avis"
-                      ? "Témoignages"
-                      : "Texte"}
-                </label>
-                <textarea
-                  value={bloc.texte || ""}
-                  onChange={(event) =>
-                    modifierBloc("texte", event.target.value)
-                  }
-                  rows={bloc.type === "defile" || bloc.type === "avis" ? 6 : 4}
-                />
+                {bloc.type !== "collections" && (
+                  <>
+                    <label>
+                      {LABELS_TEXTE[bloc.type] || "Texte"}
+                    </label>
+                    <textarea
+                      value={bloc.texte || ""}
+                      onChange={(event) =>
+                        modifierBloc("texte", event.target.value)
+                      }
+                      rows={
+                        ["defile", "avis", "services", "faq", "atouts"].includes(
+                          bloc.type
+                        )
+                          ? 7
+                          : 4
+                      }
+                    />
+                  </>
+                )}
 
                 {HINTS_TEXTE[bloc.type] && (
                   <p className="studio-hint">{HINTS_TEXTE[bloc.type]}</p>
                 )}
 
-                {(bloc.type === "hero" || bloc.type === "contact") && (
+                {["hero", "contact", "services", "horaires"].includes(
+                  bloc.type
+                ) && (
                   <>
                     <label>Texte du bouton</label>
                     <input
@@ -679,6 +759,136 @@ export default function StudioVitrine({
                 )}
               </div>
             )
+          ) : onglet === "modeles" ? (
+            <div className="studio-property-group studio-templates-panel">
+              <p className="studio-hint">
+                Trois gammes, neuf sites complets. Appliquer un modèle remplace
+                la structure et les textes de présentation. Les produits, les
+                catégories et les coordonnées de la boutique restent inchangés.
+                Tu peux annuler avec la flèche en haut.
+              </p>
+
+              <div className="studio-offres">
+                {CATEGORIES_TEMPLATES.map((categorie) => {
+                  const total = TEMPLATES_VITRINE.filter(
+                    (modele) => modele.categorie === categorie.id
+                  ).length
+                  return (
+                    <button
+                      type="button"
+                      key={categorie.id}
+                      className={`studio-offre ${
+                        categorieModele === categorie.id ? "active" : ""
+                      }`}
+                      onClick={() => setCategorieModele(categorie.id)}
+                    >
+                      <span className="studio-offre-tete">
+                        <strong>{categorie.nom}</strong>
+                        <em>{total} modèles</em>
+                      </span>
+                      <span>{categorie.accroche}</span>
+                      <small>{categorie.description}</small>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="studio-templates">
+                {TEMPLATES_VITRINE.filter(
+                  (modele) => modele.categorie === categorieModele
+                ).map((modele) => {
+                  const design =
+                    DESIGNS_VITRINE.find(
+                      (element) => element.id === modele.design
+                    ) || DESIGNS_VITRINE[0]
+                  const apercu = paletteVitrine(design.theme, design.theme.mode)
+                  const actif = config.template === modele.id
+
+                  return (
+                    <article
+                      className={`studio-template ${actif ? "active" : ""}`}
+                      key={modele.id}
+                    >
+                      <div
+                        className={`studio-template-apercu studio-template-apercu-${modele.apercu}`}
+                        style={{
+                          background: apercu.fond,
+                          color: apercu.texte,
+                        }}
+                      >
+                        <span className="sta-barre">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                        <div className="sta-hero">
+                          <div className="sta-texte">
+                            <b />
+                            <b />
+                            <i />
+                            <span style={{ background: design.theme.couleur }} />
+                          </div>
+                          <div
+                            className="sta-visuel"
+                            style={{
+                              background: `linear-gradient(145deg, ${design.theme.couleur}, ${apercu.fond})`,
+                            }}
+                          />
+                        </div>
+                        <div className="sta-cartes">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      </div>
+
+                      <div className="studio-template-corps">
+                        <div className="studio-template-titre">
+                          <strong>{modele.nom}</strong>
+                          {actif && (
+                            <span className="studio-template-actif">
+                              <Check size={10} /> Appliqué
+                            </span>
+                          )}
+                        </div>
+                        <small className="studio-template-badge">
+                          {modele.badge}
+                        </small>
+                        <p>{modele.description}</p>
+                        <ul>
+                          {modele.fonctionnalites.map((fonctionnalite) => (
+                            <li key={fonctionnalite}>{fonctionnalite}</li>
+                          ))}
+                        </ul>
+                        <div className="studio-template-pied">
+                          <span>{modele.pages.join(" · ")}</span>
+                          <div className="studio-template-actions">
+                            {publiee && (
+                              <a
+                                href={lienVitrine(boutique, {
+                                  modele: modele.id,
+                                })}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                Aperçu public
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => appliquerTemplate(modele)}
+                              disabled={enregistrement}
+                            >
+                              {actif ? "Réappliquer" : "Utiliser ce modèle"}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            </div>
           ) : onglet === "designs" ? (
             <div className="studio-property-group">
               <p className="studio-hint">
