@@ -2984,6 +2984,82 @@
   margin-top: 16px;
 }
 
+/* ------------------------------------------------------------------ */
+/* SECTIONS SANS CADRE                                                 */
+/* Les sections, cartes et photos reposent directement sur la page.     */
+/* ------------------------------------------------------------------ */
+
+.vt-sans-cadre .vt-bloc { box-shadow: none; }
+.vt-sans-cadre .vt-entete { border-bottom-color: transparent; }
+
+.vt-sans-cadre .vt-produit,
+.vt-sans-cadre .vt-collection-lien,
+.vt-sans-cadre .vt-service,
+.vt-sans-cadre .vt-atouts-cartes .vt-atout,
+.vt-sans-cadre .vt-avis-carte,
+.vt-sans-cadre .vt-avis-vedette,
+.vt-sans-cadre .vt-chiffre,
+.vt-sans-cadre .vt-faq-carte,
+.vt-sans-cadre .vt-faq-carte .vt-faq-item,
+.vt-sans-cadre .vt-horaires-cartes .vt-horaire,
+.vt-sans-cadre .vt-real-item {
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.vt-sans-cadre .vt-hero-carte {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.vt-sans-cadre .vt-produit:hover,
+.vt-sans-cadre .vt-collection-lien:hover,
+.vt-sans-cadre .vt-collection-lien:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.vt-sans-cadre .vt-produit-visuel,
+.vt-sans-cadre .vt-collection-visuel,
+.vt-sans-cadre .vt-hero-visuel,
+.vt-sans-cadre .vt-hero-editorial-visuel img,
+.vt-sans-cadre .vt-hero-plein,
+.vt-sans-cadre .vt-real-item,
+.vt-sans-cadre .vt-real-item img,
+.vt-sans-cadre .vt-galerie-produit img,
+.vt-sans-cadre .vt-galerie-vignette,
+.vt-sans-cadre .vt-galerie-vignette img {
+  border-radius: 0;
+}
+
+.vt-sans-cadre .vt-produit-visuel {
+  background: transparent;
+}
+
+.vt-sans-cadre .vt-produit-visuel::after {
+  display: none;
+}
+
+.vt-sans-cadre .vt-galerie-vignette {
+  background: transparent;
+  box-shadow: none;
+}
+
+.vt-sans-cadre .vt-hero-editorial-visuel img,
+.vt-sans-cadre .vt-hero-visuel img,
+.vt-sans-cadre .vt-galerie-produit img,
+.vt-sans-cadre .vt-real-item img,
+.vt-sans-cadre .vt-produit-visuel img,
+.vt-sans-cadre .vt-collection-visuel img {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 80%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 80%, transparent 100%);
+}
+
 /* COLLECTIONS */
 
 .vt-collections {

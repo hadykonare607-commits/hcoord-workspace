@@ -13,6 +13,7 @@ import {
   PAGES_VITRINE,
   normaliserConfig,
   styleBloc,
+  fondPageVitrine,
   lienPage,
   lienProduit,
   lienWhatsapp,
@@ -704,6 +705,8 @@ export default function VitrinePublique({ identifiant }) {
     `vt-amb-${ambiance}`,
     `vt-int-${intensite}`,
     `vt-police-${police}`,
+    `vt-fond-${theme.fondStyle || "uni"}`,
+    theme.sansCadre ? "vt-sans-cadre" : "",
     mode === "clair" ? "vt-clair" : "",
     animer ? "vt-anim" : "",
   ]
@@ -737,12 +740,12 @@ export default function VitrinePublique({ identifiant }) {
       ref={racineRef}
       className={classesRacine}
       style={{
+        ...fondPageVitrine(theme, mode, palette),
         "--vt-accent": theme.couleur,
         "--vt-fond": palette.fond,
         "--vt-texte": palette.texte,
         "--vt-sur-accent": palette.surAccent,
         "--vt-accent-texte": palette.accentTexte,
-        background: palette.fond,
         color: palette.texte,
         colorScheme: mode,
       }}
@@ -986,7 +989,9 @@ export default function VitrinePublique({ identifiant }) {
                     style={
                       estDefile
                         ? { padding: 0, border: 0, background: "transparent", boxShadow: "none", borderRadius: 0 }
-                        : styleBloc(bloc, mode)
+                        : styleBloc(bloc, mode, {
+                            sansCadre: theme.sansCadre,
+                          })
                     }
                   >
                     <BlocVitrine

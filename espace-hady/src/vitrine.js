@@ -492,7 +492,17 @@ export const THEME_DEFAUT = {
   parallaxe: true,
   police: "manrope",
   mode: "sombre",
+  fondStyle: "uni",
+  fondImage: "",
+  fondVoile: 55,
+  sansCadre: false,
 }
+
+export const FONDS_PAGE_VITRINE = [
+  { id: "uni", nom: "Couleur unie" },
+  { id: "degrade", nom: "Dégradé" },
+  { id: "photo", nom: "Photo" },
+]
 
 export const MODES_VITRINE = [
   { id: "sombre", nom: "Sombre" },
@@ -617,22 +627,24 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "editorial",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#1E1711",
       couleur: "#B07A4E",
       texteCouleur: "#FBF5EA",
-      typeFond: "solid",
+      typeFond: "transparent",
       transparence: 100,
       flou: 0,
       rayon: 0,
-      ombre: 6,
-      marge: 44,
+      ombre: 0,
+      marge: 64,
     },
     modeles: {
       hero: "editorial",
-      produits: "editorial",
-      chiffres: "xl",
+      produits: "liste",
+      chiffres: "bandeau",
       texte: "colonnes",
       avis: "citation",
       contact: "deux",
@@ -653,6 +665,8 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "grotesk",
+      fondStyle: "uni",
+      sansCadre: true,
     },
     bloc: {
       fond: "#171717",
@@ -689,17 +703,19 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: true,
       police: "editorial",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#17120B",
       couleur: "#D9B36C",
       texteCouleur: "#FAF3E4",
-      typeFond: "gradient",
+      typeFond: "transparent",
       transparence: 100,
       flou: 0,
-      rayon: 2,
-      ombre: 30,
-      marge: 42,
+      rayon: 0,
+      ombre: 0,
+      marge: 56,
     },
     modeles: {
       hero: "plein",
@@ -725,6 +741,8 @@ export const DESIGNS_VITRINE = [
       intensite: 2,
       parallaxe: true,
       police: "grotesk",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#0E0E0E",
@@ -733,9 +751,9 @@ export const DESIGNS_VITRINE = [
       typeFond: "solid",
       transparence: 100,
       flou: 0,
-      rayon: 4,
-      ombre: 18,
-      marge: 24,
+      rayon: 0,
+      ombre: 0,
+      marge: 28,
     },
     modeles: {
       hero: "scene",
@@ -761,6 +779,8 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "manrope",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#241713",
@@ -769,9 +789,9 @@ export const DESIGNS_VITRINE = [
       typeFond: "solid",
       transparence: 100,
       flou: 0,
-      rayon: 26,
-      ombre: 8,
-      marge: 32,
+      rayon: 0,
+      ombre: 0,
+      marge: 38,
     },
     modeles: {
       hero: "scene",
@@ -786,7 +806,7 @@ export const DESIGNS_VITRINE = [
   {
     id: "ocean",
     nom: "Océan",
-    description: "Bleu profond, verre dépoli et lignes nettes.",
+    description: "Bleu profond, dégradé marin et lignes nettes.",
     resume: "Sombre · Space Grotesk · Marin",
     theme: {
       mode: "sombre",
@@ -797,17 +817,19 @@ export const DESIGNS_VITRINE = [
       intensite: 2,
       parallaxe: true,
       police: "grotesk",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#071C19",
       couleur: "#2DD4BF",
       texteCouleur: "#E6FFFA",
-      typeFond: "glass",
-      transparence: 72,
-      flou: 14,
-      rayon: 18,
-      ombre: 24,
-      marge: 30,
+      typeFond: "transparent",
+      transparence: 100,
+      flou: 0,
+      rayon: 0,
+      ombre: 0,
+      marge: 44,
     },
     modeles: {
       hero: "scene",
@@ -833,17 +855,19 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "editorial",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#201A15",
       couleur: "#C7A98B",
       texteCouleur: "#F8F1E7",
-      typeFond: "gradient",
+      typeFond: "transparent",
       transparence: 100,
       flou: 0,
-      rayon: 22,
-      ombre: 22,
-      marge: 38,
+      rayon: 0,
+      ombre: 0,
+      marge: 52,
     },
     modeles: {
       hero: "galerie",
@@ -869,26 +893,28 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "editorial",
+      fondStyle: "uni",
+      sansCadre: true,
     },
     bloc: {
       fond: "#1A1D14",
       couleur: "#A7B68A",
       texteCouleur: "#F5F1E6",
-      typeFond: "solid",
+      typeFond: "transparent",
       transparence: 100,
       flou: 0,
-      rayon: 4,
-      ombre: 8,
-      marge: 40,
+      rayon: 0,
+      ombre: 0,
+      marge: 48,
     },
     modeles: {
-      hero: "editorial",
-      produits: "editorial",
-      chiffres: "xl",
-      texte: "colonnes",
-      avis: "citation",
-      contact: "deux",
-      defile: "classique",
+      hero: "minimal",
+      produits: "grille",
+      chiffres: "cartes",
+      texte: "citation",
+      avis: "carte",
+      contact: "bandeau",
+      defile: "plein",
     },
   },
   {
@@ -905,6 +931,8 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "manrope",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#21180D",
@@ -913,17 +941,17 @@ export const DESIGNS_VITRINE = [
       typeFond: "solid",
       transparence: 100,
       flou: 0,
-      rayon: 14,
-      ombre: 10,
-      marge: 32,
+      rayon: 0,
+      ombre: 0,
+      marge: 36,
     },
     modeles: {
-      hero: "galerie",
-      produits: "editorial",
-      chiffres: "bandeau",
-      texte: "colonnes",
-      avis: "citation",
-      contact: "deux",
+      hero: "plein",
+      produits: "liste",
+      chiffres: "cartes",
+      texte: "citation",
+      avis: "carte",
+      contact: "carte",
       defile: "classique",
     },
   },
@@ -941,17 +969,19 @@ export const DESIGNS_VITRINE = [
       intensite: 1,
       parallaxe: false,
       police: "editorial",
+      fondStyle: "degrade",
+      sansCadre: true,
     },
     bloc: {
       fond: "#211419",
       couleur: "#D98A9C",
       texteCouleur: "#FFF5F6",
-      typeFond: "gradient",
+      typeFond: "transparent",
       transparence: 100,
       flou: 0,
-      rayon: 24,
-      ombre: 14,
-      marge: 36,
+      rayon: 0,
+      ombre: 0,
+      marge: 44,
     },
     modeles: {
       hero: "editorial",
@@ -1987,14 +2017,52 @@ export function paletteVitrine(theme = THEME_DEFAUT, mode = "sombre") {
   }
 }
 
-export function styleBloc(bloc, mode = "sombre") {
+export function fondPageVitrine(
+  theme = THEME_DEFAUT,
+  mode = "sombre",
+  palette = paletteVitrine(theme, mode)
+) {
+  const base = palette?.fond || theme?.fond || THEME_DEFAUT.fond
+  const accent = theme?.couleur || THEME_DEFAUT.couleur
+  const clair = mode === "clair"
+  const style = theme?.fondStyle || "uni"
+  const fond = { backgroundColor: base }
+
+  if (style === "degrade") {
+    fond.backgroundImage = clair
+      ? `radial-gradient(circle at 12% 8%, ${couleurAvecAlpha(accent, 0.16)}, transparent 44%), radial-gradient(circle at 88% 22%, ${couleurAvecAlpha(accent, 0.09)}, transparent 38%), linear-gradient(160deg, ${base}, ${melangerCouleurs(base, accent, 0.05)})`
+      : `radial-gradient(circle at 12% 8%, ${couleurAvecAlpha(accent, 0.3)}, transparent 46%), radial-gradient(circle at 88% 22%, ${couleurAvecAlpha(accent, 0.13)}, transparent 38%), linear-gradient(160deg, ${base}, #050508)`
+    return fond
+  }
+
+  if (style === "photo" && theme?.fondImage) {
+    const voile =
+      Math.min(92, Math.max(0, Number(theme.fondVoile) || 0)) / 100
+    const couche = clair
+      ? `rgba(255, 255, 255, ${voile})`
+      : `rgba(4, 4, 8, ${voile})`
+    const image = String(theme.fondImage).replace(/"/g, "%22")
+    fond.backgroundImage = `linear-gradient(${couche}, ${couche}), url("${image}")`
+    fond.backgroundSize = "cover"
+    fond.backgroundPosition = "center"
+    fond.backgroundRepeat = "no-repeat"
+  }
+
+  return fond
+}
+
+export function styleBloc(bloc, mode = "sombre", options = {}) {
   const clair = mode === "clair"
   const alpha =
     Math.min(100, Math.max(0, Number(bloc.transparence) || 0)) / 100
   const fondClair = melangerCouleurs(bloc.fond, "#ffffff", 0.93)
+  const transparent = bloc.typeFond === "transparent"
+  const sansCadre = Boolean(options.sansCadre || bloc.sansCadre)
+  const sansBordure = transparent || sansCadre
 
-  const fond =
-    bloc.typeFond === "glass"
+  const fond = transparent
+    ? "transparent"
+    : bloc.typeFond === "glass"
       ? couleurAvecAlpha(
           clair ? melangerCouleurs(bloc.fond, "#ffffff", 0.9) : bloc.fond,
           clair ? Math.max(0.55, alpha) : alpha
@@ -2010,19 +2078,27 @@ export function styleBloc(bloc, mode = "sombre") {
   return {
     background: fond,
     color: clair ? "#1b1620" : bloc.texteCouleur || "#ffffff",
-    border: `1px solid ${couleurAvecAlpha(bloc.couleur, clair ? 0.22 : 0.28)}`,
-    borderRadius: `${Number(bloc.rayon) || 0}px`,
+    border: sansBordure
+      ? "0"
+      : `1px solid ${couleurAvecAlpha(bloc.couleur, clair ? 0.22 : 0.28)}`,
+    borderRadius: sansBordure ? "0" : `${Number(bloc.rayon) || 0}px`,
     padding: `min(${Number(bloc.marge) || 0}px, 9vw)`,
-    boxShadow: `0 18px 50px ${couleurAvecAlpha(
-      "#000000",
-      clair
-        ? 0.08
-        : Math.min(80, Math.max(0, Number(bloc.ombre) || 0)) / 100
-    )}`,
+    boxShadow: sansBordure
+      ? "none"
+      : `0 18px 50px ${couleurAvecAlpha(
+          "#000000",
+          clair
+            ? 0.08
+            : Math.min(80, Math.max(0, Number(bloc.ombre) || 0)) / 100
+        )}`,
     backdropFilter:
-      bloc.typeFond === "glass" ? `blur(${Number(bloc.flou) || 0}px)` : "none",
+      !transparent && bloc.typeFond === "glass"
+        ? `blur(${Number(bloc.flou) || 0}px)`
+        : "none",
     WebkitBackdropFilter:
-      bloc.typeFond === "glass" ? `blur(${Number(bloc.flou) || 0}px)` : "none",
+      !transparent && bloc.typeFond === "glass"
+        ? `blur(${Number(bloc.flou) || 0}px)`
+        : "none",
     overflow: "hidden",
     "--vt-bloc-accent-texte": clair
       ? melangerCouleurs(bloc.couleur, "#151119", 0.45)

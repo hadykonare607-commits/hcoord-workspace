@@ -29,17 +29,23 @@ import {
   Images,
   LayoutGrid,
   Check,
+  Maximize2,
+  Minimize2,
+  X,
 } from "lucide-react"
 import {
   BLOCS_VITRINE,
   CATEGORIES_TEMPLATES,
   DESIGNS_VITRINE,
+  FONDS_PAGE_VITRINE,
   MODES_VITRINE,
   NOUVEAU_BLOC,
   PAGES_VITRINE,
   PRESETS_VITRINE,
   TEMPLATES_VITRINE,
+  THEME_DEFAUT,
   configDepuisTemplate,
+  fondPageVitrine,
   lienVitrine,
   normaliserConfig,
   paletteVitrine,
@@ -145,6 +151,8 @@ export default function StudioVitrine({
   )
   const [historique, setHistorique] = useState([])
   const [futur, setFutur] = useState([])
+  const [grandApercu, setGrandApercu] = useState(false)
+  const [volet, setVolet] = useState(null)
 
   const bloc = config.blocs[selection] || config.blocs[0]
 
@@ -207,7 +215,7 @@ export default function StudioVitrine({
     setFutur([])
     setConfig((actuel) => ({
       ...actuel,
-      theme: { ...actuel.theme, ...design.theme },
+      theme: { ...actuel.theme, ...THEME_DEFAUT, ...design.theme },
       blocs: actuel.blocs.map((element) => ({
         ...element,
         ...design.bloc,
@@ -254,6 +262,16 @@ export default function StudioVitrine({
     }))
   }
 
+  function selectionnerBloc(index) {
+    setSelection(index)
+    if (grandApercu) setVolet("proprietes")
+  }
+
+  function basculerGrandApercu() {
+    setGrandApercu((actuel) => !actuel)
+    setVolet(null)
+  }
+
   function ajouterBloc(type) {
     const nouveau = {
       id: nouvelId(type),
@@ -265,6 +283,7 @@ export default function StudioVitrine({
     appliquerBlocs([...config.blocs, nouveau])
     setSelection(config.blocs.length)
     setOnglet("contenu")
+    if (grandApercu) setVolet("proprietes")
   }
 
   function supprimerBloc(index = selection) {
@@ -311,7 +330,9 @@ export default function StudioVitrine({
   )
 
   return (
-    <div className="studio studio-vitrine">
+    <div
+      className={`studio studio-vitrine ${grandApercu ? "studio-grand" : ""}`}
+    >
       <header className="studio-topbar">
         <div className="studio-project">
           <strong>{config.entete.titre || boutique.nom}</strong>
@@ -385,10 +406,37 @@ export default function StudioVitrine({
         </div>
       </header>
 
-      <div className="studio-workspace">
-        <aside className="studio-library">
+      <div
+        className={`studio-workspace ${
+          grandApercu ? "studio-workspace-grand" : ""
+        }`}
+      >
+        {grandApercu && volet && (
+          <button
+            type="button"
+            className="studio-volet-fond"
+            aria-label="Fermer le panneau"
+            onClick={() => setVolet(null)}
+          />
+        )}
+
+        <aside
+          className={`studio-library ${
+            grandApercu ? "studio-volet" : ""
+          } ${volet === "blocs" ? "ouvert" : ""}`}
+        >
           <div className="studio-panel-title">
             <Layers size={17} /> Bibliothèque
+            {grandApercu && (
+              <button
+                type="button"
+                className="studio-volet-fermer"
+                onClick={() => setVolet(null)}
+                title="Fermer la bibliothèque"
+              >
+                <X size={15} />
+              </button>
+            )}
           </div>
           <p className="studio-hint">Ajoute des sections à ta vitrine.</p>
 
@@ -436,7 +484,7 @@ export default function StudioVitrine({
                       className={`studio-layer ${
                         index === selection ? "active" : ""
                       }`}
-                      onClick={() => setSelection(index)}
+                      onClick={() => selectionnerBloc(index)}
                     >
                       <span>{String(index + 1).padStart(2, "0")}</span>
                       <span className="studio-layer-nom">
@@ -469,13 +517,62 @@ export default function StudioVitrine({
             <span>
               <Eye size={15} /> Aperçu de la vitrine
             </span>
-            <span>
-              {mode === "desktop"
-                ? "Ordinateur"
-                : mode === "tablet"
-                  ? "Tablette"
-                  : "Mobile"}
-            </span>
+            <div className="studio-canvas-outils">
+              {grandApercu && (
+                <>
+                  <button
+                    type="button"
+                    className={`studio-toolbar-btn ${
+                      volet === "blocs" ? "active" : ""
+                    }`}
+                    onClick={() =>
+                      setVolet(volet === "blocs" ? null : "blocs")
+                    }
+                    title="Ouvrir la bibliothèque de sections"
+                  >
+                    <Layers size={14} /> Sections
+                  </button>
+                  <button
+                    type="button"
+                    className={`studio-toolbar-btn ${
+                      volet === "proprietes" ? "active" : ""
+                    }`}
+                    onClick={() =>
+                      setVolet(volet === "proprietes" ? null : "proprietes")
+                    }
+                    title="Ouvrir les réglages de la section"
+                  >
+                    <Settings2 size={14} /> Réglages
+                  </button>
+                </>
+              )}
+              <span className="studio-device-label">
+                {mode === "desktop"
+                  ? "Ordinateur"
+                  : mode === "tablet"
+                    ? "Tablette"
+                    : "Mobile"}
+              </span>
+              <button
+                type="button"
+                className={`studio-toolbar-btn studio-grand-toggle ${
+                  grandApercu ? "active" : ""
+                }`}
+                onClick={basculerGrandApercu}
+                title={
+                  grandApercu
+                    ? "Revenir à l'aperçu normal"
+                    : "Afficher l'aperçu en grand"
+                }
+              >
+                {grandApercu ? (
+                  <Minimize2 size={14} />
+                ) : (
+                  <Maximize2 size={14} />
+                )}
+                {grandApercu ? "Aperçu normal" : "Grand aperçu"}
+              </button>
+            </div>
           </div>
 
           <div className="studio-canvas-scroll">
@@ -484,9 +581,9 @@ export default function StudioVitrine({
                 config.theme.police || "manrope"
               } ${config.theme.intensite > 0 ? "studio-page-anim" : ""} ${
                 modeCouleur === "clair" ? "vt-clair" : ""
-              }`}
+              } ${config.theme.sansCadre ? "vt-sans-cadre" : ""}`}
               style={{
-                background: palette.fond,
+                ...fondPageVitrine(config.theme, modeCouleur, palette),
                 color: palette.texte,
                 "--vt-accent": config.theme.couleur,
                 "--vt-fond": palette.fond,
@@ -563,9 +660,11 @@ export default function StudioVitrine({
                               background: "transparent",
                               boxShadow: "none",
                             }
-                          : styleBloc(element, modeCouleur)
+                          : styleBloc(element, modeCouleur, {
+                              sansCadre: config.theme.sansCadre,
+                            })
                       }
-                      onClick={() => setSelection(index)}
+                      onClick={() => selectionnerBloc(index)}
                     >
                       {selection === index && (
                         <span className="studio-selected-label">
@@ -592,9 +691,23 @@ export default function StudioVitrine({
           </div>
         </main>
 
-        <aside className="studio-properties">
+        <aside
+          className={`studio-properties ${
+            grandApercu ? "studio-volet" : ""
+          } ${volet === "proprietes" ? "ouvert" : ""}`}
+        >
           <div className="studio-panel-title">
             <Settings2 size={17} /> Propriétés
+            {grandApercu && (
+              <button
+                type="button"
+                className="studio-volet-fermer"
+                onClick={() => setVolet(null)}
+                title="Fermer les propriétés"
+              >
+                <X size={15} />
+              </button>
+            )}
           </div>
 
           <div className="studio-property-tabs">
@@ -1037,6 +1150,69 @@ export default function StudioVitrine({
                 onChange={(event) => modifierTheme("texte", event.target.value)}
               />
 
+              <label>Style du fond de page</label>
+              <div className="studio-segments">
+                {FONDS_PAGE_VITRINE.map((fond) => (
+                  <button
+                    type="button"
+                    key={fond.id}
+                    className={
+                      (config.theme.fondStyle || "uni") === fond.id
+                        ? "active"
+                        : ""
+                    }
+                    onClick={() => modifierTheme("fondStyle", fond.id)}
+                  >
+                    {fond.nom}
+                  </button>
+                ))}
+              </div>
+
+              {config.theme.fondStyle === "photo" && (
+                <>
+                  <label>URL de la photo de fond</label>
+                  <input
+                    value={config.theme.fondImage || ""}
+                    placeholder="https://…"
+                    onChange={(event) =>
+                      modifierTheme("fondImage", event.target.value)
+                    }
+                  />
+                  <label>
+                    Voile sur la photo · {config.theme.fondVoile ?? 55}%
+                  </label>
+                  <input
+                    type="range"
+                    min="0"
+                    max="90"
+                    value={config.theme.fondVoile ?? 55}
+                    onChange={(event) =>
+                      modifierTheme("fondVoile", Number(event.target.value))
+                    }
+                  />
+                </>
+              )}
+
+              <button
+                type="button"
+                className={`studio-switch ${
+                  config.theme.sansCadre ? "active" : ""
+                }`}
+                onClick={() =>
+                  modifierTheme("sansCadre", !config.theme.sansCadre)
+                }
+              >
+                <LayoutGrid size={15} />
+                Sections sans cadre
+                <span className="studio-switch-etat">
+                  {config.theme.sansCadre ? "Activées" : "Désactivées"}
+                </span>
+              </button>
+              <p className="studio-hint">
+                Sans cadre : les sections, les cartes et les photos se fondent
+                directement dans le fond de la page.
+              </p>
+
               <label>Mode d'affichage par défaut</label>
               <div className="studio-segments">
                 {MODES_VITRINE.map((modeVitrine) => (
@@ -1117,20 +1293,29 @@ export default function StudioVitrine({
                 <option value="solid">Couleur unie</option>
                 <option value="gradient">Dégradé accent et noir</option>
                 <option value="glass">Verre dépoli</option>
+                <option value="transparent">Fond de page (sans cadre)</option>
               </select>
 
-              <label>Couleur de fond</label>
-              <div className="studio-color-row">
-                <input
-                  type="color"
-                  value={bloc.fond}
-                  onChange={(event) => modifierBloc("fond", event.target.value)}
-                />
-                <input
-                  value={bloc.fond}
-                  onChange={(event) => modifierBloc("fond", event.target.value)}
-                />
-              </div>
+              {bloc.typeFond !== "transparent" && (
+                <>
+                  <label>Couleur de fond</label>
+                  <div className="studio-color-row">
+                    <input
+                      type="color"
+                      value={bloc.fond}
+                      onChange={(event) =>
+                        modifierBloc("fond", event.target.value)
+                      }
+                    />
+                    <input
+                      value={bloc.fond}
+                      onChange={(event) =>
+                        modifierBloc("fond", event.target.value)
+                      }
+                    />
+                  </div>
+                </>
+              )}
 
               <label>Couleur d'accent</label>
               <div className="studio-color-row">
@@ -1183,27 +1368,39 @@ export default function StudioVitrine({
                 </>
               )}
 
-              <label>Arrondi des coins · {bloc.rayon}px</label>
-              <input
-                type="range"
-                min="0"
-                max="40"
-                value={bloc.rayon}
-                onChange={(event) =>
-                  modifierBloc("rayon", Number(event.target.value))
-                }
-              />
+              {bloc.typeFond !== "transparent" &&
+                !config.theme.sansCadre && (
+                  <>
+                    <label>Arrondi des coins · {bloc.rayon}px</label>
+                    <input
+                      type="range"
+                      min="0"
+                      max="40"
+                      value={bloc.rayon}
+                      onChange={(event) =>
+                        modifierBloc("rayon", Number(event.target.value))
+                      }
+                    />
 
-              <label>Intensité de l'ombre · {bloc.ombre}%</label>
-              <input
-                type="range"
-                min="0"
-                max="80"
-                value={bloc.ombre}
-                onChange={(event) =>
-                  modifierBloc("ombre", Number(event.target.value))
-                }
-              />
+                    <label>Intensité de l'ombre · {bloc.ombre}%</label>
+                    <input
+                      type="range"
+                      min="0"
+                      max="80"
+                      value={bloc.ombre}
+                      onChange={(event) =>
+                        modifierBloc("ombre", Number(event.target.value))
+                      }
+                    />
+                  </>
+                )}
+
+              {bloc.typeFond === "transparent" && (
+                <p className="studio-hint">
+                  Cette section prend directement le fond de la page : ni
+                  bordure, ni ombre, ni arrondi.
+                </p>
+              )}
 
               <label>Espacement intérieur · {bloc.marge}px</label>
               <input
