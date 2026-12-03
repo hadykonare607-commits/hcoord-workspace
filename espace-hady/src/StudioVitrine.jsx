@@ -230,6 +230,11 @@ export default function StudioVitrine({
     return themeIdentique && modelesIdentiques
   }
 
+  function synchroniserCategorie(template) {
+    const modele = TEMPLATES_VITRINE.find((element) => element.id === template)
+    if (modele) setCategorieModele(modele.categorie)
+  }
+
   function appliquerTemplate(modele) {
     const nouvelle = configDepuisTemplate(modele, boutique, config.entete)
     if (!nouvelle) return
@@ -237,6 +242,7 @@ export default function StudioVitrine({
     setHistorique((actuel) => [...actuel, instantane()].slice(-30))
     setFutur([])
     setConfig(nouvelle)
+    setCategorieModele(modele.categorie)
     setSelection(0)
     setOnglet("contenu")
   }
@@ -280,6 +286,7 @@ export default function StudioVitrine({
       entete: precedent.entete || actuel.entete,
       template: precedent.template || "",
     }))
+    synchroniserCategorie(precedent.template)
     setSelection(Math.min(selection, precedent.blocs.length - 1))
   }
 
@@ -295,6 +302,7 @@ export default function StudioVitrine({
       entete: suivant.entete || actuel.entete,
       template: suivant.template || "",
     }))
+    synchroniserCategorie(suivant.template)
     setSelection(Math.min(selection, suivant.blocs.length - 1))
   }
 
